@@ -28,7 +28,7 @@ INSTALL_REQUIRES = [
 PYTORCH_INDEX_URL = ["https://download.pytorch.org/whl/cu118"]
 
 # UW Lab's RSL-RL fork: distributed training, observation clipping and logger fixes.
-RSL_RL_COMMIT = "1f079d45a9891dfec0cb8e9fb908217d94728675"
+RSL_RL_COMMIT = "3a5d31346547884e3bf574120a6e53374ea50957"
 EXTRAS_REQUIRE = {
     "rsl-rl": [f"rsl-rl-lib @ git+https://github.com/UW-Lab/rsl_rl.git@{RSL_RL_COMMIT}"],
 }
