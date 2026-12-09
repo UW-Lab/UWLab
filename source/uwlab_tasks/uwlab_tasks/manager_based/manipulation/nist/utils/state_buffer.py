@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import os
 import torch
 
 
@@ -53,8 +54,6 @@ class StateBuffer:
 
     def save(self, path: str) -> None:
         """Persist the filled states + tags to disk (for offline precollect reuse)."""
-        import os
-
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         torch.save(
             {

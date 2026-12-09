@@ -42,6 +42,20 @@ class SuccessMonitor:
         self.success_pointer = torch.zeros(self.num_slots, device=device, dtype=torch.int32)
         self.success_size = torch.zeros(self.num_slots, device=device, dtype=torch.int32)
 
+    def state_dict(self) -> dict[str, torch.Tensor]:
+        """Window contents, for checkpoints."""
+        return {
+            "buf": self.success_buf.to(torch.bool).cpu(),
+            "pointer": self.success_pointer.cpu().clone(),
+            "size": self.success_size.cpu().clone(),
+        }
+
+    def load_state_dict(self, state: dict[str, torch.Tensor]) -> None:
+        """Restore windows saved by :meth:`state_dict`."""
+        self.success_buf.copy_(state["buf"].to(self.success_buf))
+        self.success_pointer.copy_(state["pointer"].to(self.success_pointer))
+        self.success_size.copy_(state["size"].to(self.success_size))
+
     def success_update(self, ids_all: torch.Tensor, success_mask: torch.Tensor) -> None:
         """Record a batch of (slot_id, success_bool) samples.
 

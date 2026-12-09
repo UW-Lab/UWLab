@@ -10,8 +10,12 @@ import numpy as np
 import random
 import torch
 from contextlib import contextmanager
+from typing import TYPE_CHECKING
 
 import warp as wp
+
+if TYPE_CHECKING:
+    from isaaclab.envs import ManagerBasedEnv
 
 
 @wp.struct
@@ -194,7 +198,9 @@ def update_root_poses(
     dst_quat[obs_idx, eid] = src_quat[eid]
 
 
-def set_reset_state(env, states: torch.Tensor, env_ids: torch.Tensor, keys: list[str], is_relative: bool = False):
+def set_reset_state(
+    env: ManagerBasedEnv, states: torch.Tensor, env_ids: torch.Tensor, keys: list[str], is_relative: bool = False
+) -> None:
     idx = 0
     for name, articulation in env.scene._articulations.items():
         if name in keys:
@@ -217,7 +223,9 @@ def set_reset_state(env, states: torch.Tensor, env_ids: torch.Tensor, keys: list
             idx += 13
 
 
-def get_reset_state(env, env_id: torch.Tensor, keys: list[str], is_relative=False):
+def get_reset_state(
+    env: ManagerBasedEnv, env_id: torch.Tensor, keys: list[str], is_relative: bool = False
+) -> torch.Tensor:
     states = []
     for name, articulation in env.scene._articulations.items():
         if name in keys:

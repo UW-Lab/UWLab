@@ -547,7 +547,7 @@ def sample_state_data_set(episode_data: dict, idx: torch.Tensor, device: torch.d
     return result
 
 
-def sample_from_nested_dict(nested_dict: dict, idx) -> dict:
+def sample_from_nested_dict(nested_dict: dict, idx: torch.Tensor) -> dict:
     """Extract elements from a nested dictionary using given indices."""
     sampled_dict = {}
     for key, value in nested_dict.items():

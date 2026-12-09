@@ -20,13 +20,15 @@ if TYPE_CHECKING:
     from isaaclab.envs import ManagerBasedEnv, ManagerBasedRLEnv
     from isaaclab.sensors import Camera, RayCasterCamera, TiledCamera
 
+    from ..assembly_keypoints import Offset
+
 
 def target_asset_pose_in_root_asset_frame(
     env: ManagerBasedEnv,
     target_asset_cfg: SceneEntityCfg,
     root_asset_cfg: SceneEntityCfg = SceneEntityCfg("robot"),
-    target_asset_offset=None,
-    root_asset_offset=None,
+    target_asset_offset: Offset | None = None,
+    root_asset_offset: Offset | None = None,
     rotation_repr: str = "quat",
     symmetry_reference_cfg: SceneEntityCfg | None = None,
 ):
@@ -153,7 +155,7 @@ def get_joint_damping(
     return asset.data.joint_damping.torch.view(env.num_envs, -1)
 
 
-def time_left(env) -> torch.Tensor:
+def time_left(env: ManagerBasedRLEnv) -> torch.Tensor:
     if hasattr(env, "episode_length_buf"):
         life_left = 1 - (env.episode_length_buf.float() / env.max_episode_length)
     else:

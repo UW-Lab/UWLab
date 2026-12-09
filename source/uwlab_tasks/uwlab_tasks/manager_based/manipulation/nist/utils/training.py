@@ -7,6 +7,10 @@
 
 import os
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from isaaclab.envs import ManagerBasedRLEnvCfg
 
 
 def rank_layout(output: Path, seed: int, num_envs: int):
@@ -27,7 +31,7 @@ def rank_layout(output: Path, seed: int, num_envs: int):
     }
 
 
-def size_collision_buffers(cfg):
+def size_collision_buffers(cfg: "ManagerBasedRLEnvCfg") -> None:
     """Size Newton contact buffers for the local environment batch."""
     collision = cfg.sim.physics.collision_cfg
     collision.max_triangle_pairs = max(collision.max_triangle_pairs, 8192 * cfg.scene.num_envs)

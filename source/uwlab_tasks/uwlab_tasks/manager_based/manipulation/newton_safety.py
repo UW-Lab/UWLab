@@ -14,9 +14,15 @@ import contextlib
 import json
 import torch
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import warp as wp
 from isaaclab.envs import ManagerBasedRLEnv
+
+if TYPE_CHECKING:
+    from isaaclab.envs.common import VecEnvStepReturn
+    from newton import Model
+    from newton.solvers import SolverMuJoCo
 
 
 @wp.kernel
@@ -53,7 +59,7 @@ def clamp_mujoco_velocity(
         qvel[w, d] = wp.clamp(v, -limits[i], limits[i])
 
 
-def mujoco_velocity_clamp_rows(solver, model):
+def mujoco_velocity_clamp_rows(solver: "SolverMuJoCo", model: "Model") -> tuple[wp.array, wp.array]:
     """(world, MuJoCo dof) rows and limits for every finite-limited prismatic/revolute joint.
 
     With ``update_data_interval > 1`` MuJoCo-Warp integrates from its own ``qvel`` between Newton state
@@ -84,7 +90,7 @@ def mujoco_velocity_clamp_rows(solver, model):
     )
 
 
-def float_arrays(data, nworld, depth=0):
+def float_arrays(data: object, nworld: int, depth: int = 0) -> list[torch.Tensor]:
     out = []
     for v in vars(data).values():
         if isinstance(v, wp.array):
@@ -96,13 +102,13 @@ def float_arrays(data, nworld, depth=0):
     return out
 
 
-def clear_solver(env, bad):
+def clear_solver(env: ManagerBasedRLEnv, bad: torch.Tensor) -> None:
     data = env.sim.backend_manager._solver.mjw_data
     for t in float_arrays(data, data.nworld):
         t.masked_fill_(bad[: data.nworld].view(-1, *([1] * (t.ndim - 1))) & ~torch.isfinite(t), 0.0)
 
 
-def equality(env, env_ids):
+def equality(env: ManagerBasedRLEnv, env_ids: torch.Tensor | None) -> None:
     manager = env.sim.backend_manager
     for a in (
         manager._solver.mjw_model.eq_solref,
@@ -114,7 +120,7 @@ def equality(env, env_ids):
             t[..., 1] = 1.0
 
 
-def solver_blowup(env):
+def solver_blowup(env: ManagerBasedRLEnv) -> torch.Tensor:
     """Terminate nonfinite robot/rigid-object states and preserve rank-local evidence."""
     robot = env.scene["robot"]
     q = wp.to_torch(robot.data.joint_pos)
@@ -268,7 +274,7 @@ class AssemblyNewtonEnv(ManagerBasedRLEnv):
 
         manager._step_solver = clamped_step
 
-    def step(self, actions):
+    def step(self, actions: torch.Tensor) -> "VecEnvStepReturn":
         obs, reward, terminated, truncated, extras = super().step(actions)
         bad = ~torch.isfinite(reward)
         for value in obs.values():

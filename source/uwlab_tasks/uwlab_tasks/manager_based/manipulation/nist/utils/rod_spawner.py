@@ -7,10 +7,21 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 import isaaclab.sim as sim_utils
 
+if TYPE_CHECKING:
+    from pxr import Usd
 
-def spawn_from_usd_with_collision_approximation(prim_path, cfg, translation=None, orientation=None, **kwargs):
+
+def spawn_from_usd_with_collision_approximation(
+    prim_path: str,
+    cfg: sim_utils.UsdFileCfg,
+    translation: tuple[float, float, float] | None = None,
+    orientation: tuple[float, float, float, float] | None = None,
+    **kwargs,
+) -> Usd.Prim:
     """Spawn a USD file, then set ``physics:approximation`` on every collision mesh beneath it.
 
     Instanced collision meshes are de-instanced so the override can be authored.
@@ -47,7 +58,13 @@ def spawn_from_usd_with_collision_approximation(prim_path, cfg, translation=None
     return prim
 
 
-def spawn_robot_with_mesh_collisions(prim_path, cfg, translation=None, orientation=None, **kwargs):
+def spawn_robot_with_mesh_collisions(
+    prim_path: str,
+    cfg: sim_utils.UsdFileCfg,
+    translation: tuple[float, float, float] | None = None,
+    orientation: tuple[float, float, float, float] | None = None,
+    **kwargs,
+) -> Usd.Prim:
     """Move Xform collision APIs onto their meshes for Newton import."""
     from pxr import Usd, UsdPhysics
 

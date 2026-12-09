@@ -27,9 +27,16 @@ import contextlib
 import numpy as np
 import re
 from collections.abc import Iterator
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from isaaclab.envs import ManagerBasedRLEnvCfg
+    from isaaclab.sim import UsdFileCfg
+    from newton import Model
+    from newton.solvers import SolverMuJoCo
 
 
-def set_contact_gap(cfg, gap: float) -> None:
+def set_contact_gap(cfg: ManagerBasedRLEnvCfg, gap: float) -> None:
     """Set the Newton contact gap [m] on the default shape config and on every asset collision fragment."""
     cfg.sim.physics.default_shape_cfg.gap = gap
     for name in list(vars(cfg.scene)):
@@ -58,7 +65,7 @@ def check_sat_edge_axes(required: bool | None) -> None:
         )
 
 
-def wrap_table_spawn(spawn_cfg) -> None:
+def wrap_table_spawn(spawn_cfg: UsdFileCfg) -> None:
     """Disable the table slab collider; the per-world plane from :func:`table_plane_hook` replaces it."""
     original = spawn_cfg.func
 
@@ -94,7 +101,7 @@ def table_plane_hook(table_top_z: float):
     return hook
 
 
-def sync_table_plane_friction(model, solver) -> int:
+def sync_table_plane_friction(model: Model, solver: SolverMuJoCo) -> int:
     """Copy each world's table-slab material onto that world's plane. Returns the number of planes."""
     labels = list(getattr(model, "shape_label", None) or getattr(model, "shape_key", None) or [])
     worlds = model.shape_world.numpy()

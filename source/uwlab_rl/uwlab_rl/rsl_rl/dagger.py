@@ -190,7 +190,7 @@ class DAggerSplit(Distillation):
         self.transition.observations = obs
         return actions
 
-    def process_env_step(self, obs, rewards, dones, extras) -> None:
+    def process_env_step(self, obs: TensorDict, rewards: torch.Tensor, dones: torch.Tensor, extras: dict) -> None:
         super().process_env_step(obs, rewards, dones, extras)
         if self.episode_hook is not None:
             self.episode_hook.after_step(dones, extras)
@@ -255,7 +255,7 @@ class DAggerSplit(Distillation):
                 with torch.no_grad():
                     for rows in eval_idx.chunk(max(1, self.num_mini_batches)):
                         add("_eval", self._losses(all_obs[rows], all_target[rows]))
-        self.student.update_normalization(self.storage.observations.flatten(0, 1))  # type: ignore
+        self.student.update_normalization(all_obs[train_idx])  # type: ignore
         self.storage.clear()
         out = {k: sums[k] / counts[k] for k in sums}
         out.setdefault("behavior_eval", 0.0)

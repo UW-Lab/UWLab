@@ -29,6 +29,8 @@ from pytorch3d.structures import Meshes
 if TYPE_CHECKING:
     import trimesh
 
+    from pxr import Usd
+
 
 @cache
 def _load_mesh_tensors(prim):
@@ -114,7 +116,7 @@ def _triangulate_faces(prim) -> np.ndarray:
     return np.asarray(faces, dtype=np.int64)
 
 
-def create_primitive_mesh(prim) -> trimesh.Trimesh:
+def create_primitive_mesh(prim: Usd.Prim) -> trimesh.Trimesh:
     import trimesh
     from trimesh.transformations import rotation_matrix
 
@@ -151,7 +153,7 @@ def create_primitive_mesh(prim) -> trimesh.Trimesh:
         raise KeyError(f"{prim_type} is not a valid primitive mesh type")
 
 
-def prim_to_trimesh(prim, relative_to_world=False) -> trimesh.Trimesh:
+def prim_to_trimesh(prim: Usd.Prim, relative_to_world: bool = False) -> trimesh.Trimesh:
     import trimesh
 
     import omni
@@ -172,7 +174,7 @@ def prim_to_trimesh(prim, relative_to_world=False) -> trimesh.Trimesh:
     return mesh_tm
 
 
-def prim_to_warp_mesh(prim, device, relative_to_world=False) -> wp.Mesh:
+def prim_to_warp_mesh(prim: Usd.Prim, device: str, relative_to_world: bool = False) -> wp.Mesh:
     from pxr import UsdGeom
 
     if prim.GetTypeName() == "Mesh":

@@ -7,6 +7,7 @@
 """Shared NIST reset ranges and the three-family reset-strategy builder."""
 
 import math
+from typing import TYPE_CHECKING
 
 from isaaclab.managers import EventTermCfg as EventTerm
 from isaaclab.managers import SceneEntityCfg
@@ -14,6 +15,9 @@ from isaaclab.managers import SceneEntityCfg
 from . import mdp as v2_mdp
 from .assembly_keypoints import NIST_BOARD, ROD_16MM, Offset
 from .factory_profiles import ROD_INSERT_PROFILE
+
+if TYPE_CHECKING:
+    from .utils import AssemblyProfileCfg
 
 NIST_BOARD_ANYWHERE_RANGE = {
     "x": (0.3, 0.55),
@@ -91,13 +95,13 @@ def make_reset_positioning(
     grasp_assembled_pose_range: dict | None = None,
     grasped_hover_pose_range: dict | None = None,
     held_asset_inhand_range: dict | None = None,
-    assembly_profile=None,
+    assembly_profile: "AssemblyProfileCfg | None" = None,
     assembly_fraction_range: tuple[float, float] | None = None,
-    held_grasp_anchor_offset=None,
-    held_align_offset=None,
-    held_graspable_offset=None,
-    hover_anchor_offset=None,
-    gripper_grasp_offset=None,
+    held_grasp_anchor_offset: Offset | None = None,
+    held_align_offset: Offset | None = None,
+    held_graspable_offset: Offset | None = None,
+    hover_anchor_offset: Offset | None = None,
+    gripper_grasp_offset: Offset | None = None,
     held_symmetry_id: str = "nist_rod",
     fixed_asset_cfg: SceneEntityCfg | None = None,
     grasped_theta_range: tuple[float, float] | None = None,

@@ -153,7 +153,10 @@ class CollectionRegressionTests(unittest.TestCase):
                 pass
 
         collect.__globals__.update(
-            tqdm=Progress, get_reset_state=lambda env, ids, assets, is_relative: torch.zeros(len(ids), 3)
+            tqdm=Progress,
+            json=json,
+            Path=Path,
+            get_reset_state=lambda env, ids, assets, is_relative: torch.zeros(len(ids), 3),
         )
 
         class Chooser:

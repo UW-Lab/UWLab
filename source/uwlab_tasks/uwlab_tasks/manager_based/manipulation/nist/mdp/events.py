@@ -9,10 +9,12 @@
 from __future__ import annotations
 
 import functools
+import json
 import math
 import os
 import torch
 import yaml
+from pathlib import Path
 from tqdm import tqdm
 from typing import TYPE_CHECKING
 
@@ -432,6 +434,8 @@ class reset_accumulator(ManagerTermBase):
         # Reset family of each environment's current episode (read by DAgger's per-family metrics).
         self.sampled_tags = torch.zeros(env.num_envs, dtype=torch.long, device=env.device)
         self.last_sampling_probs = torch.ones(buffer_size, device=env.device) / buffer_size
+        # (slots, strategies) membership of the filled bank, built on the first reset after collection.
+        self._tag_membership: torch.Tensor | None = None
 
         # Per-tag quotas for balanced precollection (even split, remainder to first tags).
         base = buffer_size // num_tags
@@ -495,9 +499,6 @@ class reset_accumulator(ManagerTermBase):
                     "incomplete": True,
                 }
                 if self.precollect_save_path:
-                    import json
-                    from pathlib import Path
-
                     partial = Path(self.precollect_save_path + ".partial.pt")
                     self.buffer.save(str(partial))
                     partial.with_suffix(partial.suffix + ".json").write_text(json.dumps(report, indent=2))
@@ -531,8 +532,6 @@ class reset_accumulator(ManagerTermBase):
         if isinstance(env_ids, slice):
             env_ids = torch.arange(env.num_envs, device=env.device)[env_ids]
         if self.precollecting_phase:
-            import os
-
             if self.precollect_load_path and os.path.exists(self.precollect_load_path):
                 self.buffer.load(self.precollect_load_path)
                 self.buffer.set_tag_names(reset_term.func.names)
@@ -570,12 +569,17 @@ class reset_accumulator(ManagerTermBase):
         # Log per-strategy aggregates.
         log = env.extras.setdefault("log", {}) if hasattr(env, "extras") else None
         if log is not None:
-            buf_tags = self.buffer.tags
-            for i, name in enumerate(self.names):
-                m = buf_tags == i
-                if m.any():
-                    log[f"SGS/success_rate/{name}"] = float(self.success_rate[m].mean().item())
-                    log[f"SGS/prob/{name}"] = float(probs[m].sum().item())
+            if self._tag_membership is None:
+                tags = self.buffer.tags
+                membership = torch.nn.functional.one_hot(tags.clamp_min(0), len(self.names)) * (tags >= 0).unsqueeze(1)
+                self._tag_membership = membership.to(probs.dtype)
+                self._logged_tags = [(i, name) for i, name in enumerate(self.names) if membership[:, i].any()]
+            counts = self._tag_membership.sum(dim=0).clamp_min(1.0)
+            success_rate = (self.success_rate @ self._tag_membership) / counts
+            prob = probs @ self._tag_membership
+            for i, name in self._logged_tags:
+                log[f"SGS/success_rate/{name}"] = success_rate[i]
+                log[f"SGS/prob/{name}"] = prob[i]
 
         slot_idx = torch.multinomial(probs, len(env_ids), replacement=True)
         self.sampled_slots[env_ids] = slot_idx

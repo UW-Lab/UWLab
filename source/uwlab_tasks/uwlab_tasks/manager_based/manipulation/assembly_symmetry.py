@@ -19,17 +19,20 @@ from pathlib import PurePosixPath
 from uwlab_tasks.manager_based.manipulation.assembly_symmetry_cfg import ASSEMBLY_SYMMETRIES, OMNIRESET_ASSET_SYMMETRY
 
 
-def mul(a, b):
+def mul(a: torch.Tensor, b: torch.Tensor) -> torch.Tensor:
+    """Hamilton product of xyzw quaternions."""
     v = a[..., 3:] * b[..., :3] + b[..., 3:] * a[..., :3] + torch.linalg.cross(a[..., :3], b[..., :3])
     w = a[..., 3:] * b[..., 3:] - (a[..., :3] * b[..., :3]).sum(-1, keepdim=True)
     return torch.cat((v, w), -1)
 
 
-def inv(q):
+def inv(q: torch.Tensor) -> torch.Tensor:
+    """Inverse of unit xyzw quaternions."""
     return torch.cat((-q[..., :3], q[..., 3:]), -1)
 
 
-def apply(q, v):
+def apply(q: torch.Tensor, v: torch.Tensor) -> torch.Tensor:
+    """Rotate vectors ``v`` by xyzw quaternions ``q``."""
     t = 2 * torch.linalg.cross(q[..., :3], v)
     return v + q[..., 3:] * t + torch.linalg.cross(q[..., :3], t)
 
@@ -72,14 +75,15 @@ def _rotations(cfg):
 SPECS = {key: (_rotations(cfg), cfg.center, cfg.continuous_yaw) for key, cfg in ASSEMBLY_SYMMETRIES.items()}
 
 
-def omni_id(usd_path):
+def omni_id(usd_path: str) -> str:
     """Fail closed for unregistered assets, including packaged local USD paths."""
     stem = PurePosixPath(str(usd_path)).stem
     stem = stem.removesuffix("_collision")  # Newton tasks spawn e.g. square_leg_collision.usd
     return OMNIRESET_ASSET_SYMMETRY[stem]
 
 
-def sample_pose(pos, quat, key):
+def sample_pose(pos: torch.Tensor, quat: torch.Tensor, key: str) -> tuple[torch.Tensor, torch.Tensor]:
+    """Replace each pose by a randomly chosen equivalent under the symmetry group ``key``."""
     rotations, center, free = SPECS[key]
     bank = torch.stack(rotations).to(quat)
     q = bank[torch.randint(len(bank), pos.shape[:-1], device=pos.device)]
@@ -92,7 +96,9 @@ def sample_pose(pos, quat, key):
     return pos + apply(quat, c - apply(q, c)), mul(quat, q)
 
 
-def pose_error(pos, quat, target_pos, target_quat, key):
+def pose_error(
+    pos: torch.Tensor, quat: torch.Tensor, target_pos: torch.Tensor, target_quat: torch.Tensor, key: str
+) -> tuple[torch.Tensor, torch.Tensor]:
     """Geodesic orientation error and signed position error in canonical frame.
 
     Compare center positions so all equivalent orientations retain the same
@@ -125,7 +131,7 @@ def pose_error(pos, quat, target_pos, target_quat, key):
 _GROUP_CACHE: dict = {}
 
 
-def omni_canonical_quat(quat, ref_quat, usd_path):
+def omni_canonical_quat(quat: torch.Tensor, ref_quat: torch.Tensor, usd_path: str) -> torch.Tensor:
     """Return the equivalent of ``quat`` (xyzw) under the insertive asset's symmetry group closest to ``ref_quat``.
 
     The peg is a featureless 30x30x60 mm box: its 8 proper symmetries (4 yaws x end flip) look and assemble the

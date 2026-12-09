@@ -246,6 +246,43 @@ def test_checkpoint_restores_gravity_curriculum_and_sgs(monkeypatch, tmp_path):
     torch.testing.assert_close(reset.success_rate, torch.tensor([0.2, 0.7, 0.9]))
 
 
+def test_checkpoint_keeps_sgs_success_windows(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+
+    from rsl_rl.runners import OnPolicyRunner
+
+    from uwlab_rl.rsl_rl.runner import AtomicOnPolicyRunner
+
+    from uwlab_tasks.manager_based.manipulation.nist.utils.success_monitor import SuccessMonitor
+
+    def env():
+        rate = torch.full((3,), 0.5)
+        reset = SimpleNamespace(success_rate=rate, success_monitor=SuccessMonitor(3, 4, "cpu", rate))
+        get = lambda name: SimpleNamespace(func=reset)  # noqa: E731
+        return SimpleNamespace(unwrapped=SimpleNamespace(event_manager=SimpleNamespace(get_term_cfg=get))), reset
+
+    def runner(environment):
+        r = object.__new__(AtomicOnPolicyRunner)
+        r.env, r.current_learning_iteration = environment, 7
+        r.alg = SimpleNamespace(save=lambda: {}, load=lambda *a, **k: None)
+        r.logger = SimpleNamespace(save_model=lambda *a: None)
+        return r
+
+    trained, reset = env()
+    reset.success_monitor.success_update(torch.tensor([1, 1, 1]), torch.tensor([1.0, 1.0, 1.0]))
+    path = tmp_path / "model_7.pt"
+    runner(trained).save(str(path))
+
+    fresh, reset = env()
+    monkeypatch.setattr(
+        OnPolicyRunner, "load", lambda self, path, *args, **kwargs: torch.load(path, weights_only=False)["infos"]
+    )
+    runner(fresh).load(str(path))
+    # One failure after three recorded successes: the saved window continues instead of restarting at zero.
+    reset.success_monitor.success_update(torch.tensor([1]), torch.tensor([0.0]))
+    torch.testing.assert_close(reset.success_rate, torch.tensor([0.5, 0.75, 0.5]))
+
+
 def test_collision_capacity_scales_with_rank_batch_and_preserves_overrides():
     from types import SimpleNamespace
 
@@ -363,6 +400,7 @@ def test_reset_sampling_preserves_sgs_and_partial_resets(monkeypatch, sgs):
     term.sampled_tags = torch.full((4,), -1, dtype=torch.long)
     term.names = ["air", "assembled", "grasped"]
     term.readback_asset_pair = None
+    term._tag_membership = None
     states = torch.arange(6).reshape(3, 2).float()
     term.buffer = SimpleNamespace(tags=torch.arange(3), sample=lambda ids: states[ids])
     writes = []
@@ -372,6 +410,9 @@ def test_reset_sampling_preserves_sgs_and_partial_resets(monkeypatch, sgs):
     term(env, ids, None)
     expected = events.beta_sampling_probs(term.success_rate, 0.5, 1.0, 2.0, 1e-4) if sgs else torch.full((3,), 1 / 3)
     torch.testing.assert_close(term.last_sampling_probs, expected)
+    log = env.extras["log"]
+    torch.testing.assert_close(torch.stack([log[f"SGS/prob/{name}"] for name in term.names]), expected)
+    torch.testing.assert_close(torch.stack([log[f"SGS/success_rate/{name}"] for name in term.names]), term.success_rate)
     if sgs:
         assert expected[1] > expected[0] and expected[1] > expected[2]
     assert term.sampled_slots[[0, 2]].tolist() == [-1, -1]

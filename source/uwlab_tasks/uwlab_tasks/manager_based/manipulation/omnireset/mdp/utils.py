@@ -12,12 +12,17 @@ import torch
 import yaml
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import PurePosixPath
+from typing import TYPE_CHECKING
 from urllib.parse import urlparse
 
 import isaaclab.utils.math as math_utils
 from isaaclab.utils.assets import retrieve_file_path
 
 from uwlab_assets import _extract_relative_path, resolve_cloud_path
+
+if TYPE_CHECKING:
+    from isaaclab.assets import Articulation
+    from isaaclab.sim import SimulationContext
 
 
 def get_temp_dir(rank: int | None = None) -> str:
@@ -183,8 +188,15 @@ def target_pose_to_action(
 
 
 def settle_robot(
-    robot, sim, default_joint_pos, default_joint_vel, arm_joint_ids, sim_dt, headless=True, settle_steps=10
-):
+    robot: "Articulation",
+    sim: "SimulationContext",
+    default_joint_pos: torch.Tensor,
+    default_joint_vel: torch.Tensor,
+    arm_joint_ids: list[int],
+    sim_dt: float,
+    headless: bool = True,
+    settle_steps: int = 10,
+) -> None:
     """Hard-reset settle: write desired state repeatedly, then final write without stepping."""
     for _ in range(settle_steps):
         robot.write_joint_state_to_sim(default_joint_pos, default_joint_vel)

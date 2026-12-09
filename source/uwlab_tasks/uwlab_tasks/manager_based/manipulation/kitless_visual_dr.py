@@ -13,12 +13,20 @@
   shared by all environments of a process.
 """
 
+from __future__ import annotations
+
+import numpy as np
 import os
 import random
 import tempfile
 import torch
+import zlib
+from typing import TYPE_CHECKING
 
 from isaaclab.managers import EventTermCfg, ManagerTermBase
+
+if TYPE_CHECKING:
+    from isaaclab.envs import ManagerBasedEnv
 
 
 def _asset_subset(config_path: str, cache_subdir: str, count: int, seed: int) -> list[str]:
@@ -36,6 +44,20 @@ def _asset_subset(config_path: str, cache_subdir: str, count: int, seed: int) ->
     picks = random.Random(seed).sample(cloud, min(count, len(cloud)))
     urls = [p if p.startswith(("http://", "https://")) else f"{UWLAB_CLOUD_ASSETS_DIR}/{p}" for p in picks]
     return [p for p in utils._download_cloud_assets(urls, cache_subdir) if os.path.exists(p)]
+
+
+def _generator(env, name: str) -> torch.Generator:
+    """Generator on the environment's device, seeded from the environment seed, ``name`` and the process rank."""
+    seed = int(env.cfg.seed or 0) + zlib.crc32(name.encode()) + int(os.environ.get("RANK", "0"))
+    return torch.Generator(device=env.device).manual_seed(seed)
+
+
+def _uniform(generator: torch.Generator, low, high, count: int) -> torch.Tensor:
+    """``(count, channels)`` uniform draws between ``low`` and ``high``, each a scalar or one value per channel."""
+    low = torch.as_tensor(low, dtype=torch.float32, device=generator.device).reshape(-1)
+    high = torch.as_tensor(high, dtype=torch.float32, device=generator.device).reshape(-1)
+    draws = torch.rand((count, low.numel()), generator=generator, device=generator.device)
+    return low + (high - low) * draws
 
 
 def _white_texture() -> str:
@@ -63,7 +85,7 @@ class randomize_usd_appearance(ManagerTermBase):
         self.roughness = p["roughness_range"]
         self.metallic = p["metallic_range"]
         name = p["event_name"]
-        self.rng = random.Random(hash(name) % (2**31) + int(os.environ.get("RANK", "0")))
+        self.rng = _generator(env, name)
         self.textures = _asset_subset(p["texture_config_path"], "textures", int(p["num_textures"]), seed=1)
         self.white = _white_texture()
         stage = sim_utils.SimulationContext.instance().stage
@@ -129,10 +151,11 @@ class randomize_usd_appearance(ManagerTermBase):
         )
         self(env, None, **self.cfg.params)
         # One texture per process and target; per-environment variation comes from per_env().
-        for per_env in self.shaders:
-            for tex, _, _ in per_env:
-                if self.textures:
-                    tex.GetInput("file").Set(Sdf.AssetPath(self.rng.choice(self.textures)))
+        if self.textures:
+            textures = [tex for per_env in self.shaders for tex, _, _ in per_env]
+            picks = torch.randint(len(self.textures), (len(textures),), generator=self.rng, device=self.rng.device)
+            for tex, pick in zip(textures, picks.tolist()):
+                tex.GetInput("file").Set(Sdf.AssetPath(self.textures[pick]))
 
     def _native_renderers(self, env):
         """Native OVRTX renderers that own cloned scenes, or None while they are not initialized yet."""
@@ -149,10 +172,8 @@ class randomize_usd_appearance(ManagerTermBase):
             natives[id(backend.renderer)] = backend.renderer
         return list(natives.values())
 
-    def per_env(self, env, env_ids) -> None:
+    def per_env(self, env: ManagerBasedEnv, env_ids: torch.Tensor | slice | None) -> None:
         """Write a random look for ``env_ids`` into each environment's cloned material (see module docstring)."""
-        import numpy as np
-
         if self.natives is None:
             self.natives = self._native_renderers(env)
             if self.natives is None:
@@ -171,19 +192,18 @@ class randomize_usd_appearance(ManagerTermBase):
             ids = env_ids.tolist() if torch.is_tensor(env_ids) else list(env_ids)
         if not ids:
             return
-        n, u = len(ids), self.rng.uniform
+        n, g = len(ids), self.rng
+        one = torch.ones((n, 1), device=g.device)
         for tex_rel, surf_rel, xf_rel in self.relative:
-            textured = np.array([self.rng.random() < self.texture_prob for _ in range(n)])
-            tint_lo, tint_hi = self.tint
-            col_lo, col_hi = self.colors
-            tint = np.array([[u(tint_lo[c], tint_hi[c]) for c in range(3)] + [1.0] for _ in range(n)], np.float32)
-            color = np.array([[u(col_lo[c], col_hi[c]) for c in range(3)] + [0.0] for _ in range(n)], np.float32)
-            scale = np.where(textured[:, None], tint, np.array([0.0, 0.0, 0.0, 1.0], np.float32))
-            bias = np.where(textured[:, None], np.zeros(4, np.float32), color)
-            uv = np.array([[s, s] for s in (u(*self.scale) for _ in range(n))], np.float32)
-            uv[~textured] = 1.0
-            rough = np.array([u(*self.roughness) for _ in range(n)], np.float32)
-            metal = np.array([u(*self.metallic) for _ in range(n)], np.float32)
+            textured = torch.rand((n, 1), generator=g, device=g.device) < self.texture_prob
+            tint = torch.cat((_uniform(g, *self.tint, n), one), dim=1)
+            color = torch.cat((_uniform(g, *self.colors, n), torch.zeros_like(one)), dim=1)
+            solid = torch.tensor([0.0, 0.0, 0.0, 1.0], device=g.device)
+            scale = torch.where(textured, tint, solid).cpu().numpy()
+            bias = torch.where(textured, torch.zeros_like(solid), color).cpu().numpy()
+            uv = torch.where(textured, _uniform(g, *self.scale, n), one).expand(-1, 2).cpu().numpy()
+            rough = _uniform(g, *self.roughness, n).flatten().cpu().numpy()
+            metal = _uniform(g, *self.metallic, n).flatten().cpu().numpy()
             paths = {rel: [f"/World/envs/env_{i}{rel}" for i in ids] for rel in (tex_rel, surf_rel, xf_rel)}
             writes = (
                 (tex_rel, "inputs:scale", scale),
@@ -326,24 +346,34 @@ class randomize_usd_appearance(ManagerTermBase):
             ids = range(env.num_envs)[env_ids or slice(None)]
         else:
             ids = env_ids.tolist() if torch.is_tensor(env_ids) else env_ids
-        u = self.rng.uniform
-        for i in ids:
-            for tex, surf, xf in self.shaders[i]:
-                if self.textures and self.rng.random() < self.texture_prob:
-                    tex.GetInput("file").Set(Sdf.AssetPath(self.rng.choice(self.textures)))
-                    lo, hi = self.tint
-                    s = u(*self.scale)
-                    xf.GetInput("scale").Set(Gf.Vec2f(s, s))
-                else:
-                    tex.GetInput("file").Set(Sdf.AssetPath(self.white))
-                    lo, hi = self.colors
-                    xf.GetInput("scale").Set(Gf.Vec2f(1.0, 1.0))
-                tex.GetInput("scale").Set(Gf.Vec4f(u(lo[0], hi[0]), u(lo[1], hi[1]), u(lo[2], hi[2]), 1.0))
-                surf.GetInput("roughness").Set(u(*self.roughness))
-                surf.GetInput("metallic").Set(u(*self.metallic))
+        shaders = [shader for i in ids for shader in self.shaders[i]]
+        n, g = len(shaders), self.rng
+        if n == 0:
+            return
+        textured = (torch.rand(n, generator=g, device=g.device) < self.texture_prob).tolist()
+        picks = torch.randint(max(len(self.textures), 1), (n,), generator=g, device=g.device).tolist()
+        tint = _uniform(g, *self.tint, n).tolist()
+        color = _uniform(g, *self.colors, n).tolist()
+        uv = _uniform(g, *self.scale, n).flatten().tolist()
+        rough = _uniform(g, *self.roughness, n).flatten().tolist()
+        metal = _uniform(g, *self.metallic, n).flatten().tolist()
+        for k, (tex, surf, xf) in enumerate(shaders):
+            if self.textures and textured[k]:
+                tex.GetInput("file").Set(Sdf.AssetPath(self.textures[picks[k]]))
+                rgb = tint[k]
+                xf.GetInput("scale").Set(Gf.Vec2f(uv[k], uv[k]))
+            else:
+                tex.GetInput("file").Set(Sdf.AssetPath(self.white))
+                rgb = color[k]
+                xf.GetInput("scale").Set(Gf.Vec2f(1.0, 1.0))
+            tex.GetInput("scale").Set(Gf.Vec4f(rgb[0], rgb[1], rgb[2], 1.0))
+            surf.GetInput("roughness").Set(rough[k])
+            surf.GetInput("metallic").Set(metal[k])
 
 
-def randomize_appearance_per_env(env, env_ids, appearance_term: str = "randomize_appearance"):
+def randomize_appearance_per_env(
+    env: ManagerBasedEnv, env_ids: torch.Tensor | None, appearance_term: str = "randomize_appearance"
+) -> None:
     """Reset event: new per-environment looks for the resetting environments (see :class:`randomize_usd_appearance`).
 
     Environments keep the process-wide prestartup look until the renderer has built its scene (first render).
@@ -370,7 +400,7 @@ class randomize_usd_dome_light(ManagerTermBase):
         ops = [op for op in xf.GetOrderedXformOps() if op.GetOpName() == "xformOp:rotateZ:dr"]
         self.rotate = ops[0] if ops else xf.AddRotateZOp(opSuffix="dr")
         self.hdris = _asset_subset(p["hdri_config_path"], "hdris", int(p["num_hdris"]), seed=2)
-        self.rng = random.Random(7 + int(os.environ.get("RANK", "0")))
+        self.rng = _generator(env, p["light_path"])
         print(f"[randomize_usd_dome_light] {len(self.hdris)} HDRIs at {p['light_path']}", flush=True)
         self(env, None, **self.cfg.params)
 
@@ -386,22 +416,23 @@ class randomize_usd_dome_light(ManagerTermBase):
     ):
         from pxr import Gf, Sdf
 
-        p = self.cfg.params
-        u = self.rng.uniform
+        p, g = self.cfg.params, self.rng
         if self.hdris:
-            self.light.CreateTextureFileAttr().Set(Sdf.AssetPath(self.rng.choice(self.hdris)))
-        self.light.GetIntensityAttr().Set(u(*p["intensity_range"]))
-        lo, hi = p["tint_range"]
-        self.light.GetColorAttr().Set(Gf.Vec3f(u(lo[0], hi[0]), u(lo[1], hi[1]), u(lo[2], hi[2])))
-        self.rotate.Set(u(0.0, 360.0))
+            pick = torch.randint(len(self.hdris), (1,), generator=g, device=g.device).tolist()[0]
+            self.light.CreateTextureFileAttr().Set(Sdf.AssetPath(self.hdris[pick]))
+        intensity, rotation = _uniform(g, (p["intensity_range"][0], 0.0), (p["intensity_range"][1], 360.0), 1)[
+            0
+        ].tolist()
+        tint = _uniform(g, *p["tint_range"], 1)[0].tolist()
+        self.light.GetIntensityAttr().Set(intensity)
+        self.light.GetColorAttr().Set(Gf.Vec3f(tint[0], tint[1], tint[2]))
+        self.rotate.Set(rotation)
 
-    def resample(self, env, env_ids):
+    def resample(self, env: ManagerBasedEnv, env_ids: torch.Tensor | None) -> None:
         """Interval event: new intensity and rotation written into the OVRTX scene.
 
         OVRTX cannot swap the texture at runtime, so the HDRI image stays fixed per process.
         """
-        import numpy as np
-
         natives = getattr(self, "natives", None)
         if natives is None:
             natives = randomize_usd_appearance._native_renderers(self, env)
@@ -409,8 +440,8 @@ class randomize_usd_dome_light(ManagerTermBase):
                 return
             self.natives = natives
         p = self.cfg.params
-        intensity = np.array([self.rng.uniform(*p["intensity_range"])], np.float32)
-        rotation = np.array([self.rng.uniform(0.0, 360.0)], np.float32)
+        low, high = (p["intensity_range"][0], 0.0), (p["intensity_range"][1], 360.0)
+        intensity, rotation = np.ascontiguousarray(_uniform(self.rng, low, high, 1).cpu().numpy().T)
         path = [p["light_path"]]
         for native in natives:
             for attr, value in (("inputs:intensity", intensity), ("xformOp:rotateZ:dr", rotation)):
@@ -422,7 +453,9 @@ class randomize_usd_dome_light(ManagerTermBase):
                         print(f"[randomize_usd_dome_light] cannot write {attr}: {err}", flush=True)
 
 
-def resample_dome_light(env, env_ids, light_term: str = "randomize_dome_light"):
+def resample_dome_light(
+    env: ManagerBasedEnv, env_ids: torch.Tensor | None, light_term: str = "randomize_dome_light"
+) -> None:
     """Interval event: redraw the dome light's intensity and rotation (see :meth:`randomize_usd_dome_light.resample`)."""
     env.event_manager.get_term_cfg(light_term).func.resample(env, env_ids)
 
@@ -439,7 +472,7 @@ class randomize_camera_mount(ManagerTermBase):
         super().__init__(cfg, env)
         self.camera = env.scene.sensors[cfg.params["camera_name"]]
         self.base = None
-        self.rng = torch.Generator(device="cpu").manual_seed(11 + int(os.environ.get("RANK", "0")))
+        self.rng = _generator(env, cfg.params["camera_name"])
 
     def __call__(
         self,
@@ -481,7 +514,7 @@ class randomize_camera_mount(ManagerTermBase):
         n, dev = ids.numel(), self.base[0].device
 
         def uni(lo, hi, *shape):
-            return (torch.rand(*shape, generator=self.rng) * (hi - lo) + lo).to(dev)
+            return torch.rand(*shape, generator=self.rng, device=dev) * (hi - lo) + lo
 
         pos = self.base[0][ids] + uni(-position_delta, position_delta, n, 3)
         d = math.radians(euler_delta_deg)

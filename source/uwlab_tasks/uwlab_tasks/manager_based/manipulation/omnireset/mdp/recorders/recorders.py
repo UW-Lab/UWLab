@@ -5,11 +5,17 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from isaaclab.managers.recorder_manager import RecorderTerm
+
+if TYPE_CHECKING:
+    import torch
+    from collections.abc import Sequence
 
 
 class StableStateRecorder(RecorderTerm):
-    def record_pre_reset(self, env_ids):
+    def record_pre_reset(self, env_ids: Sequence[int] | None) -> tuple[str | None, torch.Tensor | dict | None]:
         def extract_env_ids_values(value):
             if isinstance(value, dict):
                 return {k: extract_env_ids_values(v) for k, v in value.items()}

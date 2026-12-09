@@ -5,11 +5,22 @@
 
 """USD spawning with Newton SDF cooking on existing collision meshes."""
 
+from typing import TYPE_CHECKING
+
 import isaaclab.sim as sim_utils
 from isaaclab.utils import configclass
 
+if TYPE_CHECKING:
+    from pxr import Usd
 
-def spawn_nist_usd(prim_path, cfg, translation=None, orientation=None, **kwargs):
+
+def spawn_nist_usd(
+    prim_path: str,
+    cfg: sim_utils.UsdFileCfg,
+    translation: tuple[float, float, float] | None = None,
+    orientation: tuple[float, float, float, float] | None = None,
+    **kwargs,
+) -> "Usd.Prim":
     from isaaclab.sim.utils import find_matching_prim_paths, get_current_stage
     from pxr import Usd, UsdGeom, UsdPhysics
 

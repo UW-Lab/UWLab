@@ -29,6 +29,7 @@ def _curriculum_state(env) -> dict:
     try:
         reset = env.event_manager.get_term_cfg("reset_positioning").func
         state["sgs_success_rate"] = reset.success_rate.detach().cpu().clone()
+        state["sgs_success_history"] = reset.success_monitor.state_dict()
     except (AttributeError, ValueError, KeyError):
         pass
     return state
@@ -49,6 +50,10 @@ def _restore_curriculum_state(env, state: dict) -> None:
         saved = state["sgs_success_rate"].to(reset.success_rate)
         if saved.shape == reset.success_rate.shape:
             reset.success_rate.copy_(saved)
+            # Without the windows, each slot's first new episode would replace its saved rate.
+            history = state.get("sgs_success_history")
+            if history is not None and history["buf"].shape == reset.success_monitor.success_buf.shape:
+                reset.success_monitor.load_state_dict(history)
 
 
 class AtomicOnPolicyRunner(OnPolicyRunner):
