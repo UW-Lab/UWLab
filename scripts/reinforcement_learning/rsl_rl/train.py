@@ -8,9 +8,10 @@
 """Launch Isaac Sim Simulator first."""
 
 import argparse
+import os
 import sys
 
-from isaaclab.app import AppLauncher
+from isaaclab.app import add_launcher_args, launch_simulation
 
 # local imports
 import cli_args  # isort: skip
@@ -18,6 +19,9 @@ import cli_args  # isort: skip
 # add argparse arguments
 parser = argparse.ArgumentParser(description="Train an RL agent with RSL-RL.")
 parser.add_argument("--video", action="store_true", default=False, help="Record videos during training.")
+parser.add_argument(
+    "--enable_cameras", action="store_true", default=False, help="Enable camera rendering for vision training."
+)
 parser.add_argument("--video_length", type=int, default=200, help="Length of the recorded video (in steps).")
 parser.add_argument("--video_interval", type=int, default=2000, help="Interval between video recordings (in steps).")
 parser.add_argument("--num_envs", type=int, default=None, help="Number of environments to simulate.")
@@ -32,17 +36,37 @@ parser.add_argument(
 )
 parser.add_argument("--export_io_descriptors", action="store_true", default=False, help="Export IO descriptors.")
 parser.add_argument(
-    "--resume_path", type=str, default=None,
+    "--resume_path",
+    type=str,
+    default=None,
     help="Direct path to a checkpoint file to resume from (bypasses log directory search).",
+)
+parser.add_argument(
+    "--teacher_path",
+    type=str,
+    default=None,
+    help="Distillation only: PPO checkpoint whose actor is the teacher (ignored when resuming with --resume_path).",
 )
 parser.add_argument(
     "--ray-proc-id", "-rid", type=int, default=None, help="Automatically configured by Ray integration, otherwise None."
 )
 # append RSL-RL cli arguments
 cli_args.add_rsl_rl_args(parser)
-# append AppLauncher cli args
-AppLauncher.add_app_launcher_args(parser)
+# append simulation launcher cli args
+add_launcher_args(parser)
 args_cli, hydra_args = parser.parse_known_args()
+
+# Torchrun's rank must select the GPU before the simulation starts.
+if args_cli.distributed:
+    if args_cli.device is not None and "cpu" in args_cli.device:
+        parser.error("Distributed training requires a GPU device.")
+    try:
+        local_rank = int(os.environ["LOCAL_RANK"])
+        if local_rank < 0:
+            raise ValueError("negative rank")
+    except (KeyError, ValueError):
+        parser.error("--distributed requires torchrun to set a nonnegative LOCAL_RANK.")
+    args_cli.device = f"cuda:{local_rank}"
 
 # always enable cameras to record video
 if args_cli.video:
@@ -51,10 +75,6 @@ if args_cli.video:
 # clear out sys.argv for Hydra
 sys.argv = [sys.argv[0]] + hydra_args
 
-# launch omniverse app
-app_launcher = AppLauncher(args_cli)
-simulation_app = app_launcher.app
-
 """Check for minimum supported RSL-RL version."""
 
 import importlib.metadata as metadata
@@ -62,7 +82,7 @@ import importlib.metadata as metadata
 from packaging import version
 
 # check minimum supported rsl-rl version
-RSL_RL_VERSION = "5.4.1"
+RSL_RL_VERSION = "5.5.1"
 installed_version = metadata.version("rsl-rl-lib")
 if version.parse(installed_version) < version.parse(RSL_RL_VERSION):
     cmd = [sys.executable, "-m", "pip", "install", "-e", "source/uwlab_rl[rsl-rl]"]
@@ -77,12 +97,10 @@ if version.parse(installed_version) < version.parse(RSL_RL_VERSION):
 
 import gymnasium as gym
 import logging
-import os
 import torch
 from datetime import datetime
 
-from rsl_rl.runners import DistillationRunner, OnPolicyRunner
-
+import isaaclab_tasks  # noqa: F401
 from isaaclab.envs import (
     DirectMARLEnv,
     DirectMARLEnvCfg,
@@ -90,15 +108,16 @@ from isaaclab.envs import (
     ManagerBasedRLEnvCfg,
     multi_agent_to_single_agent,
 )
+from isaaclab.utils.assets import retrieve_file_path
 from isaaclab.utils.dict import print_dict
 from isaaclab.utils.io import dump_yaml
-
 from isaaclab_rl.rsl_rl import RslRlBaseRunnerCfg, RslRlVecEnvWrapper
-
-import isaaclab_tasks  # noqa: F401
-import uwlab_tasks  # noqa: F401
-from isaaclab.utils.assets import retrieve_file_path
 from isaaclab_tasks.utils import get_checkpoint_path
+from rsl_rl.utils import resolve_callable
+
+from uwlab_rl.rsl_rl.runner import AtomicOnPolicyRunner
+
+import uwlab_tasks  # noqa: F401
 from uwlab_tasks.utils.hydra import hydra_task_config
 
 # import logger
@@ -129,20 +148,13 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     # note: certain randomizations occur in the environment initialization so we set the seed here
     env_cfg.seed = agent_cfg.seed
     env_cfg.sim.device = args_cli.device if args_cli.device is not None else env_cfg.sim.device
-    # check for invalid combination of CPU device with distributed training
-    if args_cli.distributed and args_cli.device is not None and "cpu" in args_cli.device:
-        raise ValueError(
-            "Distributed training is not supported when using CPU device. "
-            "Please use GPU device (e.g., --device cuda) for distributed training."
-        )
-
     # multi-gpu training configuration
     if args_cli.distributed:
-        env_cfg.sim.device = f"cuda:{app_launcher.local_rank}"
-        agent_cfg.device = f"cuda:{app_launcher.local_rank}"
+        env_cfg.sim.device = f"cuda:{local_rank}"
+        agent_cfg.device = f"cuda:{local_rank}"
 
-        # set seed to have diversity in different threads
-        seed = agent_cfg.seed + app_launcher.local_rank
+        # Distinct seed per process across all nodes (LOCAL_RANK repeats on every node).
+        seed = agent_cfg.seed + int(os.environ.get("RANK", local_rank))
         env_cfg.seed = seed
         agent_cfg.seed = seed
 
@@ -169,6 +181,12 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     # set the log directory for the environment (works for all environment types)
     env_cfg.log_dir = log_dir
 
+    # Launch only the simulation backends this configuration needs (Kit is not required for Newton).
+    with launch_simulation(env_cfg, args_cli):
+        _train(env_cfg, agent_cfg, log_dir, log_root_path)
+
+
+def _train(env_cfg, agent_cfg, log_dir, log_root_path):
     # create isaac environment
     env = gym.make(args_cli.task, cfg=env_cfg, render_mode="rgb_array" if args_cli.video else None)
 
@@ -199,12 +217,9 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     env = RslRlVecEnvWrapper(env, clip_actions=agent_cfg.clip_actions)
 
     # create runner from rsl-rl
-    if agent_cfg.class_name == "OnPolicyRunner":
-        runner = OnPolicyRunner(env, agent_cfg.to_dict(), log_dir=log_dir, device=agent_cfg.device)
-    elif agent_cfg.class_name == "DistillationRunner":
-        runner = DistillationRunner(env, agent_cfg.to_dict(), log_dir=log_dir, device=agent_cfg.device)
-    else:
-        raise ValueError(f"Unsupported runner class: {agent_cfg.class_name}")
+    # AtomicOnPolicyRunner: atomic checkpoint writes, so a background uploader never copies a partial file
+    runner_cls = {"OnPolicyRunner": AtomicOnPolicyRunner}.get(agent_cfg.class_name) or resolve_callable(agent_cfg.class_name)
+    runner = runner_cls(env, agent_cfg.to_dict(), log_dir=log_dir, device=agent_cfg.device)
     # write git state to logs
     runner.add_git_repo_to_log(__file__)
     # load the checkpoint
@@ -212,13 +227,23 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         print(f"[INFO]: Loading model checkpoint from: {resume_path}")
         # load previously trained model
         runner.load(resume_path)
+    elif args_cli.teacher_path is not None:
+        # A PPO checkpoint: RSL-RL distillation loads its actor_state_dict into the teacher only.
+        print(f"[INFO]: Loading the teacher from PPO checkpoint: {args_cli.teacher_path}")
+        runner.load(retrieve_file_path(args_cli.teacher_path))
 
     # dump the configuration into log-directory
     dump_yaml(os.path.join(log_dir, "params", "env.yaml"), env_cfg)
     dump_yaml(os.path.join(log_dir, "params", "agent.yaml"), agent_cfg)
 
-    # run training
-    runner.learn(num_learning_iterations=agent_cfg.max_iterations, init_at_random_ep_len=True)
+    # run training; --max_iterations is the total, so a resumed run trains only the remainder
+    remaining = agent_cfg.max_iterations
+    if agent_cfg.resume:
+        runner.current_learning_iteration += 1
+        remaining = agent_cfg.max_iterations - runner.current_learning_iteration
+        print(f"[INFO]: Resuming at iteration {runner.current_learning_iteration}; {remaining} remaining.")
+    if remaining > 0:
+        runner.learn(num_learning_iterations=remaining, init_at_random_ep_len=True)
 
     # close the simulator
     env.close()
@@ -227,5 +252,3 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
 if __name__ == "__main__":
     # run the main function
     main()
-    # close sim app
-    simulation_app.close()

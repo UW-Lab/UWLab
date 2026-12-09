@@ -1,12 +1,7 @@
-Sim2Real: SysID & RL Finetuning
-================================
+Sim2Real: System Identification
+===============================
 
-.. note::
-
-   This workflow is expected to work with Isaac Lab 3.0 but has not yet been tested.
-   Validation is planned; use UWLab ``v1.3.0`` as the legacy reference.
-
-This guide bridges sim-to-real via system identification and policy finetuning. Finetuning uses a curriculum: sim dynamics shift toward your sys-id'd parameters (with higher OSC gains to compensate for friction, since policies do not train well under high friction from scratch), and action scale is reduced so the policy runs slower and transfers better to the real robot.
+This guide covers robot calibration, system identification, and camera alignment for sim-to-real transfer. Train the state policy first, then train the RGB student with DAgger.
 
 Our system identification follows the `PACE <https://arxiv.org/abs/2509.06342>`_ framework by Bjelonic et al.
 
@@ -17,15 +12,13 @@ Our system identification follows the `PACE <https://arxiv.org/abs/2509.06342>`_
 Pipeline overview
 -----------------
 
-1. **Robot setup**: UR5e/UR7e hardware config, robot calibration & USD, FK verification, metadata. Re-run reset state collection and RL training from :doc:`rl_training` (geometry-dependent). Install the diffusion_policy repo for real-robot control and sysid data collection.
+1. **Robot setup**: UR7e hardware config, robot calibration & USD, FK verification, metadata. Install the diffusion_policy repo for real-robot control and sysid data collection.
 
 2. **System identification**: Collect chirp on real robot, run CMA-ES in UWLab, verify fit, write sysid params to metadata, teleop to verify.
 
-3. **Finetune**: Select best Stage-1 checkpoint, finetune with ADR, evaluate.
+3. **Camera & hardware setup**: Mount the D415 wrist and D435 side cameras, print task objects, and calibrate camera extrinsics.
 
-4. **Camera & hardware setup**: Mount cameras (D415/D435/D455), print task objects, calibrate camera extrinsics.
-
-5. **Next**: :doc:`distillation` for vision policy training and real-robot deployment.
+4. **Next**: :doc:`distillation` for vision policy training and real-robot deployment.
 
 ----
 
@@ -37,39 +30,29 @@ Robot Setup
 Installing Diffusion Policy
 ----------------------------
 
-You need this codebase to control the real UR5e/UR7e. Real-robot deployment uses a **separate** conda environment (``robodiff``) so it does not conflict with Isaac Sim / UWLab. On Ubuntu, install RealSense SDK dependencies first if you will use cameras; see the `Diffusion Policy README <https://github.com/WEIRDLabUW/diffusion_policy/tree/omnireset>`_ (use the ``omnireset`` branch).
-
-Clone the repo as a sibling to UWLab (skip the clone if you already did this for :doc:`distillation`):
-
-.. code:: text
-
-   <parent_dir>/
-       UWLab/
-       diffusion_policy/
+The real UR7e is controlled from the `diffusion_policy <https://github.com/WEIRDLabUW/diffusion_policy/tree/omnireset>`_ repo (``omnireset`` branch), which has its own conda environment (``robodiff_real``). It is independent of UWLab, so clone it anywhere on the robot machine. On Ubuntu, install the RealSense SDK dependencies first if you will use cameras; see the `Diffusion Policy README <https://github.com/WEIRDLabUW/diffusion_policy/tree/omnireset>`_.
 
 .. code:: bash
 
-   conda deactivate                # exit env_uwlab if active
-   cd <parent_dir>
    git clone -b omnireset https://github.com/WEIRDLabUW/diffusion_policy.git
    cd diffusion_policy
    mamba env create -f conda_environment_real.yaml   # or: conda env create -f conda_environment_real.yaml
    conda activate robodiff_real
    python -m pip install -e .
 
-UR5e/UR7e Setup
+UR7e Setup
 ----------------------------
 
-The real UR5e/UR7e must be configured for external control (network, security, External Control URCap, Robotiq 2F-85 URCap). For step-by-step instructions, see the diffusion policy repo's `README_ur5e.md <https://github.com/WEIRDLabUW/diffusion_policy/blob/omnireset/README_ur5e.md>`_.
+The real UR7e must be configured for external control (network, security, External Control URCap, Robotiq 2F-85 URCap). Check the robot controller's external-control and safety settings before running the real-robot scripts.
 
 Robot Calibration & URDF
 ----------------------------
 
-Every UR5e/UR7e differs from the nominal model in link lengths, joint angles, and zero offsets, which compounds to significant end-effector error. To fix this, generate a calibrated URDF from your robot's factory calibration and update the robot USD.
+Every UR7e differs from the nominal model in link lengths, joint angles, and zero offsets, which compounds to significant end-effector error. To fix this, generate a calibrated URDF from your robot's factory calibration and update the robot USD.
 
 **1. Extract calibration and generate calibrated URDF**
 
-Install ROS 2 and set up the UR robot driver following the `NVIDIA Isaac ROS Universal Robots setup guide <https://nvidia-isaac-ros.github.io/robots/universal_robots/index.html>`_. Run their calibration script to extract your robot's joint offsets into ``ur5e_calibration.yaml``, then generate a calibrated URDF:
+Install ROS 2 and set up the UR robot driver following the `NVIDIA Isaac ROS Universal Robots setup guide <https://nvidia-isaac-ros.github.io/robots/universal_robots/index.html>`_. Run their calibration script to extract your robot's joint offsets into ``ur7e_calibration.yaml``, then generate a calibrated URDF:
 
 .. code:: bash
 
@@ -78,19 +61,19 @@ Install ROS 2 and set up the UR robot driver following the `NVIDIA Isaac ROS Uni
    ros2 run xacro xacro \
      /opt/ros/rolling/share/ur_description/urdf/ur.urdf.xacro \
      ur_type:=ur5e \
-     name:=ur5e \
-     kinematics_params:=$HOME/ur5e_calibration.yaml \
-     > /path/to/ur5e_calibrated.urdf
+     name:=ur7e \
+     kinematics_params:=$HOME/ur7e_calibration.yaml \
+     > /path/to/ur7e_calibrated.urdf
 
    sed 's|package://ur_description|/opt/ros/rolling/share/ur_description|g' \
-     /path/to/ur5e_calibrated.urdf \
-     > /path/to/ur5e_calibrated_absolute.urdf
+     /path/to/ur7e_calibrated.urdf \
+     > /path/to/ur7e_calibrated_absolute.urdf
 
 **2. Update the robot USD**
 
 Download the existing calibrated robot USD from
 `here <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/83860532010b2737aa80d6e8621235ee554186f0/Robots/UniversalRobots/Ur5e2f85RobotiqGripperCalibrated/ur5e_robotiq_gripper_d415_mount_safety_calibrated.usd>`__
-and open it in Isaac Sim. Replace the UR5e/UR7e arm in the USD with the URDF of your newly calibrated UR5e/UR7e. After replacing the arm, relink the joint that attaches the gripper to the arm. This joint connection must be re-established in Isaac Sim for the gripper to remain properly attached.
+and open it in Isaac Sim. Replace the UR7e arm in the USD with the URDF of your newly calibrated UR7e. After replacing the arm, relink the joint that attaches the gripper to the arm. This joint connection must be re-established in Isaac Sim for the gripper to remain properly attached.
 
 **3. Verify alignment**
 
@@ -100,7 +83,7 @@ Collect (joint_pos, ee_pose) pairs from the simulator using IK-based workspace s
 
    # In UWLab (env_uwlab)
    conda activate env_uwlab
-   cd <parent_dir>/UWLab
+   cd UWLab
    python scripts_v2/tools/sim2real/collect_fk_pairs.py \
        --num_samples 4 --output /tmp/fk_pairs.npz --visualizer none
 
@@ -108,7 +91,7 @@ Collect (joint_pos, ee_pose) pairs from the simulator using IK-based workspace s
 
    # In diffusion_policy (robodiff_real)
    conda activate robodiff_real
-   cd <parent_dir>/diffusion_policy
+   cd diffusion_policy
    python scripts/sim2real/test_fk_comparison.py --pairs /tmp/fk_pairs.npz
 
 This verifies that the real-world analytical FK (``ur5e_kinematics.py``) matches the physics engine's body transforms from the calibrated USD. A mismatch indicates a stale USD, wrong calibration constants, or a frame-convention bug.
@@ -125,9 +108,9 @@ Place the calibrated USD and a ``metadata.yaml`` side by side:
 
 Copy the base ``metadata.yaml`` from `here <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab3/Robots/UniversalRobots/Ur5e2f85RobotiqGripperCalibrated/metadata.yaml>`__ and update the ``calibrated_joints`` (xyz/rpy) and ``link_inertials`` (masses/coms/inertias) sections with the values from your calibrated URDF. The ``sysid`` block will be filled in after :ref:`system identification <sysid-section>` below.
 
-**5. Recollect reset states & retrain**
+**5. Retrain for changed geometry**
 
-With the new USD, re-run reset state collection and RL training from :doc:`rl_training`. The reset datasets are geometry-dependent, so they must be regenerated whenever the USD changes.
+With the new USD, retrain the state policy from :doc:`rl_training`. Saved reset banks are geometry-dependent and must match the calibrated USD.
 
 .. tip::
 
@@ -144,12 +127,12 @@ System identification calibrates simulation parameters (armature, friction, moto
 
 **1. Collect real-world data**
 
-Run a chirp (frequency-sweep) trajectory on the real UR5e/UR7e under the calibrated OSC controller and record joint positions and target poses at 500 Hz:
+Run a chirp (frequency-sweep) trajectory on the real UR7e under the calibrated OSC controller and record joint positions and target poses at 500 Hz:
 
 .. code:: bash
 
    conda activate robodiff_real
-   cd <parent_dir>/diffusion_policy
+   cd diffusion_policy
    python scripts/sim2real/collect_sysid_data.py \
        --robot_ip 192.168.1.10 \
        --output /tmp/sysid_data_real.pt \
@@ -162,8 +145,8 @@ Use CMA-ES to optimize simulator dynamics parameters (armature, friction, motor 
 .. code:: bash
 
    conda activate env_uwlab
-   cd <parent_dir>/UWLab
-   python scripts_v2/tools/sim2real/sysid_ur5e_osc.py --visualizer none \
+   cd UWLab
+   python scripts_v2/tools/sim2real/sysid_ur7e_osc.py --visualizer none \
        --num_envs 512 \
        --real_data /tmp/sysid_data_real.pt \
        --max_iter 200
@@ -186,205 +169,13 @@ Inspect the overlay plots. A good fit should show close tracking across all join
 
 **4. Save parameters**
 
-Replace the ``sysid`` block in ``metadata.yaml`` (next to your robot USD) with the identified values for ``armature``, ``static_friction``, ``dynamic_ratio``, and ``viscous_friction``. These are loaded automatically during finetuning and evaluation. See the current calibrated robot's `metadata.yaml <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab3/Robots/UniversalRobots/Ur5e2f85RobotiqGripperCalibrated/metadata.yaml>`_ for reference.
+Replace the ``sysid`` block in ``metadata.yaml`` (next to your robot USD) with the identified values for ``armature``, ``static_friction``, ``dynamic_ratio``, and ``viscous_friction``. These parameters are used by the calibrated simulation setup. See the current calibrated robot's `metadata.yaml <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab3/Robots/UniversalRobots/Ur5e2f85RobotiqGripperCalibrated/metadata.yaml>`_ for reference.
 
-**5. Teleop to verify motion**
+**5. Verify motion**
 
-Teleop the real robot and confirm it moves sensibly (no stalling or sluggish tracking). If it stalls, increase OSC gains. For Mello setup (calibrate, stream, test connection), see the diffusion policy repo's `README_ur5e.md <https://github.com/WEIRDLabUW/diffusion_policy/blob/omnireset/README_ur5e.md>`_. From the diffusion_policy repo root:
-
-.. code:: bash
-
-   conda activate robodiff_real
-   cd <parent_dir>/diffusion_policy
-   python demo_real_robot.py -o <output_dir> --robot_ip <ur5e_ip>
-
-To tune gains if the arm lags or stalls, add ``--osc_kp_pos`` and ``--osc_kp_rot``.
-
-----
-
-Select Best Checkpoint & Finetune with ADR
---------------------------------------------
-
-Some policies transfer better than others. As an offline proxy, evaluate candidate checkpoints under action noise and pick the one with the highest success rate, then finetune it with `ADR (Automatic Domain Randomization) <https://arxiv.org/abs/1910.07113>`__. Finetuning uses the identified sysid parameters as the center of a randomization range that ADR automatically expands, producing a policy robust to real-world variation.
-
-ADR shifts the training distribution from zero friction, armature, and motor delay toward a randomization band around the sys-id'd values. OSC gains increase to compensate for higher friction. Action scale is reduced over the curriculum to slow the policy down for safer real-world transfer.
-
-Minimum env counts for stable finetuning: Peg 4096 (1 GPU), Leg 16384 per GPU (4 GPUs, 65536 total), Drawer 8192 (1 GPU). Download Stage 1 checkpoints from :doc:`index` and pass them via ``--resume_path``.
-
-All commands below run in the ``env_uwlab`` environment from the UWLab directory:
-
-.. code:: bash
-
-   conda activate env_uwlab
-   cd <parent_dir>/UWLab
-
-.. tab-set::
-
-   .. tab-item:: Peg Insertion
-
-      **Select best checkpoint**
-
-      .. code:: bash
-
-         python scripts_v2/tools/sim2real/eval_robustness.py \
-             --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-             --checkpoints ckpt_seed1.pt ckpt_seed2.pt ckpt_seed3.pt \
-             --action_noise 2.0 \
-             --eval_steps 1000 \
-             --num_envs 4096 \
-             --visualizer none \
-             env.scene.insertive_object=peg \
-             env.scene.receptive_object=peghole
-
-      **Train** (4096 envs, 1 GPU)
-
-      .. code:: bash
-
-         python scripts/reinforcement_learning/rsl_rl/train.py \
-             --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Finetune-v0 \
-             --num_envs 4096 \
-             --logger wandb \
-             --visualizer none \
-             --resume_path <stage1_checkpoint.pt> \
-             env.scene.insertive_object=peg \
-             env.scene.receptive_object=peghole
-
-      **Evaluate**
-
-      .. code:: bash
-
-         python scripts/reinforcement_learning/rsl_rl/play.py \
-             --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Finetune-Play-v0 \
-             --num_envs 1 \
-             --checkpoint <finetuned_checkpoint.pt> \
-             env.scene.insertive_object=peg \
-             env.scene.receptive_object=peghole
-
-      **Finetuning Curves**
-
-      .. list-table::
-         :widths: 50 50
-         :class: borderless
-
-         * - .. figure:: ../../../source/_static/publications/omnireset/finetune_peg_curriculum_seeds.jpg
-                :width: 100%
-                :alt: Peg finetune curriculum over updates
-
-           - .. figure:: ../../../source/_static/publications/omnireset/finetune_peg_curriculum_seeds_walltime.jpg
-                :width: 100%
-                :alt: Peg finetune curriculum over wall clock time
-
-   .. tab-item:: Leg Twisting
-
-      **Select best checkpoint**
-
-      .. code:: bash
-
-         python scripts_v2/tools/sim2real/eval_robustness.py \
-             --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-             --checkpoints ckpt_seed1.pt ckpt_seed2.pt ckpt_seed3.pt \
-             --action_noise 2.0 \
-             --eval_steps 1000 \
-             --num_envs 4096 \
-             --visualizer none \
-             env.scene.insertive_object=fbleg \
-             env.scene.receptive_object=fbtabletop
-
-      **Train** (16384 envs per GPU × 4 GPUs)
-
-      .. code:: bash
-
-         python -m torch.distributed.run \
-             --nnodes 1 \
-             --nproc_per_node 4 \
-             scripts/reinforcement_learning/rsl_rl/train.py \
-             --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Finetune-v0 \
-             --num_envs 16384 \
-             --logger wandb \
-             --visualizer none \
-             --distributed \
-             --resume_path <stage1_checkpoint.pt> \
-             env.scene.insertive_object=fbleg \
-             env.scene.receptive_object=fbtabletop
-
-      **Evaluate**
-
-      .. code:: bash
-
-         python scripts/reinforcement_learning/rsl_rl/play.py \
-             --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Finetune-Play-v0 \
-             --num_envs 1 \
-             --checkpoint <finetuned_checkpoint.pt> \
-             env.scene.insertive_object=fbleg \
-             env.scene.receptive_object=fbtabletop
-
-      **Finetuning Curves**
-
-      .. list-table::
-         :widths: 50 50
-         :class: borderless
-
-         * - .. figure:: ../../../source/_static/publications/omnireset/finetune_leg_curriculum_seeds.jpg
-                :width: 100%
-                :alt: Leg finetune curriculum over updates
-
-           - .. figure:: ../../../source/_static/publications/omnireset/finetune_leg_curriculum_seeds_walltime.jpg
-                :width: 100%
-                :alt: Leg finetune curriculum over wall clock time
-
-   .. tab-item:: Drawer Assembly
-
-      **Select best checkpoint**
-
-      .. code:: bash
-
-         python scripts_v2/tools/sim2real/eval_robustness.py \
-             --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-             --checkpoints ckpt_seed1.pt ckpt_seed2.pt ckpt_seed3.pt \
-             --action_noise 2.0 \
-             --eval_steps 1000 \
-             --num_envs 4096 \
-             --visualizer none \
-             env.scene.insertive_object=fbdrawerbottom \
-             env.scene.receptive_object=fbdrawerbox
-
-      **Train** (8192 envs, 1 GPU)
-
-      .. code:: bash
-
-         python scripts/reinforcement_learning/rsl_rl/train.py \
-             --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Finetune-v0 \
-             --num_envs 8192 \
-             --logger wandb \
-             --visualizer none \
-             --resume_path <stage1_checkpoint.pt> \
-             env.scene.insertive_object=fbdrawerbottom \
-             env.scene.receptive_object=fbdrawerbox
-
-      **Evaluate**
-
-      .. code:: bash
-
-         python scripts/reinforcement_learning/rsl_rl/play.py \
-             --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Finetune-Play-v0 \
-             --num_envs 1 \
-             --checkpoint <finetuned_checkpoint.pt> \
-             env.scene.insertive_object=fbdrawerbottom \
-             env.scene.receptive_object=fbdrawerbox
-
-      **Finetuning Curves**
-
-      .. list-table::
-         :widths: 50 50
-         :class: borderless
-
-         * - .. figure:: ../../../source/_static/publications/omnireset/finetune_drawer_curriculum_seeds.jpg
-                :width: 100%
-                :alt: Drawer finetune curriculum over updates
-
-           - .. figure:: ../../../source/_static/publications/omnireset/finetune_drawer_curriculum_seeds_walltime.jpg
-                :width: 100%
-                :alt: Drawer finetune curriculum over wall clock time
+Use the robot teach pendant to move through the calibrated workspace and
+confirm the arm tracks without stalling or sluggish motion. Check the system
+identification fit again if it does not.
 
 ----
 
@@ -393,18 +184,18 @@ All commands below run in the ``env_uwlab`` environment from the UWLab directory
 Camera & Hardware Setup
 -----------------------
 
-We use a **three-camera setup** with Intel RealSense depth cameras:
+The current DAgger student uses **two Intel RealSense cameras**:
 
 * **Wrist camera**: D415 mounted on the Robotiq 2F-85 gripper via a 3D-printed bracket.
-* **Two third-person cameras**: D435 and D455 on tripods, providing front and side views.
+* **Side camera**: D435 mounted off the robot, viewing the workspace.
 
-Any combination of D415 / D435 / D455 works for any of the three viewpoints (the D455 has a wider baseline and higher depth quality, so prefer it when available).
+Match the camera poses and intrinsics to the training configuration before deployment.
 
 .. figure:: ../../../source/_static/publications/omnireset/camera_setup.jpg
    :width: 80%
-   :alt: Three-camera setup with UR5e/UR7e, Robotiq gripper, and Intel RealSense cameras
+   :alt: Example UR7e camera setup with RealSense cameras
 
-   Example three-camera setup: D415 on wrist, D455 front, D435 side.
+   Example camera setup; the DAgger student uses the wrist and side views.
 
 **3D-printed assets**
 
@@ -446,52 +237,15 @@ Virtual cameras in simulation must match your real camera poses and intrinsics s
 
 .. tip::
 
-   **Wrist camera calibration:** Put the UR5e/UR7e into zero-gravity (freedrive) mode and manually position the arm so the wrist camera has a clear view of the ArUco marker.
+   **Wrist camera calibration:** Put the UR7e into zero-gravity (freedrive) mode and manually position the arm so the wrist camera has a clear view of the ArUco marker.
 
 **Calibration workflow**
 
-Calibrate one camera at a time. For each camera: (a) run ArUco calibration and capture a reference RGB on the real robot, (b) convert extrinsics, (c) interactively align the sim camera to the real image, then (d) paste the result into the config. **Unplug all other cameras** while calibrating one.
+Calibrate the side and wrist cameras one at a time. For each camera: (a) run ArUco calibration and capture a reference RGB on the real robot, (b) convert extrinsics, (c) interactively align the sim camera to the real image, then (d) paste the result into the config. **Unplug the other camera** while calibrating one.
 
 Real-world scripts live in the `diffusion_policy <https://github.com/WEIRDLabUW/diffusion_policy/tree/omnireset>`_ repo (``omnireset`` branch) under ``scripts/sim2real/``. The interactive alignment tool lives in UWLab.
 
 .. tab-set::
-
-   .. tab-item:: Front Camera
-
-      **Step 1: Calibrate & capture (diffusion_policy, robodiff_real)**
-
-      .. code:: bash
-
-         conda activate robodiff_real
-         cd <parent_dir>/diffusion_policy
-         python scripts/sim2real/0_camera_calibrate.py
-         python scripts/sim2real/1_camera_get_rgb.py
-         python scripts/sim2real/2_get_isaacsim_extrinsics.py
-
-      Copy the ``pos``, ``rot``, and ``focal_length`` printed by ``2_get_isaacsim_extrinsics.py`` into the corresponding ``front_camera`` entry in ``camera_align_cfg.py`` as the initial guess for interactive alignment.
-
-      **Step 2: Interactive alignment (UWLab, env_uwlab)**
-
-      .. code:: bash
-
-         conda activate env_uwlab
-         cd <parent_dir>/UWLab
-         python scripts_v2/tools/sim2real/align_cameras.py \
-             --visualizer none \
-             --camera front_camera \
-             --real_image /path/to/real_front.png \
-             --joint_angles <j1> <j2> <j3> <j4> <j5> <j6>
-
-      Replace ``<j1>`` … ``<j6>`` with the real robot's joint angles in degrees at the pose used when capturing the reference image.
-
-      Press ``p`` to print the calibrated ``pos``, ``rot``, and ``focal_length``.
-
-      .. figure:: ../../_static/publications/omnireset/example_blend_front_camera.png
-         :width: 80%
-         :align: center
-         :alt: Example blend after aligning the front camera
-
-         Sample aligned sim-to-real blend (50% opacity).
 
    .. tab-item:: Side Camera
 
@@ -500,7 +254,7 @@ Real-world scripts live in the `diffusion_policy <https://github.com/WEIRDLabUW/
       .. code:: bash
 
          conda activate robodiff_real
-         cd <parent_dir>/diffusion_policy
+         cd diffusion_policy
          python scripts/sim2real/0_camera_calibrate.py
          python scripts/sim2real/1_camera_get_rgb.py
          python scripts/sim2real/2_get_isaacsim_extrinsics.py
@@ -512,7 +266,7 @@ Real-world scripts live in the `diffusion_policy <https://github.com/WEIRDLabUW/
       .. code:: bash
 
          conda activate env_uwlab
-         cd <parent_dir>/UWLab
+         cd UWLab
          python scripts_v2/tools/sim2real/align_cameras.py \
              --visualizer none \
              --camera side_camera \
@@ -537,7 +291,7 @@ Real-world scripts live in the `diffusion_policy <https://github.com/WEIRDLabUW/
       .. code:: bash
 
          conda activate robodiff_real
-         cd <parent_dir>/diffusion_policy
+         cd diffusion_policy
          python scripts/sim2real/0_camera_calibrate.py
          python scripts/sim2real/1_camera_get_rgb.py
          python scripts/sim2real/2_get_isaacsim_extrinsics.py
@@ -549,7 +303,7 @@ Real-world scripts live in the `diffusion_policy <https://github.com/WEIRDLabUW/
       .. code:: bash
 
          conda activate env_uwlab
-         cd <parent_dir>/UWLab
+         cd UWLab
          python scripts_v2/tools/sim2real/align_cameras.py \
              --visualizer none \
              --camera wrist_camera \
@@ -569,31 +323,31 @@ Real-world scripts live in the `diffusion_policy <https://github.com/WEIRDLabUW/
 
 **Update config**
 
-After aligning each camera, paste the resulting ``pos``, ``rot``, and ``focal_length`` into ``data_collection_rgb_cfg.py``:
+After aligning each camera, paste the resulting ``pos``, ``rot``, and ``focal_length`` into the side and wrist camera mounts in ``rgb_scene_cfg.py``, from which the DAgger scene copies them:
 
 .. code:: text
 
-   source/uwlab_tasks/.../omnireset/config/ur5e_robotiq_2f85/data_collection_rgb_cfg.py
+   source/uwlab_tasks/.../omnireset/config/ur7e_robotiq_2f85/rgb_scene_cfg.py
 
-Update the ``TiledCameraCfg`` entries (``front_camera``, ``side_camera``, ``wrist_camera``) with the calibrated values. Also update the corresponding ``base_position`` and ``base_rotation`` in the randomization events (``randomize_front_camera``, ``randomize_side_camera``, ``randomize_wrist_camera``) to match.
+Update the side and wrist camera definitions with the calibrated values; the camera pose randomization is centered on them.
 
 .. caution::
 
-   Since the Isaac Lab 3.0 bump, every ``rot`` / ``base_rotation`` in these configs is a quaternion in
+   Every ``rot`` in these configs is a quaternion in
    ``(x, y, z, w)`` order. ``align_cameras.py`` prints its ``rot`` in that order. ``2_get_isaacsim_extrinsics.py``
-   in the diffusion_policy repo prints the 2.x ``(w, x, y, z)`` order, so move the first element to the end
+   in the diffusion_policy repo prints ``(w, x, y, z)`` order, so move the first element to the end
    before pasting its output (or convert with
    ``isaaclab.utils.math.convert_quat(q, to="xyzw")``). A quaternion pasted in the old order is a
    different camera pose, not an error.
 
-With calibrated cameras, proceed to :doc:`distillation` to collect RGB demos, train a vision policy, evaluate in sim, and deploy on the real robot.
+With calibrated cameras, proceed to :doc:`distillation` to train the DAgger student.
 
 ----
 
 Citations
 ---------
 
-If you use the system identification pipeline, please cite PACE. If you use the ADR finetuning, please also cite OpenAI's ADR work. The leg-twisting and drawer-assembly tasks are based on FurnitureBench. For real-robot deployment and the diffusion_policy codebase, cite Diffusion Policy:
+If you use the system identification pipeline, please cite PACE. The leg-twisting and drawer-assembly tasks are based on FurnitureBench. For real-robot deployment and the diffusion_policy codebase, cite Diffusion Policy:
 
 .. code:: bibtex
 
@@ -625,14 +379,4 @@ If you use the system identification pipeline, please cite PACE. If you use the 
      archivePrefix={arXiv},
      primaryClass={cs.RO},
      url={https://arxiv.org/abs/2305.12821},
-   }
-
-   @article{akkaya2019solving,
-     title         = {Solving Rubik's Cube with a Robot Hand},
-     author        = {Akkaya, Ilge and Andrychowicz, Marcin and Chociej, Maciek and Litwin, Mateusz and McGrew, Bob and Petron, Arthur and Paino, Alex and Plappert, Matthias and Powell, Glenn and Ribas, Raphael and others},
-     journal       = {arXiv preprint arXiv:1910.07113},
-     year          = {2019},
-     eprint        = {1910.07113},
-     archivePrefix = {arXiv},
-     primaryClass  = {cs.LG},
    }

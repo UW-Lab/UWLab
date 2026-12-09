@@ -3,14 +3,14 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
-import torch
+from __future__ import annotations
 
-from isaaclab.assets import Articulation, RigidObject
-from isaaclab.envs import ManagerBasedRLEnv
+import torch
+from typing import TYPE_CHECKING
+
 from isaaclab.managers import SceneEntityCfg
 from isaaclab.managers.manager_base import ManagerTermBase
 from isaaclab.managers.manager_term_cfg import RewardTermCfg
-from isaaclab.sensors import ContactSensor
 
 
 def joint_vel_limit_pen(
@@ -153,6 +153,11 @@ import os
 import torch.nn.functional as F
 from torch import nn
 
+if TYPE_CHECKING:
+    from isaaclab.assets import Articulation, RigidObject
+    from isaaclab.envs import ManagerBasedRLEnv
+    from isaaclab.sensors import ContactSensor
+
 
 class RNDCuriosityNet(nn.Module):
     def __init__(self, in_dim, out_dim, n_hid):
@@ -265,7 +270,14 @@ def torque_limits(
 ) -> torch.Tensor:
     asset: Articulation = env.scene[asset_cfg.name]
     computed_torque = asset.data.computed_torque.torch[:, asset_cfg.joint_ids].abs()  # shape: [batch, joint]
-    limits = ratio * asset.actuators.get(actuator_name).effort_limit
+    # the actuator model's effort limit, or the configured one for groups the simulator's own actuators run
+    limit = getattr(asset.actuators.get(actuator_name), "actuator_effort_limit", None)
+    if limit is None:
+        actuator_cfg = asset.cfg.actuators[actuator_name]
+        limit = actuator_cfg.actuator_effort_limit
+        if limit is None:  # deprecated alias, still used by some robot configs
+            limit = actuator_cfg.effort_limit
+    limits = ratio * limit
     out_of_limits = torch.clamp(computed_torque - limits, min=0)
     return torch.sum(out_of_limits, dim=1)
 
@@ -404,7 +416,7 @@ class GaitReward(ManagerTermBase):
         async_reward = async_reward_0 * async_reward_1 * async_reward_2 * async_reward_3
         # only enforce gait if cmd > 0
         # cmd = torch.norm(env.command_manager.get_command("base_velocity"), dim=1)
-        body_vel = torch.linalg.norm(self.asset.data.root_com_lin_vel_b[:, :2], dim=1)
+        body_vel = torch.linalg.norm(self.asset.data.root_com_lin_vel_b.torch[:, :2], dim=1)
         distance = torch.norm(env.command_manager.get_command("target_cmd")[:, :2], dim=1)
         approach_gait_rew = torch.where(
             ((distance > 0.4) & (body_vel > self.velocity_threshold)), sync_reward * async_reward, 0.0
@@ -418,8 +430,8 @@ class GaitReward(ManagerTermBase):
 
     def _sync_reward_func(self, foot_0: int, foot_1: int) -> torch.Tensor:
         """Reward synchronization of two feet."""
-        air_time = self.contact_sensor.data.current_air_time
-        contact_time = self.contact_sensor.data.current_contact_time
+        air_time = self.contact_sensor.data.current_air_time.torch
+        contact_time = self.contact_sensor.data.current_contact_time.torch
         # penalize the difference between the most recent air time and contact time of synced feet pairs.
         se_air = torch.clip(torch.square(air_time[:, foot_0] - air_time[:, foot_1]), max=self.max_err**2)
         se_contact = torch.clip(torch.square(contact_time[:, foot_0] - contact_time[:, foot_1]), max=self.max_err**2)
@@ -427,8 +439,8 @@ class GaitReward(ManagerTermBase):
 
     def _async_reward_func(self, foot_0: int, foot_1: int) -> torch.Tensor:
         """Reward anti-synchronization of two feet."""
-        air_time = self.contact_sensor.data.current_air_time
-        contact_time = self.contact_sensor.data.current_contact_time
+        air_time = self.contact_sensor.data.current_air_time.torch
+        contact_time = self.contact_sensor.data.current_contact_time.torch
         # penalize the difference between opposing contact modes air time of feet 1 to contact time of feet 2
         # and contact time of feet 1 to air time of feet 2) of feet pairs that are not in sync with each other.
         se_act_0 = torch.clip(torch.square(air_time[:, foot_0] - contact_time[:, foot_1]), max=self.max_err**2)

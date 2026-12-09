@@ -5,13 +5,13 @@
 
 """
 Visualize system identification fit by replaying real waypoints through
-the manager-based Sysid env (same RelCartesianOSCAction as sysid_ur5e_osc.py).
+the manager-based Sysid env (same RelCartesianOSCAction as sysid_ur7e_osc.py).
 
 Loads a CMA-ES checkpoint, applies best params to the sim, runs closed-loop
 replay, and plots sim vs. real joint trajectories.
 
 Usage:
-    python scripts_v2/tools/sim2real/plot_sysid_fit.py --headless \
+    python scripts_v2/tools/sim2real/plot_sysid_fit.py --visualizer none \
         --checkpoint logs/sysid/YYYYMMDD_HHMMSS/checkpoint_0200.pt \
         --real_data sysid_data_real.pt
 """
@@ -43,14 +43,14 @@ from isaaclab.actuators import DelayedPDActuatorCfg
 from isaaclab.assets import Articulation
 from isaaclab.utils.math import convert_quat, subtract_frame_transforms
 
-from uwlab_assets.robots.ur5e_robotiq_gripper.kinematics import ARM_JOINT_NAMES, EE_BODY_NAME, NUM_ARM_JOINTS
+from uwlab_assets.robots.ur7e_robotiq_gripper.kinematics import ARM_JOINT_NAMES, EE_BODY_NAME, NUM_ARM_JOINTS
 
 import uwlab_tasks  # noqa: F401  # register gym envs
-from uwlab_tasks.manager_based.manipulation.omnireset.config.ur5e_robotiq_2f85.sysid_cfg import SysidEnvCfg
+from uwlab_tasks.manager_based.manipulation.omnireset.config.ur7e_robotiq_2f85.sysid_cfg import SysidEnvCfg
 from uwlab_tasks.manager_based.manipulation.omnireset.mdp.utils import settle_robot, target_pose_to_action
 
 # ============================================================================
-# Parameter application (same as sysid_ur5e_osc.py)
+# Parameter application (same as sysid_ur7e_osc.py)
 # ============================================================================
 
 
@@ -266,7 +266,7 @@ def main():
     wp_target_pos = wp_target_pos.to(device_str).float()
     wp_target_quat = wp_target_quat.to(device_str).float()
 
-    # Create env (same as sysid_ur5e_osc.py)
+    # Create env (same as sysid_ur7e_osc.py)
     env_cfg = SysidEnvCfg()
     env_cfg.scene.num_envs = 1
     env_cfg.scene.env_spacing = 2.0
@@ -296,7 +296,7 @@ def main():
         min_delay=0,
         max_delay=delay_max,
     )
-    env = gym.make("OmniReset-Ur5eRobotiq2f85-Sysid-v0", cfg=env_cfg)
+    env = gym.make("UW-UR7e-Sysid-v0", cfg=env_cfg)
     env.reset()
 
     unwrapped = env.unwrapped

@@ -3,14 +3,16 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
+import logging
 import torch
 import weakref
 
 import isaaclab.utils.math as math_utils
-import omni.log
 from isaaclab.utils.buffers import TimestampedBuffer
 
 from .articulation_view import ArticulationView
+
+logger = logging.getLogger(__name__)
 
 
 class ArticulationData:
@@ -275,7 +277,7 @@ class ArticulationData:
         """
 
         if not self._root_state_dep_warn and not self._ignore_dep_warn:
-            omni.log.warn(
+            logger.warning(
                 "DeprecationWarning: root_state_w and it's derived properties will be deprecated in a future release."
                 " Please use root_link_state_w or root_com_state_w."
             )
@@ -348,7 +350,7 @@ class ArticulationData:
         """
 
         if not self._body_state_dep_warn and not self._ignore_dep_warn:
-            omni.log.warn(
+            logger.warning(
                 "DeprecationWarning: body_state_w and it's derived properties will be deprecated in a future release."
                 " Please use body_link_state_w or body_com_state_w."
             )

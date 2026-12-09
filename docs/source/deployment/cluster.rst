@@ -194,18 +194,18 @@ will be used. If no profile is specified, the default profile ``base`` will be u
 directlty after the ``job`` command. All other arguments are passed to the Python executable. If no profile is
 defined, all arguments are passed to the Python executable.
 
-The training arguments are passed to the Python executable. As an example, the standard
-ANYmal rough terrain locomotion training can be executed with the following command:
+The training arguments are passed to the Python executable. As an example, ant training
+can be executed with the following command:
 
 .. code:: bash
 
-    ./docker/cluster/cluster_interface.sh job --task Isaac-Velocity-Rough-Anymal-C-v0 --headless --video --enable_cameras
+    ./docker/cluster/cluster_interface.sh job --task Isaac-Ant --video --enable_cameras
 
 The above will, in addition, also render videos of the training progress and store them under ``uwlab/logs`` directory.
 
 .. _Singularity: https://docs.sylabs.io/guides/2.6/user-guide/index.html
 .. _ETH Zurich Euler: https://www.gdc-docs.ethz.ch/EulerManual/site/overview/
-.. _PBS Official Site: https://openpbs.org/
+.. _PBS Official Site: https://github.com/openpbs/openpbs
 .. _apptainer: https://apptainer.org/
 .. _documentation: https://www.apptainer.org/docs/admin/main/installation.html#install-ubuntu-packages
 .. _SLURM documentation: https://www.slurm.schedmd.com/sbatch.html

@@ -3,23 +3,9 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
-import isaaclab.terrains.terrain_generator as terrain_generator
 from isaaclab import terrains as terrain_cfg
 
-from uwlab.terrains.utils import FlatPatchSamplingByRadiusCfg, PatchSamplingCfg
-
-
-def patched_find_flat_patches(*args, **kwargs) -> None:
-    patch_key = "patch_radius"
-    kwargs[patch_key]["patched"] = True
-    cfg_class = kwargs[patch_key]["cfg"]
-    cfg_class_args = {key: val for key, val in kwargs[patch_key].items() if key not in ["func", "cfg"]}
-    patch_sampling_cfg: PatchSamplingCfg = cfg_class(**cfg_class_args)
-    return patch_sampling_cfg.func(kwargs["wp_mesh"], kwargs["origin"], patch_sampling_cfg)
-
-
-terrain_generator.find_flat_patches = patched_find_flat_patches
-
+from uwlab.terrains.utils import FlatPatchSamplingByRadiusCfg
 
 GAP = terrain_cfg.MeshGapTerrainCfg(
     platform_width=3.0,

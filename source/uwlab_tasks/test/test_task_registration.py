@@ -42,7 +42,8 @@ for path in root.rglob('__init__.py'):
                     expected.add(keyword.value.value)
 assert expected
 assert expected <= set(gym.registry), sorted(expected - set(gym.registry))
-assert 'OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0' in expected
+# registered in a loop with a formatted ID, which the literal scan above does not see
+assert 'UW-OmniReset-Peg-Ur7e-RGBDAgger-v0' in gym.registry
 assert not any(name.startswith('uwlab_tasks.') and '.mdp' in name for name in sys.modules)
 print(f'Registered {len(expected)} declared task IDs without loading their MDPs')
 """

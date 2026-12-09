@@ -1,6 +1,19 @@
 Changelog
 ---------
 
+0.6.1 (2026-10-23)
+~~~~~~~~~~~~~~~~~~~
+
+Added
+^^^^^
+
+* Add SGS and NIST assets.
+
+Removed
+^^^^^^^
+
+* Remove the LEAP Hand and xArm + LEAP Hand robot configurations.
+
 0.6.0 (2026-09-28)
 ~~~~~~~~~~~~~~~~~~
 

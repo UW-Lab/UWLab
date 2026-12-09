@@ -13,9 +13,10 @@ Quick Start (Try in 2 Minutes)
 
 .. important::
 
-   Make sure you have completed the `installation <https://uw-lab.github.io/UWLab/main/source/setup/installation/pip_installation.html>`_ before running these commands.
+   Make sure you have completed the :doc:`installation </source/setup/installation/index>` before running these commands.
 
-Download our pretrained checkpoint and run evaluation.
+Run ``play.py`` for a task with its published checkpoint. ``--checkpoint`` takes a URL or a local path; a URL is
+downloaded once and cached in the system temporary directory.
 
 .. tab-set::
 
@@ -30,46 +31,13 @@ Download our pretrained checkpoint and run evaluation.
            </video>
          </div>
 
-      .. tab-set::
+      .. code:: bash
 
-         .. tab-item:: Seed 42
+         python scripts/reinforcement_learning/rsl_rl/play.py \
+             --task UW-OmniReset-Leg-Ur7e-v0 \
+             --num_envs 1 \
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/OmniReset/state_based_experts/leg/model.pt
 
-            .. code:: bash
-
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/83860532010b2737aa80d6e8621235ee554186f0/Policies/OmniReset/state_based_experts/leg_state_rl_expert_seed42.pt
-
-               python scripts/reinforcement_learning/rsl_rl/play.py \
-                   --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-                   --num_envs 1 \
-                   --checkpoint leg_state_rl_expert_seed42.pt \
-                   env.scene.insertive_object=fbleg \
-                   env.scene.receptive_object=fbtabletop
-
-         .. tab-item:: Seed 43
-
-            .. code:: bash
-
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/83860532010b2737aa80d6e8621235ee554186f0/Policies/OmniReset/state_based_experts/leg_state_rl_expert_seed43.pt
-
-               python scripts/reinforcement_learning/rsl_rl/play.py \
-                   --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-                   --num_envs 1 \
-                   --checkpoint leg_state_rl_expert_seed43.pt \
-                   env.scene.insertive_object=fbleg \
-                   env.scene.receptive_object=fbtabletop
-
-         .. tab-item:: Seed 44
-
-            .. code:: bash
-
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/83860532010b2737aa80d6e8621235ee554186f0/Policies/OmniReset/state_based_experts/leg_state_rl_expert_seed44.pt
-
-               python scripts/reinforcement_learning/rsl_rl/play.py \
-                   --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-                   --num_envs 1 \
-                   --checkpoint leg_state_rl_expert_seed44.pt \
-                   env.scene.insertive_object=fbleg \
-                   env.scene.receptive_object=fbtabletop
 
    .. tab-item:: Drawer Assembly
 
@@ -82,46 +50,13 @@ Download our pretrained checkpoint and run evaluation.
            </video>
          </div>
 
-      .. tab-set::
+      .. code:: bash
 
-         .. tab-item:: Seed 42
+         python scripts/reinforcement_learning/rsl_rl/play.py \
+             --task UW-OmniReset-Drawer-Ur7e-v0 \
+             --num_envs 1 \
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/OmniReset/state_based_experts/drawer/model.pt
 
-            .. code:: bash
-
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/83860532010b2737aa80d6e8621235ee554186f0/Policies/OmniReset/state_based_experts/drawer_state_rl_expert_seed42.pt
-
-               python scripts/reinforcement_learning/rsl_rl/play.py \
-                   --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-                   --num_envs 1 \
-                   --checkpoint drawer_state_rl_expert_seed42.pt \
-                   env.scene.insertive_object=fbdrawerbottom \
-                   env.scene.receptive_object=fbdrawerbox
-
-         .. tab-item:: Seed 43
-
-            .. code:: bash
-
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/83860532010b2737aa80d6e8621235ee554186f0/Policies/OmniReset/state_based_experts/drawer_state_rl_expert_seed43.pt
-
-               python scripts/reinforcement_learning/rsl_rl/play.py \
-                   --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-                   --num_envs 1 \
-                   --checkpoint drawer_state_rl_expert_seed43.pt \
-                   env.scene.insertive_object=fbdrawerbottom \
-                   env.scene.receptive_object=fbdrawerbox
-
-         .. tab-item:: Seed 44
-
-            .. code:: bash
-
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/83860532010b2737aa80d6e8621235ee554186f0/Policies/OmniReset/state_based_experts/drawer_state_rl_expert_seed44.pt
-
-               python scripts/reinforcement_learning/rsl_rl/play.py \
-                   --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-                   --num_envs 1 \
-                   --checkpoint drawer_state_rl_expert_seed44.pt \
-                   env.scene.insertive_object=fbdrawerbottom \
-                   env.scene.receptive_object=fbdrawerbox
 
    .. tab-item:: Peg Insertion
 
@@ -134,46 +69,13 @@ Download our pretrained checkpoint and run evaluation.
            </video>
          </div>
 
-      .. tab-set::
+      .. code:: bash
 
-         .. tab-item:: Seed 42
+         python scripts/reinforcement_learning/rsl_rl/play.py \
+             --task UW-OmniReset-Peg-Ur7e-v0 \
+             --num_envs 1 \
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/OmniReset/state_based_experts/peg/model.pt
 
-            .. code:: bash
-
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/83860532010b2737aa80d6e8621235ee554186f0/Policies/OmniReset/state_based_experts/peg_state_rl_expert_seed42.pt
-
-               python scripts/reinforcement_learning/rsl_rl/play.py \
-                   --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-                   --num_envs 1 \
-                   --checkpoint peg_state_rl_expert_seed42.pt \
-                   env.scene.insertive_object=peg \
-                   env.scene.receptive_object=peghole
-
-         .. tab-item:: Seed 43
-
-            .. code:: bash
-
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/83860532010b2737aa80d6e8621235ee554186f0/Policies/OmniReset/state_based_experts/peg_state_rl_expert_seed43.pt
-
-               python scripts/reinforcement_learning/rsl_rl/play.py \
-                   --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-                   --num_envs 1 \
-                   --checkpoint peg_state_rl_expert_seed43.pt \
-                   env.scene.insertive_object=peg \
-                   env.scene.receptive_object=peghole
-
-         .. tab-item:: Seed 44
-
-            .. code:: bash
-
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/83860532010b2737aa80d6e8621235ee554186f0/Policies/OmniReset/state_based_experts/peg_state_rl_expert_seed44.pt
-
-               python scripts/reinforcement_learning/rsl_rl/play.py \
-                   --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-                   --num_envs 1 \
-                   --checkpoint peg_state_rl_expert_seed44.pt \
-                   env.scene.insertive_object=peg \
-                   env.scene.receptive_object=peghole
 
    .. tab-item:: Rectangle on Wall
 
@@ -186,53 +88,13 @@ Download our pretrained checkpoint and run evaluation.
            </video>
          </div>
 
-      .. warning::
+      .. code:: bash
 
-         **Isaac Lab 3 regression:** Rectangle success stalls at 62-65%.
-         For now, use `UWLab v1.2.0 <https://github.com/UW-Lab/UWLab/tree/v1.2.0>`_
-         with Isaac Lab pinned to 2.x. Have a fix?
-         `Send a PR <https://github.com/UW-Lab/UWLab/pulls>`_. We'll take a look.
+         python scripts/reinforcement_learning/rsl_rl/play.py \
+             --task UW-OmniReset-Rectangle-Ur7e-v0 \
+             --num_envs 1 \
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/OmniReset/state_based_experts/rectangle/model.pt
 
-      .. tab-set::
-
-         .. tab-item:: Seed 42
-
-            .. code:: bash
-
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/83860532010b2737aa80d6e8621235ee554186f0/Policies/OmniReset/state_based_experts/rectangle_state_rl_expert_seed42.pt
-
-               python scripts/reinforcement_learning/rsl_rl/play.py \
-                   --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-                   --num_envs 1 \
-                   --checkpoint rectangle_state_rl_expert_seed42.pt \
-                   env.scene.insertive_object=rectangle \
-                   env.scene.receptive_object=wall
-
-         .. tab-item:: Seed 43
-
-            .. code:: bash
-
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/83860532010b2737aa80d6e8621235ee554186f0/Policies/OmniReset/state_based_experts/rectangle_state_rl_expert_seed43.pt
-
-               python scripts/reinforcement_learning/rsl_rl/play.py \
-                   --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-                   --num_envs 1 \
-                   --checkpoint rectangle_state_rl_expert_seed43.pt \
-                   env.scene.insertive_object=rectangle \
-                   env.scene.receptive_object=wall
-
-         .. tab-item:: Seed 44
-
-            .. code:: bash
-
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/83860532010b2737aa80d6e8621235ee554186f0/Policies/OmniReset/state_based_experts/rectangle_state_rl_expert_seed44.pt
-
-               python scripts/reinforcement_learning/rsl_rl/play.py \
-                   --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-                   --num_envs 1 \
-                   --checkpoint rectangle_state_rl_expert_seed44.pt \
-                   env.scene.insertive_object=rectangle \
-                   env.scene.receptive_object=wall
 
    .. tab-item:: Cube Stacking
 
@@ -245,46 +107,13 @@ Download our pretrained checkpoint and run evaluation.
            </video>
          </div>
 
-      .. tab-set::
+      .. code:: bash
 
-         .. tab-item:: Seed 42
+         python scripts/reinforcement_learning/rsl_rl/play.py \
+             --task UW-OmniReset-Cube-Ur7e-v0 \
+             --num_envs 1 \
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/OmniReset/state_based_experts/cube/model.pt
 
-            .. code:: bash
-
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/83860532010b2737aa80d6e8621235ee554186f0/Policies/OmniReset/state_based_experts/cube_state_rl_expert_seed42.pt
-
-               python scripts/reinforcement_learning/rsl_rl/play.py \
-                   --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-                   --num_envs 1 \
-                   --checkpoint cube_state_rl_expert_seed42.pt \
-                   env.scene.insertive_object=cube \
-                   env.scene.receptive_object=cube
-
-         .. tab-item:: Seed 43
-
-            .. code:: bash
-
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/83860532010b2737aa80d6e8621235ee554186f0/Policies/OmniReset/state_based_experts/cube_state_rl_expert_seed43.pt
-
-               python scripts/reinforcement_learning/rsl_rl/play.py \
-                   --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-                   --num_envs 1 \
-                   --checkpoint cube_state_rl_expert_seed43.pt \
-                   env.scene.insertive_object=cube \
-                   env.scene.receptive_object=cube
-
-         .. tab-item:: Seed 44
-
-            .. code:: bash
-
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/83860532010b2737aa80d6e8621235ee554186f0/Policies/OmniReset/state_based_experts/cube_state_rl_expert_seed44.pt
-
-               python scripts/reinforcement_learning/rsl_rl/play.py \
-                   --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-                   --num_envs 1 \
-                   --checkpoint cube_state_rl_expert_seed44.pt \
-                   env.scene.insertive_object=cube \
-                   env.scene.receptive_object=cube
 
    .. tab-item:: Cupcake on Plate
 
@@ -297,46 +126,13 @@ Download our pretrained checkpoint and run evaluation.
            </video>
          </div>
 
-      .. tab-set::
+      .. code:: bash
 
-         .. tab-item:: Seed 42
+         python scripts/reinforcement_learning/rsl_rl/play.py \
+             --task UW-OmniReset-Cupcake-Ur7e-v0 \
+             --num_envs 1 \
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/OmniReset/state_based_experts/cupcake/model.pt
 
-            .. code:: bash
-
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/83860532010b2737aa80d6e8621235ee554186f0/Policies/OmniReset/state_based_experts/cupcake_state_rl_expert_seed42.pt
-
-               python scripts/reinforcement_learning/rsl_rl/play.py \
-                   --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-                   --num_envs 1 \
-                   --checkpoint cupcake_state_rl_expert_seed42.pt \
-                   env.scene.insertive_object=cupcake \
-                   env.scene.receptive_object=plate
-
-         .. tab-item:: Seed 43
-
-            .. code:: bash
-
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/83860532010b2737aa80d6e8621235ee554186f0/Policies/OmniReset/state_based_experts/cupcake_state_rl_expert_seed43.pt
-
-               python scripts/reinforcement_learning/rsl_rl/play.py \
-                   --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-                   --num_envs 1 \
-                   --checkpoint cupcake_state_rl_expert_seed43.pt \
-                   env.scene.insertive_object=cupcake \
-                   env.scene.receptive_object=plate
-
-         .. tab-item:: Seed 44
-
-            .. code:: bash
-
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/83860532010b2737aa80d6e8621235ee554186f0/Policies/OmniReset/state_based_experts/cupcake_state_rl_expert_seed44.pt
-
-               python scripts/reinforcement_learning/rsl_rl/play.py \
-                   --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-                   --num_envs 1 \
-                   --checkpoint cupcake_state_rl_expert_seed44.pt \
-                   env.scene.insertive_object=cupcake \
-                   env.scene.receptive_object=plate
 
 ----
 
@@ -359,7 +155,7 @@ The full OmniReset pipeline from custom task creation to real-robot deployment:
      </div>
      <div style="font-size: 1.3em; color: #888;">&rarr;</div>
      <div style="background: #fff3e0; border: 2px solid #f57c00; border-radius: 8px; padding: 8px 12px; text-align: center; white-space: nowrap;">
-       <strong>3. Sys-ID &amp; Finetune</strong><br><span style="font-size: 0.85em; color: #555;">sim2real alignment</span>
+       <strong>3. Sys-ID &amp; Calibrate</strong><br><span style="font-size: 0.85em; color: #555;">sim2real alignment</span>
      </div>
      <div style="font-size: 1.3em; color: #888;">&rarr;</div>
      <div style="background: #f3e5f5; border: 2px solid #7b1fa2; border-radius: 8px; padding: 8px 12px; text-align: center; white-space: nowrap;">
@@ -372,9 +168,9 @@ The full OmniReset pipeline from custom task creation to real-robot deployment:
    **Most users only need step 2.** If you're training on one of our 6 existing tasks, jump straight to :doc:`rl_training`.
 
 - :doc:`new_task` -- Prepare USD assets, register object variants, verify in sim.
-- :doc:`rl_training` -- Collect reset states and train an RL policy from scratch. **Start here for most use cases.**
-- :doc:`sim2real` -- Robot calibration & USD, system identification, camera calibration, then ADR finetuning.
-- :doc:`distillation` -- Collect demos and train your own ResNet18-MLP vision policy. Deploy on real robot.
+- :doc:`rl_training` -- Train an RL policy from validated reset banks. **Start here for most use cases.**
+- :doc:`sim2real` -- Robot calibration & USD, system identification, and camera calibration.
+- :doc:`distillation` -- Train an RGB student with DAgger and prepare deployment.
 
 .. toctree::
    :maxdepth: 1
@@ -394,20 +190,16 @@ Compute & Hardware Requirements
    :header-rows: 1
    :widths: 30 70
 
-   * - Stage
+   * - Activity
      - Requirements
    * - Policy evaluation
      - 1 GPU.
    * - RL training
-     - 4 GPUs, 24+ GB VRAM each (e.g. L40S, 4090). Cube/Peg converge in ~8 hours on 4x L40S.
-   * - RL finetuning
-     - 1--4 GPUs depending on task (see :doc:`sim2real` for per-task env counts). Peg converges in ~8 hours on 1x L40S.
-   * - Demo collection
-     - 1 RTX GPU, 24+ GB VRAM (32 envs fit on an RTX 4090). 10K demos ~2 hours.
+     - 4 GPUs, 48 GB VRAM each (e.g. L40S). See :doc:`rl_training`.
    * - Vision policy training
-     - 1 GPU. ~2 days of training on a H200 for transfer. ~1 day of training on a H200 for sim-only distillation.
+     - 2 GPUs, 48 GB VRAM each (e.g. L40S). See :doc:`distillation`.
    * - Real-robot deploy
-     - UR5e/UR7e + Robotiq 2F-85 + 3x Intel RealSense (D415/D435/D455).
+     - UR7e, Robotiq 2F-85, D415 wrist camera, and D435 side camera.
 
 ----
 

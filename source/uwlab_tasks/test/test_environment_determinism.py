@@ -36,7 +36,6 @@ def setup_environment():
 @pytest.mark.parametrize(
     "task_name",
     [
-        "UW-TrackGoal-XarmLeap-JointPos-v0",
         "UW-Track-Goal-Ur5-JointPos-v0",
     ],
 )

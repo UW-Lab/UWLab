@@ -1,0 +1,260 @@
+/*
+ * Copyright (c) 2024-2026, The UW Lab Project Developers. (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
+ * All Rights Reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ * Environment browser (environment-browser.js). Colors come from the theme variables, so it follows light/dark mode.
+ */
+
+.uw-env-browser {
+  --uw-env-radius: 8px;
+  margin: 1rem 0 2rem;
+}
+
+/* ---- command builder ----------------------------------------------------------------- */
+
+.uw-env-builder {
+  border: 1px solid var(--pst-color-border);
+  border-radius: var(--uw-env-radius);
+  background: var(--pst-color-surface);
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.uw-env-builder-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.uw-env-mode {
+  display: inline-flex;
+  border: 1px solid var(--pst-color-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.uw-env-mode button {
+  border: 0;
+  background: transparent;
+  color: var(--pst-color-text-base);
+  padding: 0.3rem 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.uw-env-mode button.is-active {
+  background: var(--pst-color-primary);
+  color: #fff;
+}
+
+.uw-env-task {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: 1 1 22rem;
+  margin: 0;
+}
+
+.uw-env-task span {
+  font-family: var(--pst-font-family-monospace);
+  color: var(--pst-color-text-muted);
+}
+
+.uw-env-task select {
+  flex: 1;
+  min-width: 0;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--pst-color-border);
+  border-radius: 6px;
+  background: var(--pst-color-background);
+  color: var(--pst-color-text-base);
+  font-family: var(--pst-font-family-monospace);
+  font-size: 0.85rem;
+}
+
+.uw-env-checkpoint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.uw-env-command {
+  position: relative;
+  margin-top: 0.8rem;
+}
+
+.uw-env-command pre {
+  margin: 0;
+  padding: 0.75rem 5rem 0.75rem 0.9rem;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.uw-env-copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  border: 1px solid var(--pst-color-border);
+  border-radius: 6px;
+  background: var(--pst-color-background);
+  color: var(--pst-color-text-base);
+  padding: 0.15rem 0.6rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.uw-env-note {
+  margin: 0.6rem 0 0;
+  font-size: 0.88rem;
+  color: var(--pst-color-text-muted);
+}
+
+/* ---- search and filters ---------------------------------------------------------------- */
+
+.uw-env-search {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--pst-color-border);
+  border-radius: var(--uw-env-radius);
+  background: var(--pst-color-background);
+  color: var(--pst-color-text-base);
+  margin-bottom: 0.75rem;
+}
+
+.uw-env-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.45rem;
+}
+
+.uw-env-chip-label {
+  min-width: 4.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pst-color-text-muted);
+}
+
+.uw-env-chip {
+  border: 1px solid var(--pst-color-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pst-color-text-base);
+  padding: 0.12rem 0.7rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.uw-env-chip.is-active {
+  border-color: var(--pst-color-primary);
+  background: var(--pst-color-primary);
+  color: #fff;
+}
+
+.uw-env-count {
+  margin: 0.75rem 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--pst-color-text-muted);
+}
+
+/* ---- cards ----------------------------------------------------------------------------- */
+
+.uw-env-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+
+.uw-env-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--pst-color-border);
+  border-radius: var(--uw-env-radius);
+  background: var(--pst-color-background);
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.uw-env-card:hover,
+.uw-env-card:focus-visible {
+  box-shadow: 0 4px 14px var(--pst-color-shadow);
+  outline: none;
+}
+
+.uw-env-card.is-selected {
+  border-color: var(--pst-color-primary);
+  box-shadow: 0 0 0 1px var(--pst-color-primary);
+}
+
+.uw-env-card[hidden] {
+  display: none;
+}
+
+.uw-env-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--pst-color-surface);
+}
+
+.uw-env-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.7rem 0.8rem 0.85rem;
+  flex: 1;
+}
+
+.uw-env-card-body h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.uw-env-card-body p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.uw-env-card-group {
+  font-size: 0.75rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pst-color-text-muted);
+}
+
+.uw-env-card-id {
+  font-size: 0.75rem;
+  word-break: break-all;
+}
+
+.uw-env-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: auto;
+  padding-top: 0.3rem;
+}
+
+.uw-env-badge {
+  border-radius: 4px;
+  background: var(--pst-color-surface);
+  border: 1px solid var(--pst-color-border);
+  padding: 0 0.4rem;
+  font-size: 0.75rem;
+}
+
+.uw-env-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}

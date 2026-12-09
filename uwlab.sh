@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-
-# Copyright (c) 2022-2025, The UW Lab Project Developers (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
-# All rights reserved.
+# Copyright (c) 2022-2026, The UW Lab Project Developers. (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
+# All Rights Reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
@@ -71,7 +70,7 @@ ensure_cuda_torch() {
         tv_ver="0.26.0"
         cuda_ver="130"
     else
-        # isaacsim-core 6.1 (Isaac Lab 3.0) requires torch==2.11.0. Its default
+        # Isaac Sim 6.2 (Isaac Lab 3.0) requires torch==2.11.0. Its default
         # PyPI wheel is built against CUDA 13.0 and silently yields
         # torch.cuda.is_available() == False on CUDA 12.x drivers, so this pin is
         # re-applied after the Isaac Lab install below (the +cu128 suffix check
@@ -536,7 +535,7 @@ while [[ $# -gt 0 ]]; do
             # (isaaclab_rl's cfg schema follows the rsl-rl API), so the commit here
             # and the rsl-rl-lib commit in source/uwlab_rl/setup.py must be bumped
             # as a pair. Override for experiments with UWLAB_ISAACLAB_COMMIT=<sha>.
-            ISAACLAB_COMMIT="${UWLAB_ISAACLAB_COMMIT:-ae37b028ea415c91ea2bc32609efcd759ed2b974}"  # 3.0.0-EA
+            ISAACLAB_COMMIT="${UWLAB_ISAACLAB_COMMIT:-b03345bbf2c9a54eb03f9bd823ae19c0ca3a014e}"  # 3.0.0
             echo "[INFO] Installing upstream IsaacLab (pinned ${ISAACLAB_COMMIT:0:9}) in editable mode into ${UWLAB_PATH}/_isaaclab ..."
             repo_root="${UWLAB_PATH}/_isaaclab/IsaacLab"
             mkdir -p "${UWLAB_PATH}/_isaaclab"
@@ -545,7 +544,7 @@ while [[ $# -gt 0 ]]; do
                 git init -q "${repo_root}"
                 git -C "${repo_root}" remote add origin https://github.com/isaac-sim/IsaacLab.git
             elif [ -n "$(git -C "${repo_root}" status --porcelain)" ]; then
-                echo "[ERROR] IsaacLab checkout has local changes; refusing to replace them."
+                echo "[ERROR] ${repo_root} has local changes; refusing to replace them. Commit or discard them, or delete the directory to re-clone the pinned commit."
                 exit 1
             else
                 echo "[INFO] Found existing IsaacLab clone at ${repo_root}; checking out the pin."
@@ -566,7 +565,11 @@ while [[ $# -gt 0 ]]; do
             # imports isaaclab_physx/isaaclab_newton/isaaclab_ov at runtime, so all
             # of them are required even for a single-backend install.
             requirements_file=$(mktemp)
-            "${python_exe}" - "${repo_root}" "${UWLAB_PATH}" "${2:-all}" > "${requirements_file}" <<'PY'
+            overrides_file=$(mktemp)
+            # Isaac Sim's own Python already has Isaac Sim; its wheels would add a second 17 GB copy there.
+            isaacsim_extra="isaacsim"
+            [ "${python_exe}" = "${UWLAB_PATH}/_isaac_sim/python.sh" ] && isaacsim_extra=""
+            "${python_exe}" - "${repo_root}" "${UWLAB_PATH}" "${2:-all}" "${overrides_file}" "${isaacsim_extra}" > "${requirements_file}" <<'PY'
 import platform
 import re
 import sys
@@ -578,8 +581,13 @@ framework = sys.argv[3].replace("_", "-")
 metadata = tomllib.loads((isaaclab_root / "pyproject.toml").read_text())
 project = metadata["project"]
 sources = metadata["tool"]["uv"]["sources"]
+# Isaac Lab's resolver overrides, plus the UW RSL-RL fork that uwlab_rl targets in place of Isaac Lab's pin
+overrides = metadata["tool"]["uv"].get("override-dependencies", [])
+commit = re.search(r'RSL_RL_COMMIT = "([0-9a-f]+)"', (uwlab_root / "source/uwlab_rl/setup.py").read_text()).group(1)
+overrides.append(f"rsl-rl-lib @ git+https://github.com/UW-Lab/rsl_rl.git@{commit}")
+Path(sys.argv[4]).write_text("\n".join(overrides) + "\n")
 requirements = list(project["dependencies"])
-for extra in ("isaacsim", "video"):
+for extra in filter(None, (sys.argv[5], "video", "ovrtx")):  # ovrtx: Kit-free RGB rendering for RGB DAgger
     requirements.extend(project["optional-dependencies"][extra])
 if framework not in ("all", "none", "rsl-rl"):
     requirements.extend(project["optional-dependencies"][framework])
@@ -600,8 +608,12 @@ for extension in sorted((uwlab_root / "source").iterdir()):
         extra = "[collision]"
     print("-e " + extension.as_uri() + extra)
 PY
-            ${pip_command} -r "${requirements_file}" --extra-index-url https://pypi.nvidia.com
-            rm "${requirements_file}"
+            # Isaac Lab 3.0 resolves its dependencies with uv overrides (USD, fsspec, ...), which pip cannot express.
+            "${python_exe}" -m uv --version >/dev/null 2>&1 || ${pip_command} uv
+            "${python_exe}" -m uv pip install --python "${python_exe}" -r "${requirements_file}" \
+                --overrides "${overrides_file}" --prerelease allow --index-strategy unsafe-best-match \
+                --extra-index-url https://pypi.nvidia.com
+            rm "${requirements_file}" "${overrides_file}"
             echo "[INFO] Upstream IsaacLab packages installed (editable) from local clone at ${repo_root}."
             # source directory
             find -L "${UWLAB_PATH}/source" -mindepth 1 -maxdepth 1 -type d -exec bash -c 'install_uwlab_extension "{}"' \;

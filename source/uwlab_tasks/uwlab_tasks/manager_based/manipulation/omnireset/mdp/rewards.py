@@ -3,22 +3,21 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
-
 from __future__ import annotations
 
 import torch
 from typing import TYPE_CHECKING
 
 import isaaclab.utils.math as math_utils
-from isaaclab.assets import Articulation, RigidObject
 from isaaclab.managers import ManagerTermBase, RewardTermCfg, SceneEntityCfg
 
+from ...assembly_symmetry import omni_canonical_quat
 from ..assembly_keypoints import Offset
 from . import utils
-from .collision_analyzer_cfg import CollisionAnalyzerCfg
 from .success_monitor_cfg import SuccessMonitorCfg
 
 if TYPE_CHECKING:
+    from isaaclab.assets import Articulation, RigidObject
     from isaaclab.envs import ManagerBasedRLEnv
 
     from .commands import TaskCommand
@@ -132,6 +131,10 @@ class ProgressContext(ManagerTermBase):
         receptive_asset_alignment_pos_w, receptive_asset_alignment_quat_w = self.receptive_asset_offset.apply(
             self.receptive_asset
         )
+        # Symmetric insertive assets (the peg's 8 box symmetries) are scored against their closest equivalent pose.
+        insertive_asset_alignment_quat_w = omni_canonical_quat(
+            insertive_asset_alignment_quat_w, receptive_asset_alignment_quat_w, self.insertive_asset.cfg.spawn.usd_path
+        )
         insertive_asset_in_receptive_asset_frame_pos, insertive_asset_in_receptive_asset_frame_quat = (
             math_utils.subtract_frame_transforms(
                 receptive_asset_alignment_pos_w,
@@ -201,19 +204,3 @@ def joint_vel_l2_clamped(env: ManagerBasedRLEnv, asset_cfg: SceneEntityCfg = Sce
     # extract the used quantities (to enable type-hinting)
     asset: Articulation = env.scene[asset_cfg.name]
     return torch.clamp(torch.sum(torch.square(asset.data.joint_vel[:, asset_cfg.joint_ids]), dim=1), 0, 1e4)
-
-
-class collision_free(ManagerTermBase):
-    def __init__(self, cfg: RewardTermCfg, env: ManagerBasedRLEnv):
-        super().__init__(cfg, env)
-
-        self._env = env
-
-        self.collision_analyzer_cfg = cfg.params.get("collision_analyzer_cfg")
-        self.collision_analyzer = self.collision_analyzer_cfg.class_type(self.collision_analyzer_cfg, self._env)
-
-    def __call__(self, env: ManagerBasedRLEnv, collision_analyzer_cfg: CollisionAnalyzerCfg) -> torch.Tensor:
-        all_env_ids = torch.arange(env.num_envs, device=env.device)
-        collision_free = self.collision_analyzer(env, all_env_ids)
-
-        return collision_free

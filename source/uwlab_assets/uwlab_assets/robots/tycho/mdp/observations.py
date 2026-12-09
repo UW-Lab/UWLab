@@ -3,12 +3,17 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
-import torch
+from __future__ import annotations
 
-from isaaclab.assets import RigidObject
-from isaaclab.envs import ManagerBasedRLEnv
-from isaaclab.sensors import FrameTransformer
+import torch
+from typing import TYPE_CHECKING
+
 from isaaclab.utils.math import subtract_frame_transforms
+
+if TYPE_CHECKING:
+    from isaaclab.assets import RigidObject
+    from isaaclab.envs import ManagerBasedRLEnv
+    from isaaclab.sensors import FrameTransformer
 
 
 def end_effector_pose_in_robot_root_frame(

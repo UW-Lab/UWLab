@@ -10,12 +10,10 @@ from isaaclab.utils import configclass
 
 from uwlab.scene import SceneContextCfg
 
-from .real_rl_env import RealRLEnv
-
 
 @configclass
 class RealRLEnvCfg(ManagerBasedRLEnvCfg):
-    class_type = RealRLEnv
+    class_type: type | str = "uwlab.envs.real_rl_env:RealRLEnv"
 
     device = "cpu"
 

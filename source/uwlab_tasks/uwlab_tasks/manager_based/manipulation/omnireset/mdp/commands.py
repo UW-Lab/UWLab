@@ -16,6 +16,7 @@ import isaaclab.utils.math as math_utils
 from isaaclab.assets import Articulation, RigidObject
 from isaaclab.managers import CommandTerm
 
+from ...assembly_symmetry import omni_canonical_quat
 from ..assembly_keypoints import Offset
 from . import utils
 
@@ -137,6 +138,9 @@ class TaskCommand(TaskDependentCommand):
         )
         receptive_asset_alignment_pos_w, receptive_asset_alignment_quat_w = self.receptive_asset_offset.apply(
             self.receptive_asset
+        )
+        insertive_asset_alignment_quat_w = omni_canonical_quat(
+            insertive_asset_alignment_quat_w, receptive_asset_alignment_quat_w, self.insertive_asset.cfg.spawn.usd_path
         )
         insertive_asset_in_receptive_asset_frame_pos, insertive_asset_in_receptive_asset_frame_quat = (
             math_utils.subtract_frame_transforms(

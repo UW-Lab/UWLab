@@ -16,8 +16,7 @@ In a single Blender session:
 2. Reorient so Z-axis points up when the object is resting on a table: ``Tab`` > Edit Mode, ``A`` to select all, rotate as needed (e.g. ``R X 90``).
 3. Set origin: right-click > Set Origin > Origin to Center of Mass (Volume).
 4. Place both objects in assembled pose, record the relative transform for ``assembled_pose`` to be used in Step 4.
-   Write its rotation as a quaternion in ``(x, y, z, w)`` order: Isaac Lab 3.0 changed the convention from
-   2.x's ``(w, x, y, z)``, so a quaternion written the old way is a different rotation, not an error.
+   Write its rotation as a quaternion in ``(x, y, z, w)`` order.
 5. Export each object as ``.usdz``.
 
 .. raw:: html
@@ -91,9 +90,8 @@ The metadata has the following fields:
 
 - ``assembled_offset``: Transform from the insertive object to this object in the assembled pose. Always identity for the insertive object; for the receptive object, use the relative transform recorded in Step 1.
 - ``bottom_offset``: Transform from origin to the bottom of the object. The Z value is the **negative** of the script output from Step 3.
-- ``quat_convention``: Must be ``xyzw``. Since the Isaac Lab 3.0 bump, quaternions are ``(x, y, z, w)``
-  (identity is ``[0.0, 0.0, 0.0, 1.0]``, not ``[1.0, 0.0, 0.0, 0.0]``). UW Lab refuses metadata without this
-  key rather than silently applying a rotated offset.
+- ``quat_convention``: Must be ``xyzw`` (identity is ``[0.0, 0.0, 0.0, 1.0]``); metadata without this key is
+  rejected.
 - ``success_thresholds`` (receptive only): How tightly the policy must align parts. Use ``position: 0.0025, orientation: 0.025`` for tight-fit tasks (e.g. screw insertion). For looser tasks (e.g. cube stacking), try ``position: 0.005, orientation: 0.05``. May need to tune depending on the task.
 
 **Insertive object** example:
@@ -125,97 +123,89 @@ The metadata has the following fields:
 
 ----
 
-Step 5: Register Object Variants
+Step 5: Register the Object Pair
 ----------------------------------
 
-Add your objects to the ``variants`` dictionary in **4 config files**:
-
-.. list-table::
-   :header-rows: 1
-   :widths: 50 50
-
-   * - Config File
-     - Purpose
-   * - ``partial_assemblies_cfg.py``
-     - Partial assembly collection
-   * - ``grasp_sampling_cfg.py``
-     - Grasp pose sampling
-   * - ``reset_states_cfg.py``
-     - Reset state generation
-   * - ``rl_state_cfg.py``
-     - RL training & evaluation
-
-
-All files live under:
+The task files live under:
 
 .. code:: text
 
-   source/uwlab_tasks/.../omnireset/config/ur5e_robotiq_2f85/
+   source/uwlab_tasks/.../omnireset/config/ur7e_robotiq_2f85/
 
-Add to ``variants["scene.insertive_object"]``:
-
-.. code:: python
-
-   "my_insertive_object": make_insertive_object(
-       "/absolute/path/to/my_insertive_object.usd"
-   ),
-
-Add to ``variants["scene.receptive_object"]``:
+**Scene and task** (``rl_state_cfg.py``):
 
 .. code:: python
 
-   "my_receptive_object": make_receptive_object(
-       "/absolute/path/to/my_receptive_object.usd"
+   @configclass
+   class MyTrainSceneCfg(AssemblyTrainSceneCfg):
+       insertive_object = make_newton_insertive_object("/absolute/path/to/my_insertive_object.usd")
+       receptive_object = make_newton_receptive_object("/absolute/path/to/my_receptive_object.usd")
+
+
+   @configclass
+   class OmniResetMyTrainCfg(Ur7eRobotiq2f85RelCartesianOSCTrainCfg):
+       scene: MyTrainSceneCfg = MyTrainSceneCfg(num_envs=32, env_spacing=1.5)
+
+Add ``("my_insertive_object", "my_receptive_object"): MyTrainSceneCfg`` to ``OBJECT_PAIR_SCENES`` in the same
+file, and ``"My"`` to the training task loop in ``__init__.py``, which registers ``UW-OmniReset-My-Ur7e-v0``.
+
+**Symmetry** (``manipulation/assembly_symmetry_cfg.py``): name the rotations of the insertive object that
+leave the assembly unchanged, and map its USD file stem to that entry.
+
+.. code:: python
+
+   ASSEMBLY_SYMMETRIES["omni_my"] = AssemblySymmetryCfg()  # no symmetry
+   OMNIRESET_ASSET_SYMMETRY["my_insertive_object"] = "omni_my"
+
+**Reset proposals** (``SCRIPTED_RESETS`` in ``reset_states_cfg.py``): where the gripper grasps the object and
+how the object leaves its assembled pose.
+
+.. code:: python
+
+   "omni_my": task_mdp.ScriptedResetCfg(
+       # Fingertip target in the object frame [m].
+       grasp_point=(0.0, 0.0, 0.016),
+       # Finger joint angle at which the pads touch the object: about 0.78 - 8.9 * grasp width [m].
+       gripper_angle=0.51,
+       # Receptive object's assembled_offset from Step 4.
+       assembled_pose=(0.012, 0.0, 0.035, 0.0, 0.0, 0.0, 1.0),
+       # Translation from assembled to fully withdrawn, in the receptive object's frame [m].
+       withdrawal=(0.0, 0.0, 0.035),
    ),
 
 .. tip::
 
    Use local absolute paths during development. Switch to ``UWLAB_CLOUD_ASSETS_DIR`` when sharing.
-   Publish Isaac Lab 3.0 / Isaac Sim 6.1 assets on the ``isaaclab3`` branch of the asset repository
+   Publish Isaac Lab 3.0 / Isaac Sim 6.2 assets on the ``isaaclab3`` branch of the asset repository
    (``main`` holds the Isaac Lab 2.x files), then pin ``uwlab_assets.UWLAB_CLOUD_ASSETS_REVISION``
    to a commit that contains them.
 
 ----
 
-Step 6: Verify Setup
-----------------------
+Step 6: Collect Reset States and Train
+----------------------------------------
 
-**Check assembled pose offset** by running partial assemblies:
-
-.. code:: bash
-
-   python scripts_v2/tools/record_partial_assemblies.py \
-       --task OmniReset-PartialAssemblies-v0 \
-       --num_envs 10 --num_trajectories 10 --visualizer none \
-       env.scene.insertive_object=my_insertive_object env.scene.receptive_object=my_receptive_object
-
-If objects are misaligned or upside down, revisit Step 1.
-
-**Check bottom offset** by generating a small set of reset states and visualizing:
+Collect the four reset types, check them in the viewer, and train from them:
 
 .. code:: bash
 
-   python scripts_v2/tools/record_reset_states.py \
-       --task OmniReset-UR5eRobotiq2f85-ObjectAnywhereEEAnywhere-v0 \
-       --num_envs 4 --num_reset_states 8 --visualizer none \
-       env.scene.insertive_object=my_insertive_object env.scene.receptive_object=my_receptive_object
-
-.. code:: bash
+   for reset_type in ObjectAnywhereEEAnywhere ObjectRestingEEGrasped ObjectAnywhereEEGrasped ObjectPartiallyAssembledEEGrasped; do
+       python scripts_v2/tools/record_reset_states.py \
+           --task UW-UR7e-${reset_type}-v0 \
+           --num_envs 4096 --num_reset_states 10000 \
+           --dataset_dir ./Datasets/OmniReset \
+           env.scene.insertive_object=my_insertive_object env.scene.receptive_object=my_receptive_object
+   done
 
    python scripts_v2/tools/visualize_reset_states.py \
-       --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
-       --num_envs 4 --dataset_dir ./Datasets/OmniReset_isaaclab3 \
-       env.scene.insertive_object=my_insertive_object env.scene.receptive_object=my_receptive_object
+       --task UW-OmniReset-My-Ur7e-v0 \
+       --num_envs 4 --viz newton \
+       --dataset_dir ./Datasets/OmniReset
 
-Confirm the receptive object sits flush on the table. If it's floating or clipping, adjust the ``bottom_offset`` in Step 4.
+   python scripts/reinforcement_learning/rsl_rl/train.py \
+       --task UW-OmniReset-My-Ur7e-v0 \
+       --num_envs 16384 \
+       env.events.reset_from_reset_states.params.dataset_dir=./Datasets/OmniReset
 
-Once everything looks correct, proceed to :doc:`rl_training` to generate full reset states and train.
-
-----
-
-Known Limitations
-------------------
-
-**Grasp sampling.** The grasp sampler does not always produce valid grasps for adversarial or unusually shaped objects. You may need to tune sampling parameters in the grasp sampling config. Additionally, the collision checker may be inaccurate when operating at mm-level precision, so ``min_dist`` may need task-specific tuning at the moment.
-
-We are actively working on removing the grasp sampling requirement from OmniReset entirely, which will make the pipeline more general and also eliminate the need for mm-level collision checking.
+If few proposals are accepted, adjust the grasp point or gripper angle. See :doc:`rl_training` for the
+multi-GPU training command.
