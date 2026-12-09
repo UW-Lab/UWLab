@@ -7,6 +7,7 @@
 import hashlib
 import numpy as np
 import torch
+from typing import Any
 
 import warp as wp
 
@@ -20,7 +21,7 @@ class RigidObjectHasher:
     per environment. Runtime world poses are supplied by the collision analyzer.
     """
 
-    def __init__(self, num_envs, prim_path_pattern, device="cpu", *, replicate_physics=True):
+    def __init__(self, num_envs: int, prim_path_pattern: str, device: str = "cpu", *, replicate_physics: bool = True):
         from isaaclab.sim import get_all_matching_child_prims
         from isaaclab.sim.utils import get_current_stage
         from pxr import Gf, Usd, UsdGeom, UsdPhysics
@@ -200,7 +201,7 @@ class RigidObjectHasher:
     def collider_rel_mat_inv(self) -> torch.Tensor:
         return self.get_val("collider_rel_mat_inv").to(self.device)
 
-    def get_val(self, key: str):
+    def get_val(self, key: str) -> Any:
         return HASH_STORE.get(self.cache_key, {}).get(key)
 
     def get_warp_mesh_store(self) -> dict[int, wp.Mesh]:

@@ -37,7 +37,7 @@ class GravityCurriculum(ManagerTermBase):
     def __call__(
         self,
         env: ManagerBasedRLEnv,
-        env_ids,
+        env_ids: torch.Tensor | slice | None,
         max_difficulty: int = 10,
         full_gravity: float = -9.81,
         gravity_event: str = "variable_gravity",

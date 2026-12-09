@@ -20,6 +20,8 @@ if TYPE_CHECKING:
     from isaaclab.envs import ManagerBasedRLEnv
     from isaaclab.managers import TerminationTermCfg
 
+    from ..assembly_keypoints import ObjectGeometryCfg
+
 
 def signed_distance_in_band(
     distance: torch.Tensor,
@@ -57,8 +59,8 @@ class progress_context(ManagerTermBase):
         xy_thresh: float = 0.0025,
         z_thresh: float = 0.001,
         z_min: float | None = None,
-        held_geom=None,
-        fixed_geom=None,
+        held_geom: ObjectGeometryCfg | None = None,
+        fixed_geom: ObjectGeometryCfg | None = None,
         held_key: str = "rod",
         fixed_key: str = "nistboard",
     ) -> torch.Tensor:

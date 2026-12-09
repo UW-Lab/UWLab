@@ -227,7 +227,7 @@ class CollisionAnalyzer:
         self.wp_signs = wp.zeros(max_output, dtype=float, device=device)
         self._env_ids_i32 = torch.empty(num_envs, dtype=torch.int32, device=device)
 
-    def __call__(self, env: ManagerBasedRLEnv, env_ids: torch.Tensor):
+    def __call__(self, env: ManagerBasedRLEnv, env_ids: torch.Tensor) -> torch.Tensor:
         num_query_envs = len(env_ids)
         num_bodies = len(self.body_ids_list)
         num_points = self.cfg.num_points

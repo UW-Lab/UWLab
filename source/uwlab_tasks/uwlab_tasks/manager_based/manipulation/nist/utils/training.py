@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from isaaclab.envs import ManagerBasedRLEnvCfg
 
 
-def rank_layout(output: Path, seed: int, num_envs: int):
+def rank_layout(output: Path, seed: int, num_envs: int) -> dict:
     """Keep environment counts per rank and separate rank-owned artifacts."""
     world_size = int(os.environ.get("WORLD_SIZE", "1"))
     rank = int(os.environ.get("RANK", "0"))

@@ -31,7 +31,7 @@ def target_asset_pose_in_root_asset_frame(
     root_asset_offset: Offset | None = None,
     rotation_repr: str = "quat",
     symmetry_reference_cfg: SceneEntityCfg | None = None,
-):
+) -> torch.Tensor:
     """Pose of ``target_asset`` in ``root_asset``'s frame.
 
     With ``symmetry_reference_cfg``, a symmetric OmniReset insertive asset is reported in its equivalent pose closest
@@ -71,7 +71,7 @@ def asset_link_velocity_in_root_asset_frame(
     env: ManagerBasedEnv,
     target_asset_cfg: SceneEntityCfg,
     root_asset_cfg: SceneEntityCfg = SceneEntityCfg("robot"),
-):
+) -> torch.Tensor:
     target_asset: RigidObject | Articulation = env.scene[target_asset_cfg.name]
     root_asset: RigidObject | Articulation = env.scene[root_asset_cfg.name]
 
@@ -109,7 +109,7 @@ def _as_torch(value) -> torch.Tensor:
 def get_material_properties(
     env: ManagerBasedRLEnv,
     asset_cfg: SceneEntityCfg,
-):
+) -> torch.Tensor:
     """Per-shape (static friction, dynamic friction, restitution), flattened."""
     asset: RigidObject | Articulation = env.scene[asset_cfg.name]
     return _as_torch(asset.root_view.get_material_properties()).view(env.num_envs, -1)
@@ -118,7 +118,7 @@ def get_material_properties(
 def get_mass(
     env: ManagerBasedRLEnv,
     asset_cfg: SceneEntityCfg,
-):
+) -> torch.Tensor:
     asset: RigidObject | Articulation = env.scene[asset_cfg.name]
     return _as_torch(asset.root_view.get_masses()).view(env.num_envs, -1)
 
@@ -126,7 +126,7 @@ def get_mass(
 def get_joint_friction(
     env: ManagerBasedRLEnv,
     asset_cfg: SceneEntityCfg,
-):
+) -> torch.Tensor:
     asset: RigidObject | Articulation = env.scene[asset_cfg.name]
     return asset.data.joint_friction_coeff.torch.view(env.num_envs, -1)
 
@@ -134,7 +134,7 @@ def get_joint_friction(
 def get_joint_armature(
     env: ManagerBasedRLEnv,
     asset_cfg: SceneEntityCfg,
-):
+) -> torch.Tensor:
     asset: RigidObject | Articulation = env.scene[asset_cfg.name]
     return asset.data.joint_armature.torch.view(env.num_envs, -1)
 
@@ -142,7 +142,7 @@ def get_joint_armature(
 def get_joint_stiffness(
     env: ManagerBasedRLEnv,
     asset_cfg: SceneEntityCfg,
-):
+) -> torch.Tensor:
     asset: RigidObject | Articulation = env.scene[asset_cfg.name]
     return asset.data.joint_stiffness.torch.view(env.num_envs, -1)
 
@@ -150,7 +150,7 @@ def get_joint_stiffness(
 def get_joint_damping(
     env: ManagerBasedRLEnv,
     asset_cfg: SceneEntityCfg,
-):
+) -> torch.Tensor:
     asset: RigidObject | Articulation = env.scene[asset_cfg.name]
     return asset.data.joint_damping.torch.view(env.num_envs, -1)
 

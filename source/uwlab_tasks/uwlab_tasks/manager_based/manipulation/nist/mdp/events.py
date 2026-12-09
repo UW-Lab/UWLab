@@ -626,9 +626,9 @@ class randomize_arm_from_sysid(ManagerTermBase):
         self,
         env: ManagerBasedEnv,
         env_ids: torch.Tensor,
-        asset_cfg,
-        joint_names,
-        actuator_name,
+        asset_cfg: SceneEntityCfg,
+        joint_names: list[str],
+        actuator_name: str,
         scale_range: tuple[float, float] = (0.8, 1.2),
     ):
         if isinstance(env_ids, slice):
@@ -663,7 +663,13 @@ class randomize_rel_cartesian_osc_gains(ManagerTermBase):
         super().__init__(cfg, env)
         self._action_name: str = cfg.params["action_name"]
 
-    def __call__(self, env: ManagerBasedEnv, env_ids: torch.Tensor, action_name, scale_range=(0.8, 1.2)):
+    def __call__(
+        self,
+        env: ManagerBasedEnv,
+        env_ids: torch.Tensor,
+        action_name: str,
+        scale_range: tuple[float, float] = (0.8, 1.2),
+    ):
         if isinstance(env_ids, slice):
             env_ids = torch.arange(env.num_envs, device=env.device)[env_ids]
         term = env.action_manager._terms.get(action_name)

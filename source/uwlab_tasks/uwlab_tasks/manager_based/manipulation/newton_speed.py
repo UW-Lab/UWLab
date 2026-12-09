@@ -26,7 +26,7 @@ from __future__ import annotations
 import contextlib
 import numpy as np
 import re
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -91,7 +91,7 @@ def wrap_table_spawn(spawn_cfg: UsdFileCfg) -> None:
     spawn_cfg.func = spawn
 
 
-def table_plane_hook(table_top_z: float):
+def table_plane_hook(table_top_z: float) -> Callable[..., None]:
     """Newton per-world builder hook that adds a static plane at ``world_z + table_top_z``."""
 
     def hook(builder, world, pos, quat):

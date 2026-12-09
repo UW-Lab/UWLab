@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import inspect
 import torch
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from typing import TYPE_CHECKING
 
 import isaaclab.utils.math as math_utils
@@ -64,7 +64,7 @@ class TaskDependentCommand(CommandTerm):
             func = term.func
             func(self._env, self.ALL_INDICES, **term.params)
 
-    def get_event(self, event_term_name: str):
+    def get_event(self, event_term_name: str) -> Callable:
         """Get the event term by name."""
         return self.reset_terms_when_resample.get(event_term_name).func
 

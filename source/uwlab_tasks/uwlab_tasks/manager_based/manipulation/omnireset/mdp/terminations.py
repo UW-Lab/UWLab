@@ -231,7 +231,7 @@ class check_reset_state_success(ManagerTermBase):
         return reset_success
 
 
-def consecutive_success_state(env: ManagerBasedRLEnv, num_consecutive_successes: int = 10):
+def consecutive_success_state(env: ManagerBasedRLEnv, num_consecutive_successes: int = 10) -> torch.Tensor:
     # Get the progress context to access assets and offsets
     context_term = env.reward_manager.get_term_cfg("progress_context").func  # type: ignore
     continuous_success_counter = getattr(context_term, "continuous_success_counter")
@@ -241,7 +241,7 @@ def consecutive_success_state(env: ManagerBasedRLEnv, num_consecutive_successes:
 
 def consecutive_success_state_with_min_length(
     env: ManagerBasedRLEnv, num_consecutive_successes: int = 10, min_episode_length: int = 0
-):
+) -> torch.Tensor:
     """Like consecutive_success_state but rejects episodes shorter than min_episode_length.
 
     Episodes that start already assembled will reach num_consecutive_successes quickly,

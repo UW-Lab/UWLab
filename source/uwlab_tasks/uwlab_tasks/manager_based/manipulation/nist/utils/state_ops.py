@@ -9,6 +9,7 @@ from __future__ import annotations
 import numpy as np
 import random
 import torch
+from collections.abc import Iterator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING
 
@@ -247,7 +248,7 @@ def get_reset_state(
 
 
 @contextmanager
-def temporary_seed(seed: int, restore_numpy: bool = True, restore_python: bool = True):
+def temporary_seed(seed: int, restore_numpy: bool = True, restore_python: bool = True) -> Iterator[None]:
     cpu_state = torch.get_rng_state()
     cuda_states = torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
     np_state = np.random.get_state() if restore_numpy else None

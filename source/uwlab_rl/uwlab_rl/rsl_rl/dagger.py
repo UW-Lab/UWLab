@@ -15,6 +15,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from collections import deque
 from tensordict import TensorDict
+from typing import TYPE_CHECKING
 
 from rsl_rl.algorithms import Distillation
 from rsl_rl.models import CNNModel
@@ -22,6 +23,10 @@ from rsl_rl.modules import MLP
 from rsl_rl.runners import DistillationRunner, OnPolicyRunner
 
 from .runner import AtomicOnPolicyRunner, _restore_curriculum_state
+
+if TYPE_CHECKING:
+    from isaaclab.envs import ManagerBasedRLEnv
+    from rsl_rl.env import VecEnv
 
 
 def _freeze_batchnorm(module: nn.Module) -> None:
@@ -267,7 +272,14 @@ class _PoolSuccess:
 
     POOLS = ("student_eval", "student_train", "teacher_train")
 
-    def __init__(self, env, student_mask, eval_mask, distributed: bool, window: int = 1024) -> None:
+    def __init__(
+        self,
+        env: "ManagerBasedRLEnv",
+        student_mask: torch.Tensor,
+        eval_mask: torch.Tensor,
+        distributed: bool,
+        window: int = 1024,
+    ) -> None:
         self.env, self.distributed = env, distributed
         self.pool_of = torch.full((len(eval_mask),), 2, dtype=torch.long)  # teacher_train
         self.pool_of[student_mask] = 1
@@ -318,7 +330,7 @@ class _PoolSuccess:
 class DAggerSplitRunner(AtomicOnPolicyRunner, DistillationRunner):
     """``DistillationRunner`` for :class:`DAggerSplit` with per-pool success logging."""
 
-    def __init__(self, env, train_cfg: dict, log_dir: str | None = None, device: str = "cpu") -> None:
+    def __init__(self, env: "VecEnv", train_cfg: dict, log_dir: str | None = None, device: str = "cpu") -> None:
         student_fraction = float(train_cfg.pop("student_fraction", 0.5))
         eval_fraction = float(train_cfg.pop("eval_fraction", 0.1))
         eval_stochastic = bool(train_cfg.pop("eval_stochastic", True))
@@ -338,7 +350,7 @@ class DAggerSplitRunner(AtomicOnPolicyRunner, DistillationRunner):
             f" (evaluation pool acts with the student {'samples' if eval_stochastic else 'mean'})"
         )
 
-    def load(self, path: str, *args, **kwargs):
+    def load(self, path: str, *args, **kwargs) -> dict:
         infos = OnPolicyRunner.load(self, path, *args, **kwargs)  # RSL-RL returns the checkpoint's ``infos``
         state = (infos or {}).get("env_curriculum") or {}
         keys_list = [("gravity_difficulties", "gravity_frac")]

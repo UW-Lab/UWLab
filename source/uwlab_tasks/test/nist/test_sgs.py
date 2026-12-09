@@ -215,10 +215,10 @@ def test_checkpoint_restores_gravity_curriculum_and_sgs(monkeypatch, tmp_path):
         gravity = SimpleNamespace(current_adr_difficulties=difficulties, difficulty_frac=frac, published=0)
         gravity._publish_progress = lambda _env: setattr(gravity, "published", gravity.published + 1)
         reset = SimpleNamespace(success_rate=success)
-        terms = {"gravity": gravity, "reset_positioning": reset}
-        get = lambda name: SimpleNamespace(func=terms[name])  # noqa: E731
+        # The curriculum manager has no term lookup; its processed configuration holds the term.
         unwrapped = SimpleNamespace(
-            curriculum_manager=SimpleNamespace(get_term_cfg=get), event_manager=SimpleNamespace(get_term_cfg=get)
+            curriculum_manager=SimpleNamespace(cfg=SimpleNamespace(gravity=SimpleNamespace(func=gravity))),
+            event_manager=SimpleNamespace(get_term_cfg=lambda name: SimpleNamespace(func=reset)),
         )
         return SimpleNamespace(unwrapped=unwrapped), gravity, reset
 

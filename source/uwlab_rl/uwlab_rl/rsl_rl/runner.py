@@ -21,7 +21,7 @@ def _curriculum_state(env) -> dict:
     """Gravity-curriculum progress and SGS reset-family success estimates held by the environment."""
     state = {}
     try:
-        gravity = env.curriculum_manager.get_term_cfg("gravity").func
+        gravity = env.curriculum_manager.cfg.gravity.func
         state["gravity_difficulties"] = gravity.current_adr_difficulties.detach().cpu().clone()
         state["gravity_frac"] = float(gravity.difficulty_frac)
     except (AttributeError, ValueError, KeyError):
@@ -37,7 +37,7 @@ def _curriculum_state(env) -> dict:
 
 def _restore_curriculum_state(env, state: dict) -> None:
     if "gravity_frac" in state:
-        gravity = env.curriculum_manager.get_term_cfg("gravity").func
+        gravity = env.curriculum_manager.cfg.gravity.func
         saved = state["gravity_difficulties"].to(gravity.current_adr_difficulties)
         if saved.shape == gravity.current_adr_difficulties.shape:
             gravity.current_adr_difficulties.copy_(saved)
@@ -78,7 +78,7 @@ class AtomicOnPolicyRunner(OnPolicyRunner):
         os.replace(temporary, path)
         self.logger.save_model(path, self.current_learning_iteration)
 
-    def load(self, path: str, *args, **kwargs):
+    def load(self, path: str, *args, **kwargs) -> dict:
         infos = super().load(path, *args, **kwargs)  # RSL-RL returns the checkpoint's ``infos``
         if infos and infos.get("env_curriculum"):
             _restore_curriculum_state(self.env.unwrapped, infos["env_curriculum"])

@@ -20,6 +20,7 @@ import warp as wp
 from isaaclab.envs import ManagerBasedRLEnv
 
 if TYPE_CHECKING:
+    from isaaclab.envs import ManagerBasedRLEnvCfg
     from isaaclab.envs.common import VecEnvStepReturn
     from newton import Model
     from newton.solvers import SolverMuJoCo
@@ -155,7 +156,7 @@ def solver_blowup(env: ManagerBasedRLEnv) -> torch.Tensor:
 class AssemblyNewtonEnv(ManagerBasedRLEnv):
     """Scope the substep clamp and observation recovery to this environment instance."""
 
-    def __init__(self, cfg, **kwargs):
+    def __init__(self, cfg: "ManagerBasedRLEnvCfg", **kwargs):
         import os
         import uuid
 

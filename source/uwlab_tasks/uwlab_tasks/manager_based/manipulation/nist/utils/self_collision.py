@@ -7,9 +7,15 @@
 """Reject reset candidates with penetrating robot self-contacts."""
 
 import numpy as np
+from typing import TYPE_CHECKING
 
 import warp as wp
 from isaaclab.utils import configclass
+
+if TYPE_CHECKING:
+    import torch
+
+    from isaaclab.envs import ManagerBasedRLEnv
 
 
 @wp.kernel
@@ -50,13 +56,13 @@ def reject_contacts(
 
 
 class RobotSelfCollision:
-    def __init__(self, cfg, env):
+    def __init__(self, cfg: "RobotSelfCollisionCfg", env: "ManagerBasedRLEnv"):
         self.cfg = cfg
         self.robot_body = None
         self.calls = 0
         self.rejected = 0
 
-    def __call__(self, env, env_ids):
+    def __call__(self, env: "ManagerBasedRLEnv", env_ids: "torch.Tensor") -> "torch.Tensor":
         backend = env.sim.backend_manager
         backend.forward()
         model, state, contacts = backend.get_model(), backend.get_state_0(), backend.get_contacts()

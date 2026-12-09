@@ -72,7 +72,7 @@ def _white_texture() -> str:
 class randomize_usd_appearance(ManagerTermBase):
     """Per-environment random materials on target prims (see module docstring)."""
 
-    def __init__(self, cfg: EventTermCfg, env):
+    def __init__(self, cfg: EventTermCfg, env: ManagerBasedEnv):
         super().__init__(cfg, env)
         import isaaclab.sim as sim_utils
         from pxr import Sdf, Usd, UsdGeom, UsdPhysics, UsdShade
@@ -326,8 +326,8 @@ class randomize_usd_appearance(ManagerTermBase):
 
     def __call__(
         self,
-        env,
-        env_ids,
+        env: ManagerBasedEnv,
+        env_ids: torch.Tensor | slice | None,
         event_name: str,
         targets: list,
         texture_config_path: str,
@@ -385,7 +385,7 @@ def randomize_appearance_per_env(
 class randomize_usd_dome_light(ManagerTermBase):
     """Random HDRI, intensity, tint and rotation of a dome light (one light per stage)."""
 
-    def __init__(self, cfg: EventTermCfg, env):
+    def __init__(self, cfg: EventTermCfg, env: ManagerBasedEnv):
         super().__init__(cfg, env)
         import isaaclab.sim as sim_utils
         from pxr import UsdGeom, UsdLux
@@ -406,8 +406,8 @@ class randomize_usd_dome_light(ManagerTermBase):
 
     def __call__(
         self,
-        env,
-        env_ids,
+        env: ManagerBasedEnv,
+        env_ids: torch.Tensor | slice | None,
         light_path: str,
         hdri_config_path: str,
         num_hdris: int,
@@ -468,7 +468,7 @@ class randomize_camera_mount(ManagerTermBase):
     into the camera's per-environment intrinsics.
     """
 
-    def __init__(self, cfg: EventTermCfg, env):
+    def __init__(self, cfg: EventTermCfg, env: ManagerBasedEnv):
         super().__init__(cfg, env)
         self.camera = env.scene.sensors[cfg.params["camera_name"]]
         self.base = None
@@ -476,8 +476,8 @@ class randomize_camera_mount(ManagerTermBase):
 
     def __call__(
         self,
-        env,
-        env_ids,
+        env: ManagerBasedEnv,
+        env_ids: torch.Tensor | slice | None,
         camera_name: str,
         position_delta: float,
         euler_delta_deg: float,
