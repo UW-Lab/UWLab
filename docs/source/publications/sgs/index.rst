@@ -183,7 +183,7 @@ Train RL Policy
 
    It edits the installed Newton physics package to fix contacts that Newton drops between the gripper and
    mesh parts. Without it, the rectangular peg does not learn to grasp. Playing the published checkpoints does
-   not need it.
+   not need it. This patch is temporary until we update the Newton version.
 
 .. tab-set::
 
