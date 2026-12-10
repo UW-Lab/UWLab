@@ -21,7 +21,11 @@ from isaaclab_physx.physics import PhysxCfg
 
 from uwlab_assets import UWLAB_CLOUD_ASSETS_DIR
 
+from uwlab_tasks.manager_based.manipulation.render_settings import configure_isaac_rtx
+
 from . import mdp
+
+RTX_SETTINGS = {"enable_ambient_occlusion": True, "enable_reflections": True, "enable_dlssg": True}
 
 
 class SceneCfg(InteractiveSceneCfg):
@@ -200,6 +204,4 @@ class TrackGoalEnv(ManagerBasedRLEnvCfg):
         self.sim.physics.gpu_total_aggregate_pairs_capacity = 16 * 1024
         self.sim.physics.gpu_max_rigid_patch_count = 5 * 2**16
 
-        self.sim.render.enable_ambient_occlusion = True
-        self.sim.render.enable_reflections = True
-        self.sim.render.enable_dlssg = True
+        configure_isaac_rtx(self, **RTX_SETTINGS)

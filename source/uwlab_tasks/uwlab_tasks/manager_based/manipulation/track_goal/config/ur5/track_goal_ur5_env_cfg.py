@@ -9,6 +9,8 @@ from isaaclab_physx.physics import PhysxCfg
 
 import uwlab_assets.robots.ur5 as ur5
 
+from uwlab_tasks.manager_based.manipulation.render_settings import configure_isaac_rtx
+
 from ... import mdp, track_goal_env
 
 
@@ -39,10 +41,7 @@ class TrackGoalUr5EnvCfg(track_goal_env.TrackGoalEnv):
             self.sim.physics = PhysxCfg()
         self.sim.physics.solver_type = 1
         # Render settings
-        self.sim.render.enable_dlssg = True
-        self.sim.render.enable_ambient_occlusion = True
-        self.sim.render.enable_reflections = True
-        self.sim.render.enable_dl_denoiser = True
+        configure_isaac_rtx(self, **track_goal_env.RTX_SETTINGS, enable_dl_denoiser=True)
         self.commands.ee_pose.body_name = "robotiq_base_link"
         self.commands.ee_pose.ranges.pos_x = (-0.5, -0.25)
         self.commands.ee_pose.ranges.pitch = (0.5, 1.57)

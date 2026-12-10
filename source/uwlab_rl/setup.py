@@ -27,20 +27,10 @@ INSTALL_REQUIRES = [
 
 PYTORCH_INDEX_URL = ["https://download.pytorch.org/whl/cu118"]
 
-# Extra dependencies for RL agents
-# Pinned to a commit, not a branch: an unpinned git dependency makes a rebuild
-# silently install a different API than the one this code was written against.
-# Must be a commit on UW-Lab/rsl_rl with the rsl-rl >= 5.0 API that Isaac Lab 3.0's
-# isaaclab_rl requires, including HeteroscedasticGaussianDistribution (rsl-rl 5.3).
-# Bump together with the Isaac Lab commit pinned in uwlab.sh.
-# Released UW-Lab/rsl_rl integration after UW-Lab/rsl_rl#6 merged.
-RSL_RL_REPO = "https://github.com/UW-Lab/rsl_rl.git"
-RSL_RL_COMMIT = "2c3bf18001a5e2a78527e9ea368b7ea31700a2c5"  # uw-v5.4.1 (UW-Lab/rsl_rl#6)
+# UW Lab's RSL-RL fork: distributed training, observation clipping and logger fixes.
+RSL_RL_COMMIT = "3a5d31346547884e3bf574120a6e53374ea50957"
 EXTRAS_REQUIRE = {
-    "rsl-rl": [
-        # Update this pin alongside compatible UWLab changes.
-        f"rsl-rl-lib @ git+{RSL_RL_REPO}@{RSL_RL_COMMIT}",
-    ],
+    "rsl-rl": [f"rsl-rl-lib @ git+https://github.com/UW-Lab/rsl_rl.git@{RSL_RL_COMMIT}"],
 }
 
 # Cumulation of all extra-requires
@@ -67,7 +57,7 @@ setup(
     classifiers=[
         "Natural Language :: English",
         "Programming Language :: Python :: 3.12",
-        "Isaac Sim :: 6.1.0",
+        "Isaac Sim :: 6.2.0",
     ],
     zip_safe=False,
 )

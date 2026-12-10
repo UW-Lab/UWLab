@@ -4,7 +4,6 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 import torch
-from typing import Literal
 
 
 def aug_observation(obs: torch.Tensor) -> torch.Tensor:
@@ -194,14 +193,20 @@ def aug_action(actions: torch.Tensor) -> torch.Tensor:
     return new_actions
 
 
-def aug_func(obs=None, actions=None, env=None, obs_type=Literal["policy", "critic"]):
+def aug_func(obs=None, actions=None, env=None):
     aug_obs = None
     aug_act = None
     if obs is not None:
-        if obs_type in ("policy", "critic"):
-            aug_obs = aug_observation(obs)
+        aug_obs = obs.repeat(4)
+        if "policy" in obs:
+            aug_obs["policy"] = aug_observation(obs["policy"])
+        elif "critic" in obs:
+            aug_obs["critic"] = aug_observation(obs["critic"])
         else:
-            raise ValueError(f"unsupported obs type: {obs_type}, only support `policy` or `critic`")
+            raise ValueError(
+                "nothing is augmented because not policy or critic keyword found in tensordict,                you"
+                f" keys: {list(obs.keys())} \n please check for potential bug"
+            )
     if actions is not None:
         aug_act = aug_action(actions)
     return aug_obs, aug_act

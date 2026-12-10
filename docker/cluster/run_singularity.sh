@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 
+# Copyright (c) 2024-2026, The UW Lab Project Developers. (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
+# All Rights Reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
 echo "(run_singularity.py): Called on compute node from current uwlab directory $1 with container profile $2 and arguments ${@:3}"
 
 #==

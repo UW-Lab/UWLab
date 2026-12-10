@@ -43,7 +43,7 @@ jobs:
       run: |
         # first install isaac sim
         pip install --upgrade pip
-        pip install 'isaacsim[all,extscache]==${{ vars.ISAACSIM_PIP_VERSION || '6.1.0.0' }}' --extra-index-url https://pypi.nvidia.com
+        pip install 'isaacsim[all,extscache]==${{ vars.ISAACSIM_PIP_VERSION || '6.2.0.0' }}' --extra-index-url https://pypi.nvidia.com
         chmod +x ./uwlab.sh  # Make sure the script is executable
         # install all lab dependencies
         ./uwlab.sh -i

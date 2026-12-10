@@ -25,4 +25,5 @@ Guidelines for modifications:
 * Patrick Yin
 * Quanquan Peng
 * Rosario Scalise
+* Yanda Bao
 * Zhengyu Zhang

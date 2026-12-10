@@ -1,6 +1,16 @@
 Changelog
 ---------
 
+0.2.1 (2026-10-23)
+~~~~~~~~~~~~~~~~~~~
+
+Added
+^^^^^
+
+* Add SGS point-cloud encoder with Gaussian actions.
+* Add RGB DAgger (``uwlab_rl.rsl_rl.dagger``) on RSL-RL distillation: ResNet18 student with
+  std and pose heads, teacher-variance-weighted loss, and an in-training student evaluation pool.
+
 0.2.0 (2026-09-28)
 ~~~~~~~~~~~~~~~~~~
 

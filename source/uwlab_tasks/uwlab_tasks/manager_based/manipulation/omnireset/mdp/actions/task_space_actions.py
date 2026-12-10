@@ -13,7 +13,7 @@ import isaaclab.utils.math as math_utils
 from isaaclab.assets import Articulation
 from isaaclab.managers.action_manager import ActionTerm
 
-from uwlab_assets.robots.ur5e_robotiq_gripper.kinematics import compute_jacobian_analytical
+from uwlab_assets.robots.ur7e_robotiq_gripper.kinematics import compute_jacobian_analytical
 
 from . import actions_cfg
 

@@ -127,7 +127,7 @@ intersphinx_mapping = {
     "numpy": ("https://numpy.org/doc/stable/", None),
     "trimesh": ("https://trimesh.org/", None),
     "torch": ("https://pytorch.org/docs/stable/", None),
-    "isaacsim": ("https://docs.isaacsim.omniverse.nvidia.com/6.1.0/py/", None),
+    "isaacsim": ("https://docs.isaacsim.omniverse.nvidia.com/6.2.0/py/", None),
     "gymnasium": ("https://gymnasium.farama.org/", None),
     "warp": ("https://nvidia.github.io/warp/stable/", None),
     "dev-guide": ("https://docs.omniverse.nvidia.com/dev-guide/latest", None),
@@ -237,8 +237,21 @@ html_last_updated_fmt = ""  # to reveal the build date in the pages meta
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
-html_static_path = ["source/_static/css"]
-html_css_files = ["custom.css"]
+# source/_static/tasks holds the task images the environment browser shows (served as _static/<category>/...).
+html_static_path = ["source/_static/css", "source/_static/tasks"]
+
+
+def _versioned(name: str) -> str:
+    """Append a content hash, so that browsers fetch a changed file instead of reusing a cached copy."""
+    import hashlib
+
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "source/_static/css", name)
+    with open(path, "rb") as file:
+        return f"{name}?v={hashlib.sha256(file.read()).hexdigest()[:8]}"
+
+
+html_css_files = [_versioned("custom.css"), _versioned("environment-browser.css")]
+html_js_files = [_versioned("uw-tasks.js"), _versioned("environment-browser.js")]
 
 html_theme_options = {
     "path_to_docs": "docs/",
@@ -264,7 +277,7 @@ html_theme_options = {
         {
             "name": "Isaac Sim",
             "url": "https://developer.nvidia.com/isaac-sim",
-            "icon": "https://img.shields.io/badge/IsaacSim-6.1.0-silver.svg",
+            "icon": "https://img.shields.io/badge/IsaacSim-6.2.0-silver.svg",
             "type": "url",
         },
         {
@@ -303,5 +316,34 @@ def skip_member(app, what, name, obj, skip, options):
     return None
 
 
+# Pages that moved in the Isaac Lab 3 docs restructure; the old URLs redirect to the new pages.
+uwlab_doc_redirects = {
+    "source/overview/uw_environments": "source/overview/environments",
+    "source/overview/isaac_environments": "source/overview/environments",
+    "source/setup/installation/pip_installation": "source/setup/installation/index",
+    "source/setup/installation/binaries_installation": "source/setup/installation/index",
+    "source/setup/installation/asset_caching": "source/setup/installation/index",
+    "source/setup/installation/source_installation": "source/setup/installation/index",
+    "source/deployment/docker": "source/deployment/index",
+    "source/deployment/run_docker_example": "source/deployment/index",
+}
+
+
+def write_redirects(app, exception):
+    if exception is not None or app.builder.format != "html":
+        return
+    for old, new in uwlab_doc_redirects.items():
+        path = os.path.join(app.outdir, old + ".html")
+        target = os.path.relpath(new, os.path.dirname(old)) + ".html"
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as f:
+            f.write(
+                '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Moved</title>'
+                f'<link rel="canonical" href="{target}"><meta http-equiv="refresh" content="0; url={target}">'
+                f'</head><body><p>This page moved to <a href="{target}">{target}</a>.</p></body></html>'
+            )
+
+
 def setup(app):
     app.connect("autodoc-skip-member", skip_member)
+    app.connect("build-finished", write_redirects)

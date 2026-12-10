@@ -1,6 +1,26 @@
 Changelog
 ---------
 
+0.9.1 (2026-12-08)
+~~~~~~~~~~~~~~~~~~
+
+Changed
+^^^^^^^
+
+* Updated for the Isaac Lab 3.0.0 release, which loads task configurations before the simulator starts.
+  Environment, action and terrain configurations now name their classes and functions as lazy
+  ``"module:name"`` references and no longer import simulation classes, SciPy or trimesh.
+* Terrain generators whose sub-terrains use the :mod:`uwlab.terrains.utils` patch-sampling configurations must use
+  :class:`uwlab.terrains.terrain_generator_cfg.TerrainGeneratorCfg`. It replaces the import-time patch of Isaac Lab's
+  flat-patch sampler.
+* Height-field terrain functions return the terrain origin along with the height field.
+
+Removed
+^^^^^^^
+
+* Removed the unused PCA joint action.
+
+
 0.9.0 (2026-09-28)
 ~~~~~~~~~~~~~~~~~~
 

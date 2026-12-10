@@ -1,185 +1,175 @@
 .. _uwlab-installation-root:
+.. _uwlab-pip-installation:
 
-Local Installation
-==================
+Installation
+============
 
-.. image:: https://img.shields.io/badge/IsaacSim-6.1.0-silver.svg
+.. image:: https://img.shields.io/badge/IsaacSim-6.2.0-silver.svg
    :target: https://developer.nvidia.com/isaac-sim
-   :alt: IsaacSim 6.1.0
+   :alt: Isaac Sim 6.2.0
+
+.. image:: https://img.shields.io/badge/IsaacLab-3.0.0-silver.svg
+   :target: https://github.com/isaac-sim/IsaacLab
+   :alt: Isaac Lab 3.0.0
 
 .. image:: https://img.shields.io/badge/python-3.12-blue.svg
-   :target: https://www.python.org/downloads/release/python-31211/
+   :target: https://www.python.org/downloads/release/python-3120/
    :alt: Python 3.12
 
 .. image:: https://img.shields.io/badge/platform-linux--64-orange.svg
-   :target: https://releases.ubuntu.com/22.04/
-   :alt: Ubuntu 22.04
+   :target: https://releases.ubuntu.com/24.04/
+   :alt: Linux x86_64
 
-.. image:: https://img.shields.io/badge/platform-windows--64-orange.svg
-   :target: https://www.microsoft.com/en-ca/windows/windows-11
-   :alt: Windows 11
+**One command installs everything.** ``./uwlab.sh -i`` installs the pinned Isaac Lab 3.0, Isaac Sim 6.2,
+Newton, PyTorch and every UW Lab package into your Python environment. Start with the recommended setup,
+or choose another installation method below.
 
+Choose an installation path
+---------------------------
 
-UW Lab installation is available for Windows and Linux. Since it is built on top of Isaac Sim,
-it is required to install Isaac Sim before installing UW Lab. This guide explains the
-recommended installation methods for both Isaac Sim and UW Lab.
+.. grid:: 1 1 3 3
+   :gutter: 2
 
-.. caution::
+   .. grid-item-card:: **Python environment + uwlab.sh**
+      :link: installation-method-recommended
+      :link-type: ref
 
-   UW Lab requires Isaac Lab 3.0, which requires Isaac Sim 6.X. Isaac Sim 5.X and below are
-   not supported.
+      Create a Python 3.12 environment, clone UW Lab and run ``./uwlab.sh -i``.
+      **Recommended for most users.**
 
-   For more information, please refer to the
-   `Isaac Sim release notes <https://docs.isaacsim.omniverse.nvidia.com/latest/overview/release_notes.html#>`__.
+   .. grid-item-card:: **Isaac Sim binaries or source build**
+      :link: uwlab-binaries-installation
+      :link-type: ref
 
+      Use an Isaac Sim 6.2 download or your own build instead of the pip packages.
 
-System Requirements
+   .. grid-item-card:: **Docker containers**
+      :link: installation-method-container
+      :link-type: ref
+
+      Build a container image with Isaac Sim, Isaac Lab and UW Lab.
+
+.. _installation-system-requirements:
+
+System requirements
 -------------------
 
-General Requirements
-~~~~~~~~~~~~~~~~~~~~
+UW Lab has the same requirements as Isaac Lab: see Isaac Lab's
+`system requirements <https://isaac-sim.github.io/IsaacLab/main/source/isaaclab/installation.html#system-requirements>`_.
+``uwlab.sh`` is a Linux shell script, so Windows is not supported.
 
-For detailed requirements, please see the
-`Isaac Sim system requirements <https://docs.isaacsim.omniverse.nvidia.com/latest/installation/requirements.html>`_.
-The basic requirements are:
+.. _installation-method-recommended:
 
-- **OS:** Ubuntu 22.04 (Linux x64) or Windows 11 (x64)
-- **RAM:** 32 GB or more
-- **GPU VRAM:** 16 GB or more (additional VRAM may be required for rendering workflows)
+Python environment + uwlab.sh (recommended)
+-------------------------------------------
 
-**Isaac Sim is built against a specific Python version**, making
-it essential to use the same Python version when installing UW Lab.
-The required Python version is as follows:
+1. Create and activate a Python 3.12 environment:
 
-- For Isaac Sim 6.X, the required Python version is 3.12.
+   .. tab-set::
 
+      .. tab-item:: uv
 
-Driver Requirements
-~~~~~~~~~~~~~~~~~~~
+         .. code-block:: bash
 
-Drivers other than those recommended on `Omniverse Technical Requirements <https://docs.omniverse.nvidia.com/materials-and-rendering/latest/common/technical-requirements.html>`_
-may work but have not been validated against all Omniverse tests.
+            # install uv: https://docs.astral.sh/uv/getting-started/installation/
+            uv venv --python 3.12 env_uwlab
+            source env_uwlab/bin/activate
 
-- Use the **latest NVIDIA production branch driver**.
-- On Linux, version ``580.65.06`` or later is recommended, especially when upgrading to
-  **Ubuntu 22.04.5 with kernel 6.8.0-48-generic** or newer.
-- On Spark, version ``580.95.05`` is recommended.
-- On Windows, version ``580.88`` is recommended.
-- If you are using a new GPU or encounter driver issues, install the latest production branch
-  driver from the `Unix Driver Archive <https://www.nvidia.com/en-us/drivers/unix/>`_
-  using the ``.run`` installer.
+      .. tab-item:: conda
 
-DGX Spark: details and limitations
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         .. code-block:: bash
 
-The DGX spark is a standalone machine learning device with aarch64 architecture. As a consequence, some
-features of UW Lab are not currently supported on the DGX spark. The most noteworthy is that the architecture *requires* CUDA ≥ 13, and thus the cu13 build of PyTorch or newer.
-Other notable limitations with respect to UW Lab include...
+            conda create -n env_uwlab python=3.12
+            conda activate env_uwlab
 
-#. `SkillGen <https://isaac-sim.github.io/IsaacLab/main/source/overview/imitation-learning/skillgen.html>`_ is not supported out of the box. This
-   is because cuRobo builds native CUDA/C++ extensions that requires specific tooling and library versions which are not validated for use with DGX spark.
+      .. tab-item:: venv
 
-#. Extended reality teleoperation tools such as OpenXR are not supported. See the
-   `upstream platform limitations <https://isaac-sim.github.io/IsaacLab/develop/source/setup/installation/index.html>`_
-   for the currently documented restrictions.
+         .. code-block:: bash
 
-#. SKRL training with `JAX <https://docs.jax.dev/en/latest/notebooks/thinking_in_jax.html>`_ has not been explicitly validated or tested in UW Lab on the DGX Spark.
-   JAX provides pre-built CUDA wheels only for Linux on x86_64, so on aarch64 systems (e.g., DGX Spark) it runs on CPU only by default.
-   GPU support requires building JAX from source, which has not been validated in UW Lab.
+            python3.12 -m venv env_uwlab
+            source env_uwlab/bin/activate
+            pip install --upgrade pip
 
-#. Livestream and Hub Workstation Cache are not supported on the DGX spark.
+2. Clone UW Lab:
 
+   .. code-block:: bash
+
+      git clone https://github.com/uw-lab/UWLab.git
+      cd UWLab
+
+3. Install. ``uwlab.sh`` installs ``cmake`` and ``build-essential`` with ``apt`` if ``cmake`` is missing:
+
+   .. code-block:: bash
+
+      ./uwlab.sh --install   # or ./uwlab.sh -i
+
+   .. dropdown:: Other learning frameworks
+
+      Pass an Isaac Lab framework extra to add it, for example ``./uwlab.sh -i skrl``. Valid names are
+      Isaac Lab's extras such as ``rl_games``, ``sb3`` and ``skrl``; ``all`` (the default), ``rsl_rl``
+      and ``none`` add nothing beyond RSL-RL.
+
+4. Verify the installation:
+
+   .. code-block:: bash
+
+      ./uwlab.sh -p scripts/environments/list_envs.py
+
+   The first Isaac Sim launch asks you to accept the NVIDIA Omniverse license; answer ``Yes``, or set
+   ``OMNI_KIT_ACCEPT_EULA=YES`` for non-interactive use. To open a viewport and see an empty scene:
+
+   .. code-block:: bash
+
+      ./uwlab.sh -p scripts/tutorials/00_sim/create_empty.py --viz kit
+
+5. Train a robot. Runs are headless by default; add ``--viz kit`` to watch in the Isaac Sim viewport:
+
+   .. code-block:: bash
+
+      ./uwlab.sh -p scripts/reinforcement_learning/rsl_rl/train.py --task Isaac-Ant
+
+   Browse UW Lab's own tasks and build train or play commands in the :doc:`/source/overview/environments`.
+
+Once the environment is active, ``python`` works in place of ``./uwlab.sh -p``.
+
+.. _uwlab-binaries-installation:
+.. _uwlab-source-installation:
+
+Isaac Sim binaries or source build
+----------------------------------
+
+To use an Isaac Sim 6.2 `download <https://docs.isaacsim.omniverse.nvidia.com/latest/installation/download.html>`__
+or your own `source build <https://github.com/isaac-sim/IsaacSim>`__ instead of the pip packages, link it
+into the UW Lab checkout as ``_isaac_sim`` before installing:
+
+.. code-block:: bash
+
+   ln -s ~/isaacsim _isaac_sim   # for a source build: <IsaacSim>/_build/linux-x86_64/release
+   ./uwlab.sh -i
+
+With no Python environment active, ``uwlab.sh`` installs into and runs with Isaac Sim's bundled Python
+(``_isaac_sim/python.sh``).
+
+.. _installation-method-container:
+
+Docker containers
+-----------------
+
+UW Lab's container image layers Isaac Lab and UW Lab on the Isaac Sim 6.2 image. See
+:doc:`/source/deployment/index` to build and run it, and :doc:`/source/deployment/cluster` for clusters.
+
+Assets
+------
+
+UW Lab's assets are hosted on Hugging Face
+(`UW-Lab/uwlab-assets <https://huggingface.co/datasets/UW-Lab/uwlab-assets>`_) and download on first
+use, so the first run of a task can take a few minutes. Datasets, reset banks and meshes are cached in
+``~/.cache/uwlab/assets/<revision>/``; delete that directory to free space or force a fresh download.
+
+For Isaac Sim's own assets, see Isaac Lab's
+`Manage Asset Downloads <https://isaac-sim.github.io/IsaacLab/main/source/how-to/manage_asset_downloads.html>`_.
 
 Troubleshooting
-~~~~~~~~~~~~~~~
+---------------
 
-Please refer to the `Linux Troubleshooting <https://docs.omniverse.nvidia.com/dev-guide/latest/linux-troubleshooting.html>`_
-to resolve installation issues in Linux.
-
-You can use `Isaac Sim Compatibility Checker <https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_workstation.html#isaac-sim-compatibility-checker>`_
-to automatically check if the above requirements are met for running Isaac Sim on your system.
-
-Quick Start (Recommended)
--------------------------
-
-For most users, the simplest and fastest way to install UW Lab is by following the
-:doc:`pip_installation` guide.
-
-This method will install Isaac Sim via pip and UW Lab through its source code.
-If you are new to UW Lab, start here.
-
-
-Choosing an Installation Method
--------------------------------
-
-Different workflows require different installation methods.
-Use this table to decide:
-
-+-------------------+------------------------------+------------------------------+---------------------------+------------+
-| Method            | Isaac Sim                    | UW Lab                       | Best For                  | Difficulty |
-+===================+==============================+==============================+===========================+============+
-| **Recommended**   | |:package:| pip install      | |:floppy_disk:| source (git) | Beginners, standard use   | Easy       |
-+-------------------+------------------------------+------------------------------+---------------------------+------------+
-| Binary + Source   | |:inbox_tray:| binary        | |:floppy_disk:| source (git) | Users preferring binary   | Easy       |
-|                   | download                     |                              | install of Isaac Sim      |            |
-+-------------------+------------------------------+------------------------------+---------------------------+------------+
-| Full Source Build | |:floppy_disk:| source (git) | |:floppy_disk:| source (git) | Developers modifying both | Advanced   |
-+-------------------+------------------------------+------------------------------+---------------------------+------------+
-| Pip Only          | |:package:| pip install      | |:package:| pip install      | External extensions only  | Special    |
-|                   |                              |                              | (no training/examples)    | case       |
-+-------------------+------------------------------+------------------------------+---------------------------+------------+
-| Docker            | |:whale:| Docker             | |:floppy_disk:| source (git) | Docker users              | Advanced   |
-+-------------------+------------------------------+------------------------------+---------------------------+------------+
-
-Next Steps
-----------
-
-Once you've reviewed the installation methods, continue with the guide that matches your workflow:
-
-- |:smiley:| :doc:`pip_installation`
-
-  - Install Isaac Sim via pip and UW Lab from source.
-  - Best for beginners and most users.
-
-- :doc:`binaries_installation`
-
-  - Install Isaac Sim from its binary package (website download).
-  - Install UW Lab from its source code.
-  - Choose this if you prefer not to use pip for Isaac Sim (for instance, on Ubuntu 20.04).
-
-- :doc:`source_installation`
-
-  - Build Isaac Sim from source.
-  - Install UW Lab from its source code.
-  - Recommended only if you plan to modify Isaac Sim itself.
-
-- :ref:`container-deployment`
-
-  - Install Isaac Sim and UW Lab in a Docker container.
-  - Best for users who want to use UW Lab in a containerized environment.
-
-
-Asset Caching
--------------
-
-UW Lab assets are hosted on **AWS S3 cloud storage**. Loading times can vary
-depending on your **network connection** and **geographical location**, and in some cases,
-assets may take several minutes to load for each run. To improve performance or support
-**offline workflows**, we recommend enabling **asset caching**.
-
-- Cached assets are stored locally, reducing repeated downloads.
-- This is especially useful if you have a slow or intermittent internet connection,
-  or if your deployment environment is offline.
-
-Please follow the steps :doc:`asset_caching` to enable asset caching and speed up your workflow.
-
-
-.. toctree::
-   :maxdepth: 1
-   :hidden:
-
-   pip_installation
-   binaries_installation
-   source_installation
-
-   asset_caching
+See Isaac Lab's `troubleshooting guide <https://isaac-sim.github.io/IsaacLab/main/source/refs/troubleshooting.html>`_.

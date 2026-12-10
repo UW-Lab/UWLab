@@ -1,34 +1,44 @@
 Welcome to UW Lab!
-=====================
+==================
 
 .. figure:: source/_static/uwlab.jpg
    :width: 100%
    :alt: UW LAB Robots
 
+**UW Lab** extends `Isaac Lab <https://github.com/isaac-sim/IsaacLab>`_ with the robots, assets, learning
+code and benchmark tasks behind the University of Washington's robot-learning research. It installs on
+top of Isaac Lab 3.0 and follows its principles of modularity, agility, openness and a
+batteries-included design.
+
+.. grid:: 1 1 3 3
+   :gutter: 2
+
+   .. grid-item-card:: :octicon:`download` Install
+      :link: source/setup/installation/index
+      :link-type: doc
+
+      Install Isaac Sim 6.2, then Isaac Lab 3.0 and UW Lab with ``./uwlab.sh -i``.
+
+   .. grid-item-card:: :octicon:`apps` Environments
+      :link: source/overview/environments
+      :link-type: doc
+
+      Browse every UW Lab task and build a command.
+
+   .. grid-item-card:: :octicon:`book` Publications
+      :link: source/publications/omnireset/index
+      :link-type: doc
+
+      OmniReset, Success-Guided Sampling and Parental Guidance.
+
 .. note::
-   *We gratefully acknowledge that this documentation builds upon the NVIDIA Isaac Lab documentation with minimal namespace updates*
+
+   This documentation builds upon the NVIDIA Isaac Lab documentation with namespace updates. For
+   Isaac Lab itself, see the `Isaac Lab documentation <https://isaac-sim.github.io/IsaacLab/main/index.html>`_.
 
 
-Preamble
-========
-
-**UW Lab** build upon the solid foundation laid by ``Isaac Lab`` / ``NVIDIA Isaac Sim``,
-expanding its framework to embrace a broader spectrum of algorithms, robots, and environments. While adhering to the
-principles of modularity, agility, openness, and battery-included as Isaac Lab.
-
-In the short term, our mission is to unify and facilitate the research efforts of our colleagues within a single,
-cohesive framework. Looking ahead, UW Lab envisions a future where AI, robotics, and the boundaries between
-reality and digital world seamlessly converge, offering profound insights into the interaction and development of
-intelligent systems.
-
-We recognize that this is a long and evolving journey, which is why we place immense value on the journey of
-development, prioritizing principled, flexible, and extensible structures over mere results. At UW Lab, we are
-committed to crafting a value where the process is as significant as the outcome, fostering innovation that resonates
-deeply with our vision.
-
-
-LICENSE
-========
+License
+=======
 
 The UW Lab framework is open-sourced under the BSD-3-Clause license.
 Please refer to :ref:`license` for more details.
@@ -36,6 +46,7 @@ Please refer to :ref:`license` for more details.
 
 Acknowledgement
 ===============
+
 UW Lab development initiated from the `Orbit <https://isaac-orbit.github.io/>`_ framework.
 We would appreciate if you would cite it in academic publications as well:
 
@@ -59,32 +70,33 @@ Table of Contents
 .. toctree::
    :maxdepth: 2
    :caption: Getting Started
-
-   source/setup/installation/index
-   source/deployment/index
-
-.. toctree::
-   :maxdepth: 2
-   :caption: Getting Started
    :titlesonly:
 
-   source/overview/developer-guide/index
+   source/setup/installation/index
+   source/overview/environments
 
 .. toctree::
    :maxdepth: 1
    :caption: Publications
    :titlesonly:
 
-   source/publications/pg1
    source/publications/omnireset/index
+   source/publications/sgs/index
+   source/publications/pg1
 
 .. toctree::
-   :maxdepth: 3
-   :caption: Overview
+   :maxdepth: 2
+   :caption: Deployment
    :titlesonly:
 
-   source/overview/isaac_environments
-   source/overview/uw_environments
+   source/deployment/index
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Developer Tools
+   :titlesonly:
+
+   source/overview/developer-guide/index
 
 .. toctree::
    :maxdepth: 1
@@ -98,8 +110,9 @@ Table of Contents
 
     UW Lab <https://github.com/UW-Lab/UWLab>
     Isaac Lab <https://github.com/isaac-sim/IsaacLab>
-    NVIDIA Isaac Sim <https://docs.omniverse.nvidia.com/isaacsim/latest/index.html>
-    NVIDIA PhysX <https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/index.html>
+    Isaac Lab Documentation <https://isaac-sim.github.io/IsaacLab/main/index.html>
+    NVIDIA Isaac Sim <https://docs.isaacsim.omniverse.nvidia.com/latest/index.html>
+    Newton <https://github.com/newton-physics/newton>
 
 Indices and tables
 ==================
@@ -107,5 +120,3 @@ Indices and tables
 * :ref:`genindex`
 * :ref:`modindex`
 * :ref:`search`
-
-.. _NVIDIA Isaac Sim: https://docs.isaacsim.omniverse.nvidia.com/latest/index.html

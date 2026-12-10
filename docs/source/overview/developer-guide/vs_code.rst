@@ -24,7 +24,7 @@ Setting up Visual Studio Code
 
    The following instructions on setting up Visual Studio Code only work with
    :ref:`Isaac Sim Binaries Installation <uwlab-binaries-installation>` and not with
-   :ref:`Pip Installation <uwlab-pip-installation>`.
+   :ref:`recommended installation <installation-method-recommended>`.
 
 
 To setup the IDE, please follow these instructions:

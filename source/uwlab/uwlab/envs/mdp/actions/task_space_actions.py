@@ -5,12 +5,12 @@
 
 from __future__ import annotations
 
+import logging
 import torch
 from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
 import isaaclab.utils.math as math_utils
-import omni.log
 from isaaclab.assets.articulation import Articulation
 from isaaclab.managers.action_manager import ActionTerm
 
@@ -18,6 +18,8 @@ if TYPE_CHECKING:
     from isaaclab.envs import ManagerBasedEnv
 
     from . import actions_cfg
+
+logger = logging.getLogger(__name__)
 
 
 class MultiConstraintDifferentialInverseKinematicsAction(ActionTerm):
@@ -64,11 +66,11 @@ class MultiConstraintDifferentialInverseKinematicsAction(ActionTerm):
             self._jacobi_joint_ids = [i + 6 for i in self._joint_ids]
 
         # log info for debugging
-        omni.log.info(
+        logger.info(
             f"Resolved joint names for the action term {self.__class__.__name__}:"
             f" {self._joint_names} [{self._joint_ids}]"
         )
-        omni.log.info(
+        logger.info(
             f"Resolved body name for the action term {self.__class__.__name__}: {self._body_name} [{self._body_idx}]"
         )
         # Avoid indexing across all joints for efficiency
@@ -192,7 +194,7 @@ class MultiConstraintDifferentialInverseKinematicsAction(ActionTerm):
         # obtain quantities from simulation
         num_body_idx = len(self._body_idx)
         ee_pose_w = self._asset.data.body_link_state_w.torch[:, self._body_idx, :7].view(-1, 7)
-        root_pose_w = self._asset.data.root_state_w[:, :7].repeat_interleave(num_body_idx, dim=0)
+        root_pose_w = self._asset.data.root_state_w.torch[:, :7].repeat_interleave(num_body_idx, dim=0)
         # compute the pose of the body in the root frame
         ee_pos_b, ee_quat_b = math_utils.subtract_frame_transforms(
             root_pose_w[:, 0:3], root_pose_w[:, 3:7], ee_pose_w[:, 0:3], ee_pose_w[:, 3:7]

@@ -7,18 +7,11 @@ from __future__ import annotations
 
 from dataclasses import MISSING
 
-from isaaclab.envs.mdp import JointActionCfg, JointPositionActionCfg
+from isaaclab.envs.mdp import JointActionCfg
 from isaaclab.envs.mdp.actions import DifferentialInverseKinematicsActionCfg
 from isaaclab.managers import SceneEntityCfg
 from isaaclab.managers.action_manager import ActionTerm
 from isaaclab.utils import configclass
-
-from uwlab.envs.mdp.actions import (
-    default_joint_static_action,
-    pca_actions,
-    task_space_actions,
-    visualizable_joint_target_position,
-)
 
 ##
 # Task-space Actions.
@@ -57,7 +50,7 @@ class MultiConstraintsDifferentialInverseKinematicsActionCfg(DifferentialInverse
 
     body_name: list[str] = MISSING
 
-    class_type: type[ActionTerm] = task_space_actions.MultiConstraintDifferentialInverseKinematicsAction
+    class_type: type[ActionTerm] | str = "{DIR}.task_space_actions:MultiConstraintDifferentialInverseKinematicsAction"
 
     body_offset: OffsetCfg | None = None
 
@@ -65,24 +58,10 @@ class MultiConstraintsDifferentialInverseKinematicsActionCfg(DifferentialInverse
 
 
 @configclass
-class PCAJointPositionActionCfg(JointPositionActionCfg):
-    """Configuration for the joint position action term.
-
-    See :class:`JointPositionAction` for more details.
-    """
-
-    class_type: type[ActionTerm] = pca_actions.PCAJointPositionAction
-
-    eigenspace_path: str = MISSING
-
-    joint_range: tuple[float, float] | dict[str, tuple[float, float]] = MISSING
-
-
-@configclass
 class VisualizableJointTargetPositionCfg(JointActionCfg):
     """Joint action term that applies the processed actions to the articulation's joints as position commands."""
 
-    class_type: type[ActionTerm] = visualizable_joint_target_position.VisualizableJointTargetPosition
+    class_type: type[ActionTerm] | str = "{DIR}.visualizable_joint_target_position:VisualizableJointTargetPosition"
 
     articulation_vis_cfg: SceneEntityCfg = MISSING
 
@@ -94,6 +73,6 @@ class DefaultJointPositionStaticActionCfg(JointActionCfg):
     See :class:`JointPositionAction` for more details.
     """
 
-    class_type: type[ActionTerm] = default_joint_static_action.DefaultJointPositionStaticAction
+    class_type: type[ActionTerm] | str = "{DIR}.default_joint_static_action:DefaultJointPositionStaticAction"
 
     use_default_offset: bool = True

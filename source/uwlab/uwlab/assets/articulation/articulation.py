@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import logging
 import torch
 from collections.abc import Sequence
 from prettytable import PrettyTable
@@ -16,10 +17,9 @@ from typing import TYPE_CHECKING
 import isaaclab.sim.utils.stage as stage_utils
 import isaaclab.utils.math as math_utils
 import isaaclab.utils.string as string_utils
-import omni.log
 from isaaclab.actuators import ActuatorBase, ActuatorBaseCfg, ImplicitActuator
 from isaaclab.utils.types import ArticulationActions
-from pxr import PhysxSchema, UsdPhysics
+from pxr import UsdPhysics
 
 from ..asset_base import AssetBase
 from .articulation_data import ArticulationData
@@ -27,6 +27,8 @@ from .articulation_view import ArticulationView
 
 if TYPE_CHECKING:
     from .articulation_cfg import ArticulationCfg
+
+logger = logging.getLogger(__name__)
 
 
 class UniversalArticulation(AssetBase):
@@ -291,7 +293,7 @@ class UniversalArticulation(AssetBase):
 
         # deprecation warning
         if not self._root_state_dep_warn:
-            omni.log.warn(
+            logger.warning(
                 "DeprecationWarning: Articluation.write_root_state_to_view will be removed in a future release. Please"
                 " use write_root_link_state_to_view or write_root_com_state_to_view instead."
             )
@@ -340,7 +342,7 @@ class UniversalArticulation(AssetBase):
         """
         # deprecation warning
         if not self._root_pose_dep_warn:
-            omni.log.warn(
+            logger.warning(
                 "DeprecationWarning: Articluation.write_root_pos_to_view will be removed in a future release. Please"
                 " use write_root_link_pose_to_view or write_root_com_pose_to_view instead."
             )
@@ -417,7 +419,7 @@ class UniversalArticulation(AssetBase):
         """
         # deprecation warning
         if not self._root_vel_dep_warn:
-            omni.log.warn(
+            logger.warning(
                 "DeprecationWarning: Articluation.write_root_velocity_to_view will be removed in a future release."
                 " Please use write_root_link_velocity_to_view or write_root_com_velocity_to_view instead."
             )
@@ -729,7 +731,7 @@ class UniversalArticulation(AssetBase):
             self._data.default_joint_pos[env_ids, joint_ids] = torch.clamp(
                 self._data.default_joint_pos[env_ids, joint_ids], limits[..., 0], limits[..., 1]
             )
-            omni.log.warn(
+            logger.warning(
                 "Some default joint positions are outside of the range of the new joint limits. Default joint positions"
                 " will be clamped to be within the new joint limits."
             )
@@ -1306,7 +1308,7 @@ class UniversalArticulation(AssetBase):
                 velocity_limit=self.view.get_dof_max_velocities().to(self.device).clone()[:, joint_ids],
             )
             # log information on actuator groups
-            omni.log.info(
+            logger.info(
                 f"Actuator collection: {actuator_name} with model '{actuator_cfg.class_type.__name__}' and"
                 f" joint names: {joint_names} [{joint_ids}]."
             )
@@ -1338,7 +1340,7 @@ class UniversalArticulation(AssetBase):
         # perform some sanity checks to ensure actuators are prepared correctly
         total_act_joints = sum(actuator.num_joints for actuator in self.actuators.values())
         if total_act_joints != (self.num_joints - self.num_fixed_tendons):
-            omni.log.warn(
+            logger.warning(
                 "Not all actuators are configured! Total number of actuated joints not equal to number of"
                 f" joints available: {total_act_joints} != {self.num_joints - self.num_fixed_tendons}."
             )
@@ -1350,6 +1352,8 @@ class UniversalArticulation(AssetBase):
 
         # parse fixed tendons properties if they exist
         if self.num_fixed_tendons > 0:
+            from pxr import PhysxSchema
+
             stage = stage_utils.get_current_stage()
             joint_paths = self.view.dof_paths[0]
 

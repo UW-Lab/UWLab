@@ -42,7 +42,7 @@ INSTALL_REQUIRES = [
 #
 # cp312 needs 0.7.9: 0.7.8's newest cp312 build is pt2.8.0. No pt2.11 build is
 # published for either release, so cp312 takes the newest (pt2.10.0); it loads
-# against the torch 2.11.0 that Isaac Sim 6.0.1 pins (CUDA ops verified).
+# against the torch 2.11.0 that Isaac Sim pins (CUDA ops verified).
 is_linux_x86_64 = platform.system() == "Linux" and platform.machine() in ("x86_64", "AMD64")
 py = f"cp{sys.version_info.major}{sys.version_info.minor}"
 
