@@ -96,7 +96,12 @@ def table_plane_hook(table_top_z: float) -> Callable[..., None]:
 
     def hook(builder, world, pos, quat):
         z0 = float(pos[2]) + table_top_z
-        builder.add_shape_plane(plane=(0.0, 0.0, 1.0, -z0), width=0.0, length=0.0, body=-1, label="TablePlane")
+        # Collision only: viewers would otherwise draw an endless floor at table height.
+        shape_cfg = builder.default_shape_cfg.copy()
+        shape_cfg.is_visible = False
+        builder.add_shape_plane(
+            plane=(0.0, 0.0, 1.0, -z0), width=0.0, length=0.0, body=-1, cfg=shape_cfg, label="TablePlane"
+        )
 
     return hook
 

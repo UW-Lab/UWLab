@@ -7,7 +7,7 @@
 """NIST assembly environments with relative Cartesian OSC."""
 
 import isaaclab.envs.mdp as base_mdp
-from isaaclab.envs import ManagerBasedRLEnvCfg
+from isaaclab.envs import ManagerBasedRLEnvCfg, ViewerCfg
 from isaaclab.envs.mdp.actions import BinaryJointPositionActionCfg
 from isaaclab.managers import CurriculumTermCfg as CurrTerm
 from isaaclab.managers import EventTermCfg as EventTerm
@@ -238,6 +238,7 @@ class NISTRelOSCEnvCfg(ManagerBasedRLEnvCfg):
     rewards: RewardsCfg = RewardsCfg()
     terminations: TerminationsCfg = TerminationsCfg()
     curriculum: CurriculumCfg = CurriculumCfg()
+    viewer: ViewerCfg = ViewerCfg(eye=(2.0, 0.0, 0.75), origin_type="world", env_index=0, asset_name="robot")
     # Float32 matmuls: under TF32 the environment's torch math loses the sub-millimetre precision insertion needs.
     # AssemblyNewtonEnv applies this process-wide.
     physics_allow_tf32: bool | None = False
