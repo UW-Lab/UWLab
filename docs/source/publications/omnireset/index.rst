@@ -16,7 +16,7 @@ Quick Start (Try in 2 Minutes)
    Make sure you have completed the :doc:`installation </source/setup/installation/index>` before running these commands.
 
 Run ``play.py`` for a task with its published checkpoint. ``--checkpoint`` takes a URL or a local path; a URL is
-downloaded once and cached in the system temporary directory.
+downloaded once and cached in the system temporary directory. ``--viz newton`` opens the Newton viewer.
 
 .. tab-set::
 
@@ -36,6 +36,7 @@ downloaded once and cached in the system temporary directory.
          python scripts/reinforcement_learning/rsl_rl/play.py \
              --task UW-OmniReset-Leg-Ur7e-v0 \
              --num_envs 1 \
+             --viz newton \
              --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/OmniReset/state_based_experts/leg/model.pt
 
 
@@ -55,6 +56,7 @@ downloaded once and cached in the system temporary directory.
          python scripts/reinforcement_learning/rsl_rl/play.py \
              --task UW-OmniReset-Drawer-Ur7e-v0 \
              --num_envs 1 \
+             --viz newton \
              --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/OmniReset/state_based_experts/drawer/model.pt
 
 
@@ -74,6 +76,7 @@ downloaded once and cached in the system temporary directory.
          python scripts/reinforcement_learning/rsl_rl/play.py \
              --task UW-OmniReset-Peg-Ur7e-v0 \
              --num_envs 1 \
+             --viz newton \
              --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/OmniReset/state_based_experts/peg/model.pt
 
 
@@ -93,6 +96,7 @@ downloaded once and cached in the system temporary directory.
          python scripts/reinforcement_learning/rsl_rl/play.py \
              --task UW-OmniReset-Rectangle-Ur7e-v0 \
              --num_envs 1 \
+             --viz newton \
              --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/OmniReset/state_based_experts/rectangle/model.pt
 
 
@@ -112,6 +116,7 @@ downloaded once and cached in the system temporary directory.
          python scripts/reinforcement_learning/rsl_rl/play.py \
              --task UW-OmniReset-Cube-Ur7e-v0 \
              --num_envs 1 \
+             --viz newton \
              --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/OmniReset/state_based_experts/cube/model.pt
 
 
@@ -131,6 +136,7 @@ downloaded once and cached in the system temporary directory.
          python scripts/reinforcement_learning/rsl_rl/play.py \
              --task UW-OmniReset-Cupcake-Ur7e-v0 \
              --num_envs 1 \
+             --viz newton \
              --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/OmniReset/state_based_experts/cupcake/model.pt
 
 

@@ -40,6 +40,7 @@ Train the Vision Policy
          python scripts/reinforcement_learning/rsl_rl/play.py \
              --task UW-OmniReset-Leg-Ur7e-RGBDAgger-v0 \
              --num_envs 1 \
+             --viz newton \
              --enable_cameras \
              --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/OmniReset/rgb_dagger_students/leg/model.pt
 
@@ -72,6 +73,7 @@ Train the Vision Policy
          python scripts/reinforcement_learning/rsl_rl/play.py \
              --task UW-OmniReset-Drawer-Ur7e-RGBDAgger-v0 \
              --num_envs 1 \
+             --viz newton \
              --enable_cameras \
              --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/OmniReset/rgb_dagger_students/drawer/model.pt
 
@@ -104,6 +106,7 @@ Train the Vision Policy
          python scripts/reinforcement_learning/rsl_rl/play.py \
              --task UW-OmniReset-Peg-Ur7e-RGBDAgger-v0 \
              --num_envs 1 \
+             --viz newton \
              --enable_cameras \
              --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/OmniReset/rgb_dagger_students/peg/model.pt
 

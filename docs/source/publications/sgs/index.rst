@@ -21,7 +21,8 @@ Quick Start
 
    Make sure you have completed the :doc:`installation </source/setup/installation/index>` before running these commands.
 
-Run ``play.py`` for a task with its published checkpoint.
+Run ``play.py`` for a task with its published checkpoint. ``--viz newton`` opens the Newton viewer, and
+``buffer_size=64`` keeps the bank of reset states small so that a single environment starts within a minute.
 
 .. tab-set::
 
@@ -41,9 +42,11 @@ Run ``play.py`` for a task with its published checkpoint.
          python scripts/reinforcement_learning/rsl_rl/play.py \
              --task UW-Rod-Insert-Ur7e-v0 \
              --num_envs 1 \
+             --viz newton \
              --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/NIST/state_based_experts/rod/model.pt \
              env.curriculum.gravity=null \
-             "env.events.variable_gravity.params.gravity_distribution_params=[[0.0,0.0,-9.81],[0.0,0.0,-9.81]]"
+             "env.events.variable_gravity.params.gravity_distribution_params=[[0.0,0.0,-9.81],[0.0,0.0,-9.81]]" \
+             env.events.reset_positioning.params.buffer_size=64
 
 
    .. tab-item:: Gear Mesh
@@ -62,9 +65,11 @@ Run ``play.py`` for a task with its published checkpoint.
          python scripts/reinforcement_learning/rsl_rl/play.py \
              --task UW-Gear-Mesh-Ur7e-v0 \
              --num_envs 1 \
+             --viz newton \
              --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/NIST/state_based_experts/gear/model.pt \
              env.curriculum.gravity=null \
-             "env.events.variable_gravity.params.gravity_distribution_params=[[0.0,0.0,-9.81],[0.0,0.0,-9.81]]"
+             "env.events.variable_gravity.params.gravity_distribution_params=[[0.0,0.0,-9.81],[0.0,0.0,-9.81]]" \
+             env.events.reset_positioning.params.buffer_size=64
 
 
    .. tab-item:: Nut Threading
@@ -83,9 +88,11 @@ Run ``play.py`` for a task with its published checkpoint.
          python scripts/reinforcement_learning/rsl_rl/play.py \
              --task UW-Nut-Thread-Ur7e-v0 \
              --num_envs 1 \
+             --viz newton \
              --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/NIST/state_based_experts/nut/model.pt \
              env.curriculum.gravity=null \
-             "env.events.variable_gravity.params.gravity_distribution_params=[[0.0,0.0,-9.81],[0.0,0.0,-9.81]]"
+             "env.events.variable_gravity.params.gravity_distribution_params=[[0.0,0.0,-9.81],[0.0,0.0,-9.81]]" \
+             env.events.reset_positioning.params.buffer_size=64
 
 
    .. tab-item:: Rectangular Peg Insertion
@@ -104,9 +111,11 @@ Run ``play.py`` for a task with its published checkpoint.
          python scripts/reinforcement_learning/rsl_rl/play.py \
              --task UW-Rectangular-Peg-Insert-Ur7e-v0 \
              --num_envs 1 \
+             --viz newton \
              --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/NIST/state_based_experts/rectangular_peg/model.pt \
              env.curriculum.gravity=null \
-             "env.events.variable_gravity.params.gravity_distribution_params=[[0.0,0.0,-9.81],[0.0,0.0,-9.81]]"
+             "env.events.variable_gravity.params.gravity_distribution_params=[[0.0,0.0,-9.81],[0.0,0.0,-9.81]]" \
+             env.events.reset_positioning.params.buffer_size=64
 
 
    .. tab-item:: Waterproof Insertion
@@ -125,9 +134,11 @@ Run ``play.py`` for a task with its published checkpoint.
          python scripts/reinforcement_learning/rsl_rl/play.py \
              --task UW-Waterproof-Insert-Ur7e-v0 \
              --num_envs 1 \
+             --viz newton \
              --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/NIST/state_based_experts/waterproof/model.pt \
              env.curriculum.gravity=null \
-             "env.events.variable_gravity.params.gravity_distribution_params=[[0.0,0.0,-9.81],[0.0,0.0,-9.81]]"
+             "env.events.variable_gravity.params.gravity_distribution_params=[[0.0,0.0,-9.81],[0.0,0.0,-9.81]]" \
+             env.events.reset_positioning.params.buffer_size=64
 
 
    .. tab-item:: BNC Insertion
@@ -146,9 +157,11 @@ Run ``play.py`` for a task with its published checkpoint.
          python scripts/reinforcement_learning/rsl_rl/play.py \
              --task UW-BNC-Insert-Ur7e-v0 \
              --num_envs 1 \
+             --viz newton \
              --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/NIST/state_based_experts/bnc/model.pt \
              env.curriculum.gravity=null \
-             "env.events.variable_gravity.params.gravity_distribution_params=[[0.0,0.0,-9.81],[0.0,0.0,-9.81]]"
+             "env.events.variable_gravity.params.gravity_distribution_params=[[0.0,0.0,-9.81],[0.0,0.0,-9.81]]" \
+             env.events.reset_positioning.params.buffer_size=64
 
 Compute & Hardware Requirements
 -------------------------------
@@ -337,8 +350,10 @@ Train the Vision Policy
          python scripts/reinforcement_learning/rsl_rl/play.py \
              --task UW-NIST-Rod-Ur7e-RGBDAgger-v0 \
              --num_envs 1 \
+             --viz newton \
              --enable_cameras \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/NIST/rgb_dagger_students/rod/model.pt
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/NIST/rgb_dagger_students/rod/model.pt \
+             env.events.reset_positioning.params.buffer_size=64
 
 
    .. tab-item:: Gear Mesh
@@ -369,8 +384,10 @@ Train the Vision Policy
          python scripts/reinforcement_learning/rsl_rl/play.py \
              --task UW-NIST-Gear-Ur7e-RGBDAgger-v0 \
              --num_envs 1 \
+             --viz newton \
              --enable_cameras \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/NIST/rgb_dagger_students/gear/model.pt
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/NIST/rgb_dagger_students/gear/model.pt \
+             env.events.reset_positioning.params.buffer_size=64
 
 
    .. tab-item:: Nut Threading
@@ -401,8 +418,10 @@ Train the Vision Policy
          python scripts/reinforcement_learning/rsl_rl/play.py \
              --task UW-NIST-Nut-Ur7e-RGBDAgger-v0 \
              --num_envs 1 \
+             --viz newton \
              --enable_cameras \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/NIST/rgb_dagger_students/nut/model.pt
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/68f98b0ed9bd2b22a36766ad0c7cf9e51545617d/Policies/NIST/rgb_dagger_students/nut/model.pt \
+             env.events.reset_positioning.params.buffer_size=64
 
 Sim2Real and Deployment
 -----------------------
