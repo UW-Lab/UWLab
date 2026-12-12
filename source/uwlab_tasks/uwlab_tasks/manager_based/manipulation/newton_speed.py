@@ -6,7 +6,7 @@
 """Newton simulation-speed settings shared by the NIST and OmniReset assembly tasks.
 
 Each setting is opt-in through ``physics_*`` fields on the environment configuration and is
-applied by :class:`~uwlab_tasks.manager_based.manipulation.newton_safety.AssemblyNewtonEnv`.
+applied by :class:`~uwlab_tasks.manager_based.manipulation.newton_env.AssemblyNewtonEnv`.
 
 * ``physics_static_pair_filter``: skip broadphase pairs between two shapes that can never move
   relative to each other (static or kinematic bodies), e.g. table against fixture.

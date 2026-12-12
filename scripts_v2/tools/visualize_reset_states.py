@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse
 import time
 import torch
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 from isaaclab.app import add_launcher_args, launch_simulation
 
@@ -38,9 +38,10 @@ args_cli, remaining_args = parser.parse_known_args()
 import contextlib
 import gymnasium as gym
 
-from isaaclab.envs import ManagerBasedRLEnv
-
 from uwlab_tasks.utils.hydra import hydra_task_compose
+
+if TYPE_CHECKING:
+    from isaaclab.envs import ManagerBasedRLEnv
 
 torch.backends.cudnn.deterministic = False
 torch.backends.cudnn.benchmark = False
@@ -70,7 +71,7 @@ def main(env_cfg, agent_cfg) -> None:
 
     with launch_simulation(env_cfg, args_cli):
         # create environment
-        env = cast(ManagerBasedRLEnv, gym.make(args_cli.task, cfg=env_cfg)).unwrapped
+        env = cast("ManagerBasedRLEnv", gym.make(args_cli.task, cfg=env_cfg)).unwrapped
 
         env.reset()
 

@@ -19,7 +19,7 @@ TASK_CONFIGS = {
 for name, (module, config) in TASK_CONFIGS.items():
     gym.register(
         id=f"UW-{name}-Ur7e-v0",
-        entry_point="uwlab_tasks.manager_based.manipulation.newton_safety:AssemblyNewtonEnv",
+        entry_point="uwlab_tasks.manager_based.manipulation.newton_env:AssemblyNewtonEnv",
         disable_env_checker=True,
         kwargs={
             "env_cfg_entry_point": f"{__name__}.{module}:{config}",
@@ -30,7 +30,7 @@ for name, (module, config) in TASK_CONFIGS.items():
 for _task in ("Rod", "Gear", "Nut"):
     gym.register(
         id=f"UW-NIST-{_task}-Ur7e-RGBDAgger-v0",
-        entry_point="uwlab_tasks.manager_based.manipulation.newton_safety:AssemblyNewtonEnv",
+        entry_point="uwlab_tasks.manager_based.manipulation.newton_env:AssemblyNewtonEnv",
         disable_env_checker=True,
         kwargs={
             "env_cfg_entry_point": f"{__name__}.rgb_dagger_cfg:NIST{_task}RGBDAggerCfg",

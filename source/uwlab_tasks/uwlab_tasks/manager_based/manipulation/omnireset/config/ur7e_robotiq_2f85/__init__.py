@@ -18,7 +18,7 @@ for _reset_type in (
 ):
     gym.register(
         id=f"UW-UR7e-{_reset_type}-v0",
-        entry_point="uwlab_tasks.manager_based.manipulation.newton_safety:AssemblyNewtonEnv",
+        entry_point="uwlab_tasks.manager_based.manipulation.newton_env:AssemblyNewtonEnv",
         disable_env_checker=True,
         kwargs={"env_cfg_entry_point": f"{__name__}.reset_states_cfg:{_reset_type}ResetStatesCfg"},
     )
@@ -44,7 +44,7 @@ gym.register(
 for _assembly in ("Peg", "Leg", "Drawer", "Cube", "Cupcake", "Rectangle"):
     gym.register(
         id=f"UW-OmniReset-{_assembly}-Ur7e-v0",
-        entry_point="uwlab_tasks.manager_based.manipulation.newton_safety:AssemblyNewtonEnv",
+        entry_point="uwlab_tasks.manager_based.manipulation.newton_env:AssemblyNewtonEnv",
         disable_env_checker=True,
         kwargs={
             "env_cfg_entry_point": f"{__name__}.rl_state_cfg:OmniReset{_assembly}TrainCfg",
@@ -55,7 +55,7 @@ for _assembly in ("Peg", "Leg", "Drawer", "Cube", "Cupcake", "Rectangle"):
 for _assembly in ("Peg", "Leg", "Drawer"):
     gym.register(
         id=f"UW-OmniReset-{_assembly}-Ur7e-RGBDAgger-v0",
-        entry_point="uwlab_tasks.manager_based.manipulation.newton_safety:AssemblyNewtonEnv",
+        entry_point="uwlab_tasks.manager_based.manipulation.newton_env:AssemblyNewtonEnv",
         disable_env_checker=True,
         kwargs={
             "env_cfg_entry_point": f"{__name__}.rgb_dagger_cfg:OmniReset{_assembly}RGBDAggerCfg",
