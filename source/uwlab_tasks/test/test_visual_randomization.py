@@ -7,7 +7,11 @@ import numpy as np
 import torch
 from types import SimpleNamespace
 
-from uwlab_tasks.manager_based.manipulation.kitless_visual_dr import _generator, randomize_usd_appearance
+from uwlab_tasks.manager_based.manipulation.kitless_visual_dr import (
+    _generator,
+    deactivate_asset_lights,
+    randomize_usd_appearance,
+)
 
 
 class _Renderer:
@@ -48,3 +52,20 @@ def test_per_environment_looks_are_batched_and_seeded():
     for key, (_, value) in looks.items():
         np.testing.assert_array_equal(value, again[key][1])
     assert any(not np.array_equal(value, other[key][1]) for key, (_, value) in looks.items())
+
+
+def test_lights_inside_an_asset_are_switched_off(monkeypatch):
+    import isaaclab.sim as sim_utils
+    from pxr import Usd, UsdGeom, UsdLux
+
+    stage = Usd.Stage.CreateInMemory()
+    robot = UsdGeom.Xform.Define(stage, "/World/envs/env_0/Robot").GetPrim()
+    UsdLux.DomeLight.Define(stage, "/World/envs/env_0/Robot/DomeLight")
+    UsdLux.DomeLight.Define(stage, "/World/skyLight")
+    monkeypatch.setattr(sim_utils, "find_matching_prims", lambda path: [robot])
+    scene = {"robot": SimpleNamespace(cfg=SimpleNamespace(prim_path="/World/envs/env_.*/Robot"))}
+
+    deactivate_asset_lights(SimpleNamespace(scene=scene), None, "robot")
+
+    assert not stage.GetPrimAtPath("/World/envs/env_0/Robot/DomeLight").IsActive()
+    assert robot.IsActive() and stage.GetPrimAtPath("/World/skyLight").IsActive()

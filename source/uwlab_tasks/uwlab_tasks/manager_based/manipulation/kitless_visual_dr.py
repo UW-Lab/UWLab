@@ -460,6 +460,22 @@ def resample_dome_light(
     env.event_manager.get_term_cfg(light_term).func.resample(env, env_ids)
 
 
+def deactivate_asset_lights(env: ManagerBasedEnv, env_ids: torch.Tensor | None, asset_name: str) -> None:
+    """Prestartup event: switch off the lights inside an asset's USD.
+
+    The renderer copies an asset into every environment and a dome light reaches all of them, so a light inside an
+    asset makes the images brighter the more environments a process holds.
+    """
+    import isaaclab.sim as sim_utils
+    from pxr import Usd, UsdLux
+
+    roots = sim_utils.find_matching_prims(env.scene[asset_name].cfg.prim_path)
+    lights = [prim for root in roots for prim in Usd.PrimRange(root) if prim.HasAPI(UsdLux.LightAPI)]
+    for prim in lights:
+        prim.SetActive(False)
+    print(f"[deactivate_asset_lights] {len(lights)} light(s) inside '{asset_name}' switched off", flush=True)
+
+
 class randomize_camera_mount(ManagerTermBase):
     """Reset event: per-environment camera pose and focal-length jitter about the configured mount.
 

@@ -7,13 +7,14 @@
 
 * :class:`TwoCameraRGBDAggerObservationsCfg`: the student's proprio and image groups and the pose targets, next to the
   teacher's observations.
-* :class:`RGBDAggerSceneCfg`: the side and wrist cameras and the workspace curtains.
+* :class:`RGBDAggerSceneCfg`: the side and wrist cameras, the workspace curtains and the fill light.
 * :class:`VisualDREventsCfg`: the visual domain randomization (terms in :mod:`kitless_visual_dr`).
 """
 
 from dataclasses import MISSING
 
 import isaaclab.envs.mdp as base_mdp
+import isaaclab.sim as sim_utils
 from isaaclab.assets import AssetBaseCfg
 from isaaclab.managers import EventTermCfg as EventTerm
 from isaaclab.managers import ObservationGroupCfg as ObsGroup
@@ -126,6 +127,14 @@ CAMERA_EXPOSURE_EV = -12.5
 WRIST_MOUNT_POSITION_DELTA = 0.003
 """Wrist-camera position jitter [m]; a larger one can put the camera inside its mount."""
 
+FILL_LIGHT_INTENSITY = 128000.0
+"""Intensity of the scene's white dome light, the light the published students were trained under.
+
+The robot USD carries a dome light of intensity 1000. The renderer copies it into every environment and every copy
+lights all of them, and the students were trained with 128 environments per process. The scenes switch that light
+off and use this one, so the images do not depend on the number of environments.
+"""
+
 _mounts = RGBCameraSceneCfg(num_envs=1, env_spacing=1.5)
 _CURTAINS = ("curtain_left", "curtain_back", "curtain_right")
 
@@ -161,10 +170,13 @@ def _curtain(name: str) -> AssetBaseCfg:
 
 @configclass
 class RGBDAggerSceneCfg:
-    """Side and wrist cameras and the workspace curtains."""
+    """Side and wrist cameras, the workspace curtains and the fill light."""
 
     side_camera = SIDE_CAMERA.copy()
     wrist_camera = WRIST_CAMERA.copy()
+    fill_light = AssetBaseCfg(
+        prim_path="/World/fillLight", spawn=sim_utils.DomeLightCfg(intensity=FILL_LIGHT_INTENSITY)
+    )
     curtain_left = _curtain("curtain_left")
     curtain_back = _curtain("curtain_back")
     curtain_right = _curtain("curtain_right")
@@ -232,6 +244,10 @@ def _camera_mount_event(name: str, position_delta: float, euler_delta_deg: float
 class VisualDREventsCfg:
     """Visual domain randomization: looks and sky light redrawn every 4 s, camera mounts jittered on reset."""
 
+    remove_robot_lights = EventTerm(
+        func=kitless_visual_dr.deactivate_asset_lights, mode="prestartup", params={"asset_name": "robot"}
+    )
+    """The robot's own dome light is replaced by the scene's fill light (see :data:`FILL_LIGHT_INTENSITY`)."""
     randomize_appearance: EventTerm = MISSING
     """Set with :func:`appearance_event` and the task's objects."""
     randomize_appearance_per_env = EventTerm(
