@@ -461,11 +461,7 @@ def resample_dome_light(
 
 
 def deactivate_asset_lights(env: ManagerBasedEnv, env_ids: torch.Tensor | None, asset_name: str) -> None:
-    """Prestartup event: switch off the lights inside an asset's USD.
-
-    The renderer copies an asset into every environment and a dome light reaches all of them, so a light inside an
-    asset makes the images brighter the more environments a process holds.
-    """
+    """Prestartup event: switch off the lights inside an asset's USD, which add up across environments."""
     import isaaclab.sim as sim_utils
     from pxr import Usd, UsdLux
 
