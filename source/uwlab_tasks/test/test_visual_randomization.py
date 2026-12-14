@@ -63,9 +63,10 @@ def test_lights_inside_an_asset_are_switched_off(monkeypatch):
     UsdLux.DomeLight.Define(stage, "/World/envs/env_0/Robot/DomeLight")
     UsdLux.DomeLight.Define(stage, "/World/skyLight")
     monkeypatch.setattr(sim_utils, "find_matching_prims", lambda path: [robot])
-    scene = {"robot": SimpleNamespace(cfg=SimpleNamespace(prim_path="/World/envs/env_.*/Robot"))}
+    asset = SimpleNamespace(cfg=SimpleNamespace(prim_path="/World/envs/env_.*/Robot"))
+    scene = SimpleNamespace(articulations={"robot": asset}, rigid_objects={})
 
-    deactivate_asset_lights(SimpleNamespace(scene=scene), None, "robot")
+    deactivate_asset_lights(SimpleNamespace(scene=scene), None)
 
     assert not stage.GetPrimAtPath("/World/envs/env_0/Robot/DomeLight").IsActive()
     assert robot.IsActive() and stage.GetPrimAtPath("/World/skyLight").IsActive()

@@ -460,16 +460,17 @@ def resample_dome_light(
     env.event_manager.get_term_cfg(light_term).func.resample(env, env_ids)
 
 
-def deactivate_asset_lights(env: ManagerBasedEnv, env_ids: torch.Tensor | None, asset_name: str) -> None:
-    """Prestartup event: switch off the lights inside an asset's USD, which add up across environments."""
+def deactivate_asset_lights(env: ManagerBasedEnv, env_ids: torch.Tensor | None) -> None:
+    """Prestartup event: switch off the lights inside the assets' USDs, which add up across environments."""
     import isaaclab.sim as sim_utils
     from pxr import Usd, UsdLux
 
-    roots = sim_utils.find_matching_prims(env.scene[asset_name].cfg.prim_path)
+    assets = [*env.scene.articulations.values(), *env.scene.rigid_objects.values()]
+    roots = [root for asset in assets for root in sim_utils.find_matching_prims(asset.cfg.prim_path)]
     lights = [prim for root in roots for prim in Usd.PrimRange(root) if prim.HasAPI(UsdLux.LightAPI)]
     for prim in lights:
         prim.SetActive(False)
-    print(f"[deactivate_asset_lights] {len(lights)} light(s) inside '{asset_name}' switched off", flush=True)
+    print(f"[deactivate_asset_lights] {len(lights)} asset light(s) switched off", flush=True)
 
 
 class randomize_camera_mount(ManagerTermBase):
