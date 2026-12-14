@@ -7,7 +7,7 @@
 // Keep the IDs in sync with the gym.register calls in source/uwlab_tasks; list them with
 // ./uwlab.sh -p scripts/environments/list_envs.py.
 (function () {
-  const HF = "https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/64b98894c9f09758793ca48f08b45bdbbe62039d/Policies";
+  const HF = "https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/f0de53c0c56cdb8abd95668e541095a1ca90455c/Policies";
   const RSL_TRAIN = "scripts/reinforcement_learning/rsl_rl/train.py";
   const RSL_PLAY = "scripts/reinforcement_learning/rsl_rl/play.py";
   const NIST_TRAIN = "scripts_v2/nist/train.py";
