@@ -246,8 +246,8 @@ class CameraAligner:
         # --- reset ---
         elif k == "r":
             self.pos = np.array(self.camera.cfg.offset.pos, dtype=np.float64)
-            rot_cfg = self.camera.cfg.offset.rot
-            self.rot = np.array(rot_cfg, dtype=np.float64)
+            x, y, z, w = self.camera.cfg.offset.rot  # the config stores (x, y, z, w)
+            self.rot = np.array([w, x, y, z], dtype=np.float64)
             print("Reset to initial camera pose")
 
         # --- print / save ---
