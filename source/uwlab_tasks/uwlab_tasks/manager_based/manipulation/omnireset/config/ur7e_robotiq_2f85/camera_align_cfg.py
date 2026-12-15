@@ -15,8 +15,9 @@ to paste back into rgb_scene_cfg.py.
 from __future__ import annotations
 
 import isaaclab.sim as sim_utils
-from isaaclab.assets import RigidObjectCfg
+from isaaclab.assets import AssetBaseCfg
 from isaaclab.envs import ManagerBasedRLEnvCfg
+from isaaclab.managers import EventTermCfg as EventTerm
 from isaaclab.managers import ObservationGroupCfg as ObsGroup
 from isaaclab.managers import ObservationTermCfg as ObsTerm
 from isaaclab.managers import SceneEntityCfg
@@ -24,13 +25,10 @@ from isaaclab.managers import TerminationTermCfg as DoneTerm
 from isaaclab.sensors import TiledCameraCfg
 from isaaclab.utils import configclass
 
-from uwlab_assets.robots.ur7e_robotiq_gripper import EXPLICIT_UR7E_ROBOTIQ_2F85
-
 from uwlab_tasks.manager_based.manipulation.physics_cfg import assembly_physics_cfg
 
 from ... import mdp as task_mdp
-from .actions import Ur7eRobotiq2f85SysidOSCAction
-from .rl_state_cfg import RlStateSceneCfg
+from .rl_state_cfg import OMNIRESET_TRAIN_ROBOT, AssemblyTrainActionsCfg, NewtonRobotEventsCfg, RlStateSceneCfg
 
 # Same sim dt as sysid (500 Hz)
 CAMERA_ALIGN_SIM_DT = 1.0 / 500.0
@@ -45,38 +43,32 @@ class CameraAlignSceneCfg(RlStateSceneCfg):
     Same structure as RGBCameraSceneCfg but with NO randomization.
     """
 
-    # Use explicit (sysid-tuned) actuator model
-    robot = EXPLICIT_UR7E_ROBOTIQ_2F85.replace(prim_path="{ENV_REGEX_NS}/Robot")
+    # The robot the policies are trained and deployed with.
+    robot = OMNIRESET_TRAIN_ROBOT
 
-    # --- Background curtains (match real workspace) ---
-    curtain_left = RigidObjectCfg(
+    # --- Background curtains (match real workspace), visual only ---
+    curtain_left = AssetBaseCfg(
         prim_path="{ENV_REGEX_NS}/CurtainLeft",
-        init_state=RigidObjectCfg.InitialStateCfg(pos=(0.4, -0.68, 0.519), rot=(0.0, 0.0, -0.707, 0.707)),
+        init_state=AssetBaseCfg.InitialStateCfg(pos=(0.4, -0.68, 0.519), rot=(0.0, 0.0, -0.707, 0.707)),
         spawn=sim_utils.CuboidCfg(
             size=(0.01, 1.0, 1.125),
-            rigid_props=sim_utils.RigidBodyPropertiesCfg(kinematic_enabled=True),
             visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(1.0, 1.0, 1.0)),
-            collision_props=sim_utils.CollisionPropertiesCfg(collision_enabled=False),
         ),
     )
-    curtain_back = RigidObjectCfg(
+    curtain_back = AssetBaseCfg(
         prim_path="{ENV_REGEX_NS}/CurtainBack",
-        init_state=RigidObjectCfg.InitialStateCfg(pos=(-0.15, 0.0, 0.519), rot=(0.0, 0.0, 0.0, 1.0)),
+        init_state=AssetBaseCfg.InitialStateCfg(pos=(-0.15, 0.0, 0.519), rot=(0.0, 0.0, 0.0, 1.0)),
         spawn=sim_utils.CuboidCfg(
             size=(0.01, 1.3, 1.125),
-            rigid_props=sim_utils.RigidBodyPropertiesCfg(kinematic_enabled=True),
             visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(1.0, 1.0, 1.0)),
-            collision_props=sim_utils.CollisionPropertiesCfg(collision_enabled=False),
         ),
     )
-    curtain_right = RigidObjectCfg(
+    curtain_right = AssetBaseCfg(
         prim_path="{ENV_REGEX_NS}/CurtainRight",
-        init_state=RigidObjectCfg.InitialStateCfg(pos=(0.4, 0.68, 0.519), rot=(0.0, 0.0, -0.707, 0.707)),
+        init_state=AssetBaseCfg.InitialStateCfg(pos=(0.4, 0.68, 0.519), rot=(0.0, 0.0, -0.707, 0.707)),
         spawn=sim_utils.CuboidCfg(
             size=(0.01, 1.0, 1.125),
-            rigid_props=sim_utils.RigidBodyPropertiesCfg(kinematic_enabled=True),
             visual_material=sim_utils.PreviewSurfaceCfg(diffuse_color=(1.0, 1.0, 1.0)),
-            collision_props=sim_utils.CollisionPropertiesCfg(collision_enabled=False),
         ),
     )
 
@@ -169,6 +161,12 @@ class CameraAlignObservationsCfg:
 
 
 @configclass
+class CameraAlignEventsCfg(NewtonRobotEventsCfg):
+    reset_to_default = EventTerm(func=task_mdp.reset_scene_to_default, mode="reset")
+    """Puts the arm at the joint angles the script sets as its default pose."""
+
+
+@configclass
 class CameraAlignRewardsCfg:
     pass
 
@@ -182,12 +180,13 @@ class CameraAlignTerminationsCfg:
 class CameraAlignEnvCfg(ManagerBasedRLEnvCfg):
     """Env for interactive sim2real camera alignment.
 
-    Uses the same robot/action as sysid so the robot can be positioned
-    at arbitrary joint angles.  Only 1 env needed (interactive tool).
+    Uses the training robot and action so the cameras are aligned against the model the
+    policies see.  Only 1 env needed (interactive tool).
     """
 
     scene: CameraAlignSceneCfg = CameraAlignSceneCfg(num_envs=1, env_spacing=2.0)
-    actions: Ur7eRobotiq2f85SysidOSCAction = Ur7eRobotiq2f85SysidOSCAction()
+    actions: AssemblyTrainActionsCfg = AssemblyTrainActionsCfg()
+    events: CameraAlignEventsCfg = CameraAlignEventsCfg()
     observations: CameraAlignObservationsCfg = CameraAlignObservationsCfg()
     rewards: CameraAlignRewardsCfg = CameraAlignRewardsCfg()
     terminations: CameraAlignTerminationsCfg = CameraAlignTerminationsCfg()

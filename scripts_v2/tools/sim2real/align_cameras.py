@@ -62,6 +62,7 @@ parser.add_argument("--gripper_pos", type=float, default=1.0, help="Gripper posi
 parser.add_argument("--warmup_steps", type=int, default=30, help="Simulation warmup steps before interaction")
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
+args_cli.enable_cameras = True  # the tool renders the cameras it aligns
 
 # launch omniverse app
 app_launcher = AppLauncher(args_cli)
