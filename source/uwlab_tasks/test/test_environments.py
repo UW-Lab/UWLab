@@ -119,7 +119,7 @@ def test_omnireset_renderer_configuration_with_replicated_scene():
     handle = SimpleNamespace(deregister=lambda: None)
     sim = SimpleNamespace(
         is_playing=lambda: False,
-        physics_manager=SimpleNamespace(register_callback=lambda *args, **kwargs: handle),
+        backend_manager=SimpleNamespace(register_callback=lambda *args, **kwargs: handle),
     )
     env = SimpleNamespace(scene=SimpleNamespace(cfg=scene), sim=sim, num_envs=1, device="cpu")
     manager = EventManager(cfg.events, env)
