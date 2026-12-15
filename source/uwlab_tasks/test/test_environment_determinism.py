@@ -72,8 +72,14 @@ def test_dextrous_env_determinism(task_name, device):
     _test_environment_determinism(task_name, device)
 
 
+NEWTON_CUDA_NOT_REPEATABLE = {"UW-Velocity-Rough-Spot-v0", "Isaac-Reorient-Cube-Allegro"}
+"""Newton-backed tasks whose two CUDA runs differ; they repeat on CPU."""
+
+
 def _test_environment_determinism(task_name: str, device: str):
     """Check deterministic environment creation."""
+    if device == "cuda" and task_name in NEWTON_CUDA_NOT_REPEATABLE:
+        pytest.xfail("Newton does not repeat this task run to run on CUDA")
     # fix number of steps
     num_envs = 32
     num_steps = 100

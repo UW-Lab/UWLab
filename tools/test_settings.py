@@ -55,16 +55,16 @@ TESTS_TO_SKIP = [
 
 TEST_RL_ENVS = [
     # classic control
-    "Isaac-Ant-v0",
-    "Isaac-Cartpole-v0",
+    "Isaac-Ant",
+    "Isaac-Cartpole",
     # manipulation
-    "Isaac-Lift-Cube-Franka-v0",
-    "Isaac-Open-Drawer-Franka-v0",
+    "IsaacContrib-Lift-Cube-Franka",
+    "Isaac-Open-Drawer-Franka",
     # dexterous manipulation
-    "Isaac-Repose-Cube-Allegro-v0",
+    "Isaac-Reorient-Cube-Allegro",
     # locomotion
-    "Isaac-Velocity-Flat-Unitree-Go2-v0",
-    "Isaac-Velocity-Rough-Anymal-D-v0",
-    "Isaac-Velocity-Rough-G1-v0",
+    "Isaac-Velocity-Flat-UnitreeGo2",
+    "Isaac-Velocity-Rough-AnymalD",
+    "Isaac-Velocity-Rough-G1",
 ]
 """A list of RL environments to test training on by run_train_envs.py"""
