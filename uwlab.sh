@@ -479,6 +479,7 @@ print_help () {
     echo -e "\noptional arguments:"
     echo -e "\t-h, --help           Display the help content."
     echo -e "\t-i, --install [LIB]  Install the extensions inside UW Lab and learning frameworks as extra dependencies. Default is 'all'."
+    echo -e "\t                     UWLAB_ISAACLAB_EXTRAS=teleop adds Isaac Lab's teleoperation and demo-recording packages."
     echo -e "\t-f, --format         Run pre-commit to format the code and check lints."
     echo -e "\t-p, --python         Run the python executable provided by Isaac Sim or virtual environment (if active)."
     echo -e "\t-s, --sim            Run the simulator executable (isaac-sim.sh) provided by Isaac Sim."
@@ -570,6 +571,7 @@ while [[ $# -gt 0 ]]; do
             isaacsim_extra="isaacsim"
             [ "${python_exe}" = "${UWLAB_PATH}/_isaac_sim/python.sh" ] && isaacsim_extra=""
             "${python_exe}" - "${repo_root}" "${UWLAB_PATH}" "${2:-all}" "${overrides_file}" "${isaacsim_extra}" > "${requirements_file}" <<'PY'
+import os
 import platform
 import re
 import sys
@@ -589,7 +591,9 @@ overrides.append(f"rsl-rl-lib @ git+https://github.com/UW-Lab/rsl_rl.git@{commit
 overrides.append("rsl-rl-lib-extras ; python_version < '3'")
 Path(sys.argv[4]).write_text("\n".join(overrides) + "\n")
 requirements = list(project["dependencies"])
-for extra in filter(None, (sys.argv[5], "video", "ovrtx")):  # ovrtx: Kit-free RGB rendering for RGB DAgger
+# UWLAB_ISAACLAB_EXTRAS: more Isaac Lab extras, comma separated, e.g. "teleop" for the teleoperation and demo scripts
+more_extras = os.environ.get("UWLAB_ISAACLAB_EXTRAS", "").split(",")
+for extra in filter(None, (sys.argv[5], "video", "ovrtx", *more_extras)):  # ovrtx: Kit-free RGB rendering for RGB DAgger
     requirements.extend(project["optional-dependencies"][extra])
 if framework not in ("all", "none", "rsl-rl"):
     requirements.extend(project["optional-dependencies"][framework])
