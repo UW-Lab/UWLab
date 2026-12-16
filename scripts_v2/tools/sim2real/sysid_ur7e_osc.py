@@ -217,8 +217,8 @@ def main():
         joint_names_expr=["shoulder.*", "elbow.*", "wrist.*"],
         stiffness=0.0,
         damping=0.0,
-        effort_limit=_effort_lim,
-        velocity_limit=_vel_lim,
+        actuator_effort_limit=_effort_lim,
+        actuator_velocity_limit=_vel_lim,
         min_delay=0,
         max_delay=args.delay_max,
     )

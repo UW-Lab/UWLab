@@ -275,8 +275,8 @@ def torque_limits(
     if limit is None:
         actuator_cfg = asset.cfg.actuators[actuator_name]
         limit = actuator_cfg.actuator_effort_limit
-        if limit is None:  # deprecated alias, still used by some robot configs
-            limit = actuator_cfg.effort_limit
+        if limit is None:  # implicit groups configure only the solver's limit
+            limit = actuator_cfg.joint_effort_limit
     limits = ratio * limit
     out_of_limits = torch.clamp(computed_torque - limits, min=0)
     return torch.sum(out_of_limits, dim=1)

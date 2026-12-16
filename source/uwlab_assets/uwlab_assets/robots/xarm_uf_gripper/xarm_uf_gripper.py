@@ -49,7 +49,7 @@ IMPLICIT_XARM_UF_GRIPPER.actuators = {
         stiffness={"joint[1-2]": 500, "joint3": 500, "joint[4-5]": 400},
         damping=50.0,
         # velocity_limit=3.14,
-        effort_limit={"joint[1-2]": 50, "joint3": 30, "joint[4-5]": 20},
+        joint_effort_limit={"joint[1-2]": 50, "joint3": 30, "joint[4-5]": 20},
     ),
     "gripper": ImplicitActuatorCfg(
         joint_names_expr=["drive_joint"],
@@ -58,7 +58,7 @@ IMPLICIT_XARM_UF_GRIPPER.actuators = {
         armature=0.001,
         friction=0.2,
         # velocity_limit=2,
-        effort_limit=50,
+        joint_effort_limit=50,
     ),
 }
 

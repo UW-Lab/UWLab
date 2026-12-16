@@ -77,14 +77,14 @@ UR7E_ROBOTIQ_2F85_CFG.actuators = {
         joint_names_expr=["shoulder.*", "elbow.*", "wrist.*"],
         stiffness=0.0,
         damping=0.0,
-        effort_limit_sim=UR7E_EFFORT_LIMITS,
-        velocity_limit_sim=UR7E_VELOCITY_LIMITS,
+        joint_effort_limit=UR7E_EFFORT_LIMITS,
+        joint_velocity_limit=UR7E_VELOCITY_LIMITS,
     ),
     "gripper": ImplicitActuatorCfg(
         joint_names_expr=["finger_joint"],
         stiffness=17.0,
         damping=5.0,
-        effort_limit_sim=60.0,
+        joint_effort_limit=60.0,
         armature=0.01,
     ),
 }
