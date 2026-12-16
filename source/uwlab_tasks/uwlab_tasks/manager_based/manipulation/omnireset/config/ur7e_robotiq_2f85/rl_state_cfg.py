@@ -769,8 +769,7 @@ class Ur7eRobotiq2f85RelCartesianOSCTrainCfg(Ur7eRobotiq2f85RlStateCfg):
 
 @configclass
 class OmniResetPegTrainCfg(Ur7eRobotiq2f85RelCartesianOSCTrainCfg):
-    # The peg needs the SAT culling patch without its nine edge axes (NEWTON_SAT_EDGE_AXES=0) to learn insertion.
-    physics_sat_edge_axes: bool | None = False
+    pass
 
 
 @configclass
@@ -792,8 +791,6 @@ class OmniResetDrawerTrainCfg(Ur7eRobotiq2f85RelCartesianOSCTrainCfg):
 @configclass
 class OmniResetCubeTrainCfg(Ur7eRobotiq2f85RelCartesianOSCTrainCfg):
     scene: CubeTrainSceneCfg = CubeTrainSceneCfg(num_envs=32, env_spacing=1.5)
-    # SAT patch edge axes on (the patch default).
-    physics_sat_edge_axes: bool | None = True
 
 
 @configclass

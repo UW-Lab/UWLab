@@ -14,8 +14,6 @@ applied by :class:`~uwlab_tasks.manager_based.manipulation.newton_env.AssemblyNe
   this height [m] in the world frame, with the slab's (randomized) friction copied onto the plane.
 * ``physics_convex_hull_shapes``: collide Newton mesh shapes whose label matches this regular
   expression as their convex hull (e.g. the NIST board bolts, which only need an outer surface).
-* ``physics_sat_edge_axes``: required setting of the optional SAT culling patch
-  (``scripts_v2/tools/patch_newton_sat.py``); see :func:`check_sat_edge_axes`.
 
 The contact gap is set directly on the configuration with :func:`set_contact_gap`. Simplified
 OmniReset collision geometry is authored in the task USDs (``*_collision.usd``), not applied here.
@@ -45,24 +43,6 @@ def set_contact_gap(cfg: ManagerBasedRLEnvCfg, gap: float) -> None:
         for fragment in props if isinstance(props, (list, tuple)) else [props] if props is not None else []:
             if hasattr(fragment, "contact_gap"):
                 fragment.contact_gap = gap
-
-
-def check_sat_edge_axes(required: bool | None) -> None:
-    """Fail if Newton carries the SAT culling patch with a different edge-axis setting than the task needs.
-
-    The setting is fixed when Newton is imported (``NEWTON_SAT_EDGE_AXES``), so it cannot be changed here.
-    Unpatched Newton is accepted: the patch only removes work and never changes contacts.
-    """
-    if required is None:
-        return
-    from newton._src.geometry import contact_reduction_global as reduction
-
-    actual = getattr(reduction, "SAT_EDGE_AXES", None)
-    if actual is not None and getattr(reduction, "ENABLE_SAT_COMPACT", False) and bool(actual) != required:
-        raise RuntimeError(
-            f"This task requires NEWTON_SAT_EDGE_AXES={int(required)} for the SAT culling patch; "
-            f"Newton was imported with {int(bool(actual))}. Set it before launching."
-        )
 
 
 def wrap_table_spawn(spawn_cfg: UsdFileCfg) -> None:

@@ -68,7 +68,6 @@ class AssemblyNewtonEnv(ManagerBasedRLEnv):
             ) + [MujocoCollisionCfg(solimp=(0.99, 0.99, 0.001, 0.5, 2.0), solref=solref)]
         from . import newton_speed
 
-        newton_speed.check_sat_edge_axes(getattr(cfg, "physics_sat_edge_axes", None))
         if getattr(cfg, "physics_asset_contact_gap", None) is not None:
             newton_speed.set_contact_gap(cfg, cfg.physics_asset_contact_gap)
         table_z = getattr(cfg, "physics_table_plane_z", None)
@@ -86,8 +85,6 @@ class AssemblyNewtonEnv(ManagerBasedRLEnv):
         if table_z is not None:
             newton_speed.sync_table_plane_friction(model, manager)
         if os.environ.get("RANK", "0") == "0":
-            from newton._src.geometry import contact_reduction_global as reduction
-
             print(
                 "ASSEMBLY_SPEED "
                 + json.dumps({
@@ -107,8 +104,6 @@ class AssemblyNewtonEnv(ManagerBasedRLEnv):
                         for name in ("insertive_object", "receptive_object", "rod", "nistboard")
                         if getattr(cfg.scene, name, None) is not None
                     ],
-                    "sat_patch": getattr(reduction, "ENABLE_SAT_COMPACT", None),
-                    "sat_edge_axes": getattr(reduction, "SAT_EDGE_AXES", None),
                 }),
                 flush=True,
             )

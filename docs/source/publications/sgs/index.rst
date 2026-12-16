@@ -186,18 +186,6 @@ Compute & Hardware Requirements
 Train RL Policy
 ---------------
 
-.. important::
-
-   Run this once before training, and again whenever Newton is reinstalled:
-
-   .. code:: bash
-
-      python scripts_v2/tools/patch_newton_contacts.py
-
-   It edits the installed Newton physics package to fix contacts that Newton drops between the gripper and
-   mesh parts. Without it, the rectangular peg does not learn to grasp. Playing the published checkpoints does
-   not need it. This patch is temporary until we update the Newton version.
-
 .. tab-set::
 
    .. tab-item:: Rod Insertion
