@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 
 from isaaclab.managers import EventTermCfg
 from isaaclab.sensors import CameraCfg
-from isaaclab_physx.renderers import IsaacRtxRendererCfg, IsaacRtxRendererGlobalSettingsCfg
+from isaaclab_isaacsim.renderers import IsaacRtxRendererCfg, IsaacRtxRendererGlobalSettingsCfg
 
 if TYPE_CHECKING:
     import torch
@@ -29,7 +29,7 @@ def apply_isaac_rtx_settings(
         import isaaclab.sim as sim_utils
 
         sim_utils.enable_extension("omni.replicator.core")
-    from isaaclab_physx.renderers.isaac_rtx_renderer_utils import apply_isaac_rtx_global_settings  # needs Kit
+    from isaaclab_isaacsim.renderers.isaac_rtx_renderer_utils import apply_isaac_rtx_global_settings  # needs Kit
 
     apply_isaac_rtx_global_settings(settings)
 

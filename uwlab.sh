@@ -562,7 +562,7 @@ while [[ $# -gt 0 ]]; do
                 exit 1
             fi
             # Isaac Lab 3.0 splits the core into per-backend packages; isaaclab
-            # imports isaaclab_physx/isaaclab_newton/isaaclab_ov at runtime, so all
+            # imports isaaclab_isaacsim/isaaclab_newton/isaaclab_ov at runtime, so all
             # of them are required even for a single-backend install.
             requirements_file=$(mktemp)
             overrides_file=$(mktemp)

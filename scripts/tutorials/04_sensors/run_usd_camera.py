@@ -67,7 +67,7 @@ import random
 
 import numpy as np
 import torch
-from isaaclab_physx.renderers import IsaacRtxRendererCfg
+from isaaclab_isaacsim.renderers import IsaacRtxRendererCfg
 
 import omni.replicator.core as rep
 

@@ -31,8 +31,8 @@ simulation_app = app_launcher.app
 
 """Rest everything follows."""
 
-from isaaclab_physx.sim.schemas import PhysxDeformableBodyPropertiesCfg
-from isaaclab_physx.sim.spawners.materials import PhysxDeformableBodyMaterialCfg
+from isaaclab_isaacsim.sim.schemas import PhysxDeformableBodyPropertiesCfg
+from isaaclab_isaacsim.sim.spawners.materials import PhysxDeformableBodyMaterialCfg
 
 import isaaclab.sim as sim_utils
 from isaaclab.utils.assets import ISAAC_NUCLEUS_DIR

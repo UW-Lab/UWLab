@@ -117,8 +117,8 @@ import logging
 
 import gymnasium as gym
 import torch
-from isaaclab_physx.renderers import IsaacRtxRendererGlobalSettingsCfg
-from isaaclab_physx.renderers.isaac_rtx_renderer_utils import (
+from isaaclab_isaacsim.renderers import IsaacRtxRendererGlobalSettingsCfg
+from isaaclab_isaacsim.renderers.isaac_rtx_renderer_utils import (
     apply_isaac_rtx_global_settings,
 )
 
