@@ -34,7 +34,7 @@ def rank_layout(output: Path, seed: int, num_envs: int) -> dict:
 def size_collision_buffers(cfg: "ManagerBasedRLEnvCfg") -> None:
     """Size Newton contact buffers for the local environment batch."""
     collision = cfg.sim.physics.collision_cfg
-    collision.max_triangle_pairs = max(collision.max_triangle_pairs, 8192 * cfg.scene.num_envs)
+    collision.max_triangle_pairs = max(collision.max_triangle_pairs or 0, 8192 * cfg.scene.num_envs)
     solver = cfg.sim.physics.solver_cfg
     solver.nconmax = max(solver.nconmax or 0, 512)
     solver.njmax = max(solver.njmax, 4 * solver.nconmax + 256)
