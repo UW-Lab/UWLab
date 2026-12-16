@@ -7,7 +7,7 @@ Welcome to UW Lab!
 
 **UW Lab** extends `Isaac Lab <https://github.com/isaac-sim/IsaacLab>`_ with the robots, assets, learning
 code and benchmark tasks behind the University of Washington's robot-learning research. It installs on
-top of Isaac Lab 3.0 and follows its principles of modularity, agility, openness and a
+top of Isaac Lab 3.1 and follows its principles of modularity, agility, openness and a
 batteries-included design.
 
 .. grid:: 1 1 3 3
@@ -17,7 +17,7 @@ batteries-included design.
       :link: source/setup/installation/index
       :link-type: doc
 
-      Install Isaac Sim 6.2, then Isaac Lab 3.0 and UW Lab with ``./uwlab.sh -i``.
+      Install Isaac Sim 6.2, then Isaac Lab 3.1 and UW Lab with ``./uwlab.sh -i``.
 
    .. grid-item-card:: :octicon:`apps` Environments
       :link: source/overview/environments

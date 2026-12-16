@@ -29,7 +29,7 @@ In addition to what IsaacLab provides, UW Lab brings:
 
 ## Compatibility
 
-UWLab 2.1 uses Isaac Lab **3.0.0**, Isaac Sim **6.2**, Python **3.12**, and RSL-RL **5.5.2**.
+UWLab 2.1 uses Isaac Lab **3.1.0**, Isaac Sim **6.2**, Python **3.12**, and RSL-RL **6.1.0**.
 For Isaac Lab 2.x / Isaac Sim 5.1, use the `isaaclab2` branch.
 
 ## Installation

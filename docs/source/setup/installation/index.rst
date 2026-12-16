@@ -8,9 +8,9 @@ Installation
    :target: https://developer.nvidia.com/isaac-sim
    :alt: Isaac Sim 6.2.0
 
-.. image:: https://img.shields.io/badge/IsaacLab-3.0.0-silver.svg
+.. image:: https://img.shields.io/badge/IsaacLab-3.1.0-silver.svg
    :target: https://github.com/isaac-sim/IsaacLab
-   :alt: Isaac Lab 3.0.0
+   :alt: Isaac Lab 3.1.0
 
 .. image:: https://img.shields.io/badge/python-3.12-blue.svg
    :target: https://www.python.org/downloads/release/python-3120/
@@ -20,7 +20,7 @@ Installation
    :target: https://releases.ubuntu.com/24.04/
    :alt: Linux x86_64
 
-**One command installs everything.** ``./uwlab.sh -i`` installs the pinned Isaac Lab 3.0, Isaac Sim 6.2,
+**One command installs everything.** ``./uwlab.sh -i`` installs the pinned Isaac Lab 3.1, Isaac Sim 6.2,
 Newton, PyTorch and every UW Lab package into your Python environment. Start with the recommended setup,
 or choose another installation method below.
 
