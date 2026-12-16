@@ -76,7 +76,14 @@ class MLPEncoderModel(MLPModel):
         self.encoder_latent_dim = sum(_mlp_output_dim(enc) for enc in encoders.values())
 
         super().__init__(
-            obs, obs_groups, obs_set, output_dim, hidden_dims, activation, obs_normalization, distribution_cfg
+            obs,
+            obs_groups,
+            obs_set,
+            output_dim,
+            hidden_dims=hidden_dims,
+            activation=activation,
+            obs_normalization=obs_normalization,
+            distribution_cfg=distribution_cfg,
         )
 
         # Register encoders after super().__init__ so the parent MLP head is built first.

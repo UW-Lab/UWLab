@@ -199,7 +199,7 @@ def test_rgb_dagger_split():
         runner = dagger.DAggerSplitRunner(env, _dagger_cfg(), log_dir=str(d / "run"), device="cpu")
         assert not runner.alg.teacher_loaded
         runner.load(teacher_ckpt, map_location="cpu")
-        assert runner.alg.teacher_loaded and runner.current_learning_iteration == 0
+        assert runner.alg.teacher_loaded and runner.current_learning_iteration is None
         # Teacher = the PPO actor's deterministic output, bit for bit.
         obs = env.get_observations()
         policy = ppo.get_inference_policy("cpu")

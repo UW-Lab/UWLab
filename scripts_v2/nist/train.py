@@ -134,10 +134,11 @@ def main(cfg):
         )
         if args.resume:
             runner.load(str(args.resume.resolve()), map_location=cfg.sim.device)
-            # RSL stores the index of the last completed update, not the next one.
-            runner.current_learning_iteration += 1
-            print(f"SGS_RESUMED next_iteration={runner.current_learning_iteration}", flush=True)
-        remaining = args.max_iterations - runner.current_learning_iteration
+        # RSL-RL stores the index of the last completed update and continues after it.
+        done = 0 if runner.current_learning_iteration is None else runner.current_learning_iteration + 1
+        if args.resume:
+            print(f"SGS_RESUMED next_iteration={done}", flush=True)
+        remaining = args.max_iterations - done
         if remaining > 0:
             runner.learn(num_learning_iterations=remaining, init_at_random_ep_len=True)
         for model in (runner.alg.actor, runner.alg.critic):

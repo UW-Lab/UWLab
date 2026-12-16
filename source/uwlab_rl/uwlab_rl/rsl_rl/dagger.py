@@ -195,10 +195,13 @@ class DAggerSplit(Distillation):
         self.transition.observations = obs
         return actions
 
-    def process_env_step(self, obs: TensorDict, rewards: torch.Tensor, dones: torch.Tensor, extras: dict) -> None:
-        super().process_env_step(obs, rewards, dones, extras)
+    def process_env_step(
+        self, obs: TensorDict, rewards: torch.Tensor, dones: torch.Tensor, extras: dict
+    ) -> dict[str, torch.Tensor]:
+        step_dict = super().process_env_step(obs, rewards, dones, extras)
         if self.episode_hook is not None:
             self.episode_hook.after_step(dones, extras)
+        return step_dict
 
     def _losses(self, obs: TensorDict, teacher_mean: torch.Tensor) -> dict[str, torch.Tensor]:
         mean, std, aux = self.student.forward_heads(obs)
@@ -217,7 +220,7 @@ class DAggerSplit(Distillation):
             losses["aux"] = sum(losses[f"aux_{k}"] for k in aux)
         return losses
 
-    def update(self) -> dict[str, float]:
+    def update(self) -> tuple[dict[str, float], dict[str, float]]:
         """Minibatch behavior cloning on the training rows; the evaluation rows only report their losses."""
         self.num_updates += 1
         sums: dict[str, float] = {}
@@ -264,7 +267,10 @@ class DAggerSplit(Distillation):
         self.storage.clear()
         out = {k: sums[k] / counts[k] for k in sums}
         out.setdefault("behavior_eval", 0.0)
-        return out
+        stats = {"Optimizer/learning_rate": self.learning_rate}
+        if self.student.distribution is not None:
+            stats["Model/mean_policy_std"] = self.student.output_std.mean().item()
+        return out, stats
 
 
 class _PoolSuccess:
