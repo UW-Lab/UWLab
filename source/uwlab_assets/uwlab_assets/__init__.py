@@ -5,9 +5,11 @@
 
 """Package containing asset and sensor configurations."""
 
+import http.client
 import logging
 import os
 import toml
+import urllib.error
 import urllib.request
 from urllib.parse import urlparse
 
@@ -105,6 +107,69 @@ def resolve_cloud_path(path: str) -> str:
         raise
 
     return local
+
+
+def _fetch_huggingface_without_ovstorage() -> None:
+    """Download Hugging Face files with urllib inside Isaac Lab's asset mirror.
+
+    Isaac Lab 3.1 fetches remote assets through OVStorage, whose HTTP backend rejects the redirect that
+    Hugging Face answers for large files (HTTP 302 to its CDN), so USD assets and checkpoints are reported missing.
+    """
+    from isaaclab.utils import assets
+
+    if not hasattr(assets, "_remote_copy"):  # earlier Isaac Lab: omni.client follows the redirect
+        return
+    stat, copy, read = assets._remote_stat, assets._remote_copy, assets._remote_read
+    host = "https://huggingface.co/"
+
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *args, **kwargs):
+            return None
+
+    def remote_stat(url: str) -> dict | None:
+        if not url.startswith(host):
+            return stat(url)
+        try:  # the answer before the redirect carries the file's hash and size
+            response = urllib.request.build_opener(NoRedirect).open(urllib.request.Request(url, method="HEAD"))
+        except urllib.error.HTTPError as error:
+            if error.code not in (301, 302, 303, 307, 308):
+                return None
+            response = error
+        except (OSError, http.client.HTTPException):  # unreachable, or a stale reference inside a USD
+            return None
+        headers = response.headers
+        return {
+            "hash": headers.get("x-linked-etag") or headers.get("etag") or "",
+            "version": headers.get("x-repo-commit") or "",
+            "size": int(headers.get("x-linked-size") or headers.get("content-length") or 0),
+            "modified_time": "",
+        }
+
+    def remote_copy(url: str, target: str) -> None:
+        if not url.startswith(host):
+            return copy(url, target)
+        try:
+            _urlretrieve_quiet(url, target)
+        except urllib.error.HTTPError as error:
+            if error.code == 404:
+                raise FileNotFoundError(f"Unable to find the file: {url}") from error
+            raise RuntimeError(f"Unable to copy file: '{url}' ({error})") from error
+        except http.client.HTTPException as error:
+            raise FileNotFoundError(f"Unable to find the file: {url}") from error
+
+    def remote_read(url: str) -> bytes:
+        if not url.startswith(host):
+            return read(url)
+        try:
+            with urllib.request.urlopen(url) as response:
+                return response.read()
+        except (urllib.error.HTTPError, http.client.HTTPException) as error:
+            raise FileNotFoundError(f"Unable to find the file: {url}") from error
+
+    assets._remote_stat, assets._remote_copy, assets._remote_read = remote_stat, remote_copy, remote_read
+
+
+_fetch_huggingface_without_ovstorage()
 
 
 # Configure the module-level variables
