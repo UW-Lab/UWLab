@@ -21,7 +21,6 @@ def assembly_physics_cfg() -> NewtonCfg:
             iterations=100,
             ls_iterations=50,
             use_mujoco_contacts=False,
-            update_data_interval=2,
             impratio=1.0,
             cone="pyramidal",
             njmax=2304,

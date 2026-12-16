@@ -44,6 +44,8 @@ class AssemblyNewtonEnv(ManagerBasedRLEnv):
         ):
             if per_env is not None:
                 setattr(collision_cfg, setting, per_env * cfg.scene.num_envs)
+        if getattr(cfg, "physics_static_pair_filter", False):
+            collision_cfg.include_static_kinematic_pairs = False
         self.physics_counts = {"blowup_envs": 0, "sanitized_envs": 0}
         self.collision_asset_names = cfg.physics_collision_asset_names
         self.failure_reward_rate = cfg.physics_failure_reward_rate
@@ -79,14 +81,10 @@ class AssemblyNewtonEnv(ManagerBasedRLEnv):
             stack.enter_context(newton_speed.convex_hull_shapes(getattr(cfg, "physics_convex_hull_shapes", None)))
             super().__init__(cfg, **kwargs)
         manager = self.sim.backend_manager
-        model = manager.get_model()
+        backend = manager.backend
+        model = backend.model
         if table_z is not None:
-            newton_speed.sync_table_plane_friction(model, manager._solver)
-        if getattr(cfg, "physics_static_pair_filter", False):
-            pipeline = manager._collision_pipeline
-            if pipeline is None:
-                raise RuntimeError("physics_static_pair_filter needs Newton's collision pipeline")
-            pipeline.include_static_kinematic_pairs = False
+            newton_speed.sync_table_plane_friction(model, manager)
         if os.environ.get("RANK", "0") == "0":
             from newton._src.geometry import contact_reduction_global as reduction
 
@@ -100,9 +98,7 @@ class AssemblyNewtonEnv(ManagerBasedRLEnv):
                     "njmax": cfg.sim.physics.solver_cfg.njmax,
                     "nconmax": cfg.sim.physics.solver_cfg.nconmax,
                     "rigid_contact_max": cfg.sim.physics.collision_cfg.rigid_contact_max,
-                    "static_pair_filter": (
-                        getattr(manager._collision_pipeline, "include_static_kinematic_pairs", None) is False
-                    ),
+                    "static_pair_filter": cfg.sim.physics.collision_cfg.include_static_kinematic_pairs is False,
                     "table_plane_z": table_z,
                     "convex_hull_shapes": getattr(cfg, "physics_convex_hull_shapes", None),
                     "object_usds": [
@@ -117,16 +113,14 @@ class AssemblyNewtonEnv(ManagerBasedRLEnv):
                 flush=True,
             )
         self.velocity_stats = wp.zeros(4, dtype=wp.float32, device=model.device)
-        original = manager._step_solver
-        solver = manager._solver
+        solver = backend.solver
         mj_clamp = (
             mujoco_velocity_clamp_rows(solver, model)
             if getattr(cfg, "physics_internal_velocity_clamp", False)
             else None
         )
 
-        def clamped_step(state_0, state_1, control, contacts, substep_dt):
-            original(state_0, state_1, control, contacts, substep_dt)
+        def clamp_after_substep(contacts, observables, state_out, substep_dt):
             if mj_clamp is not None:
                 wp.launch(
                     clamp_mujoco_velocity,
@@ -138,14 +132,14 @@ class AssemblyNewtonEnv(ManagerBasedRLEnv):
                 clamp_velocity,
                 dim=model.joint_dof_count,
                 inputs=[
-                    state_1.joint_qd,
+                    state_out.joint_qd,
                     model.joint_velocity_limit,
                     self.velocity_stats,
                 ],
                 device=model.device,
             )
 
-        manager._step_solver = clamped_step
+        manager.register_post_solver_substep_callback(clamp_after_substep)
 
     def step(self, actions: torch.Tensor) -> "VecEnvStepReturn":
         obs, reward, terminated, truncated, extras = super().step(actions)

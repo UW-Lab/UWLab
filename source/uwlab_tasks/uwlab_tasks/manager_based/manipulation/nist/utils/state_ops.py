@@ -224,6 +224,13 @@ def set_reset_state(
             idx += 13
 
 
+def reset_state_dim(env: ManagerBasedEnv, keys: list[str]) -> int:
+    """Width of :func:`get_reset_state`, computed without reading simulation state."""
+    articulations = [a for name, a in env.scene._articulations.items() if name in keys]
+    rigid_objects = [name for name in env.scene._rigid_objects if name in keys]
+    return sum(13 + 2 * a.num_joints for a in articulations) + 13 * len(rigid_objects)
+
+
 def get_reset_state(
     env: ManagerBasedEnv, env_id: torch.Tensor, keys: list[str], is_relative: bool = False
 ) -> torch.Tensor:

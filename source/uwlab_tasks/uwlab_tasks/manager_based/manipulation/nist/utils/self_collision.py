@@ -63,14 +63,15 @@ class RobotSelfCollision:
         self.rejected = 0
 
     def __call__(self, env: "ManagerBasedRLEnv", env_ids: "torch.Tensor") -> "torch.Tensor":
-        backend = env.sim.backend_manager
-        backend.forward()
-        model, state, contacts = backend.get_model(), backend.get_state_0(), backend.get_contacts()
+        manager = env.sim.backend_manager
+        manager.forward()
+        backend = manager.backend
+        model, state, contacts = backend.model, backend.state_0, backend.contacts
         if self.robot_body is None:
             labels = [int("/Robot/" in str(label)) for label in model.body_label]
             assert sum(labels) >= 6 * env.num_envs, "Robot body mapping incomplete"
             self.robot_body = wp.array(labels, dtype=int, device=env.device)
-            solver = backend._solver
+            solver = backend.solver
             mapping = solver.mjc_body_to_newton.numpy()
             weld = np.full(model.body_count, -1, dtype=np.int32)
             groups = np.broadcast_to(solver.mj_model.body_weldid, mapping.shape)
@@ -80,7 +81,7 @@ class RobotSelfCollision:
             self.weld_group = wp.array(weld, dtype=int, device=env.device)
             self.valid = wp.ones(env.num_envs, dtype=int, device=env.device)
         self.valid.fill_(1)
-        backend._collision_pipeline.collide(state, contacts)
+        backend.collision_pipeline.collide(state, contacts)
         count = int(contacts.rigid_contact_count.numpy()[0])
         capacity = len(contacts.rigid_contact_shape0)
         if count > capacity:

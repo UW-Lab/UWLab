@@ -99,16 +99,16 @@ def float_arrays(data: object, nworld: int, depth: int = 0) -> list[torch.Tensor
 
 
 def clear_solver(env: "ManagerBasedRLEnv", bad: torch.Tensor) -> None:
-    data = env.sim.backend_manager._solver.mjw_data
+    data = env.sim.backend_manager.backend.solver.mjw_data
     for t in float_arrays(data, data.nworld):
         t.masked_fill_(bad[: data.nworld].view(-1, *([1] * (t.ndim - 1))) & ~torch.isfinite(t), 0.0)
 
 
 def equality(env: "ManagerBasedRLEnv", env_ids: torch.Tensor | None) -> None:
-    manager = env.sim.backend_manager
+    backend = env.sim.backend_manager.backend
     for a in (
-        manager._solver.mjw_model.eq_solref,
-        getattr(getattr(manager.get_model(), "mujoco", None), "eq_solref", None),
+        backend.solver.mjw_model.eq_solref,
+        getattr(getattr(backend.model, "mujoco", None), "eq_solref", None),
     ):
         if a is not None:
             t = wp.to_torch(a)

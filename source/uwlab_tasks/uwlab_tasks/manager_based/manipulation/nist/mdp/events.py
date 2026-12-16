@@ -26,7 +26,7 @@ from isaaclab.managers import ManagerTermBase
 from isaaclab.utils.assets import retrieve_file_path
 
 from ..utils.state_buffer import StateBuffer
-from ..utils.state_ops import get_reset_state, set_reset_state
+from ..utils.state_ops import get_reset_state, reset_state_dim, set_reset_state
 from ..utils.success_monitor import SuccessMonitor
 
 if TYPE_CHECKING:
@@ -401,7 +401,8 @@ class reset_accumulator(ManagerTermBase):
                     "readback_min_separation must be positive when readback_asset_pair is configured, got "
                     f"{self.readback_min_separation}."
                 )
-        state_dim = get_reset_state(env, torch.tensor([0], device=env.device), self.reset_assets).shape[-1]
+        # The solver does not exist yet when event terms are built, so simulation state cannot be read here.
+        state_dim = reset_state_dim(env, self.reset_assets)
         buffer_size: int = cfg.params.get("buffer_size", 4096)
         self.buffer = StateBuffer(buffer_size, state_dim, env.device)
         self.buffer_size = buffer_size

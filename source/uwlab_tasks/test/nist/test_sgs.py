@@ -454,7 +454,7 @@ def test_solver_cleanup_only_touches_invalid_values_in_failed_worlds():
     data = SimpleNamespace(
         nworld=2, state=wp.array([[float("nan"), 2.0], [float("nan"), 3.0]], dtype=wp.float32, device="cpu")
     )
-    env = SimpleNamespace(sim=SimpleNamespace(backend_manager=SimpleNamespace(_solver=SimpleNamespace(mjw_data=data))))
+    env = SimpleNamespace(sim=SimpleNamespace(backend_manager=SimpleNamespace(backend=SimpleNamespace(solver=SimpleNamespace(mjw_data=data)))))
     clear_solver(env, torch.tensor([True, False]))
     actual = wp.to_torch(data.state)
     torch.testing.assert_close(actual[0], torch.tensor([0.0, 2.0]))

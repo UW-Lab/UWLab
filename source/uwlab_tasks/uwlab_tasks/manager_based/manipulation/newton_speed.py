@@ -32,8 +32,8 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from isaaclab.envs import ManagerBasedRLEnvCfg
     from isaaclab.sim import UsdFileCfg
+    from isaaclab_newton.physics import NewtonManager
     from newton import Model
-    from newton.solvers import SolverMuJoCo
 
 
 def set_contact_gap(cfg: ManagerBasedRLEnvCfg, gap: float) -> None:
@@ -106,7 +106,7 @@ def table_plane_hook(table_top_z: float) -> Callable[..., None]:
     return hook
 
 
-def sync_table_plane_friction(model: Model, solver: SolverMuJoCo) -> int:
+def sync_table_plane_friction(model: Model, manager: NewtonManager) -> int:
     """Copy each world's table-slab material onto that world's plane. Returns the number of planes."""
     labels = list(getattr(model, "shape_label", None) or getattr(model, "shape_key", None) or [])
     worlds = model.shape_world.numpy()
@@ -130,7 +130,7 @@ def sync_table_plane_friction(model: Model, solver: SolverMuJoCo) -> int:
         values.assign(v)
     import newton
 
-    solver.notify_model_changed(newton.ModelFlags.SHAPE_PROPERTIES)
+    manager.add_model_change(newton.ModelFlags.SHAPE_PROPERTIES)
     return len(planes)
 
 
