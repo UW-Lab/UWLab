@@ -82,7 +82,7 @@ import importlib.metadata as metadata
 from packaging import version
 
 # check minimum supported rsl-rl version
-RSL_RL_VERSION = "5.5.1"
+RSL_RL_VERSION = "6.1.0"
 installed_version = metadata.version("rsl-rl-lib")
 if version.parse(installed_version) < version.parse(RSL_RL_VERSION):
     cmd = [sys.executable, "-m", "pip", "install", "-e", "source/uwlab_rl[rsl-rl]"]

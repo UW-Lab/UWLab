@@ -570,7 +570,6 @@ while [[ $# -gt 0 ]]; do
             isaacsim_extra="isaacsim"
             [ "${python_exe}" = "${UWLAB_PATH}/_isaac_sim/python.sh" ] && isaacsim_extra=""
             "${python_exe}" - "${repo_root}" "${UWLAB_PATH}" "${2:-all}" "${overrides_file}" "${isaacsim_extra}" > "${requirements_file}" <<'PY'
-import os
 import platform
 import re
 import sys
@@ -585,8 +584,7 @@ sources = metadata["tool"]["uv"]["sources"]
 # Isaac Lab's resolver overrides, plus the UW RSL-RL fork that uwlab_rl targets in place of Isaac Lab's pin
 overrides = metadata["tool"]["uv"].get("override-dependencies", [])
 commit = re.search(r'RSL_RL_COMMIT = "([0-9a-f]+)"', (uwlab_root / "source/uwlab_rl/setup.py").read_text()).group(1)
-# UWLAB_RSL_RL_SPEC: another requirement for rsl-rl-lib, e.g. "rsl-rl-lib @ file:///path/to/rsl_rl"
-overrides.append(os.environ.get("UWLAB_RSL_RL_SPEC") or f"rsl-rl-lib @ git+https://github.com/UW-Lab/rsl_rl.git@{commit}")
+overrides.append(f"rsl-rl-lib @ git+https://github.com/UW-Lab/rsl_rl.git@{commit}")
 # Isaac Lab 3.1 depends on rsl-rl-lib-extras, which ships the same rsl_rl package; a marker that never holds drops it
 overrides.append("rsl-rl-lib-extras ; python_version < '3'")
 Path(sys.argv[4]).write_text("\n".join(overrides) + "\n")
