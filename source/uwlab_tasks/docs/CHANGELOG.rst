@@ -1,37 +1,29 @@
 Changelog
 ---------
 
-0.14.1 (2026-10-23)
+0.14.1 (2026-12-17)
 ~~~~~~~~~~~~~~~~~~~
+
+Added
+^^^^^
+
+* Added the six SGS NIST tasks and the six OmniReset tasks for the calibrated UR7e on Newton/MuJoCo Warp, trained
+  with symmetric point-cloud PPO.
+* Added RGB DAgger tasks for OmniReset peg, leg and drawer and NIST rod, gear and nut, rendered with OVRTX.
+* Added ``scripts_v2/tools/record_reset_states.py``, which collects OmniReset reset states on Newton.
 
 Changed
 ^^^^^^^
 
-* Replace legacy Factory Franka tasks with the six UR7e SGS NIST tasks.
-* Package task-specific boards and optimized held meshes with retained real hardware.
-* Port symmetric point-cloud PPO, collision-checked reset banks and SGS sampling.
-* Update the Isaac Lab pin to the 3.0.0 release and adapt reset IDs and prim paths.
-* Add Newton/MuJoCo Warp UR7e OmniReset tasks and RGB DAgger tasks for OmniReset peg, leg and
-  drawer and NIST rod, gear and nut, rendered with OVRTX and Kit-free visual randomization.
-* Score the OmniReset peg up to its eight box symmetries, and observe it in its canonical pose.
-* Run the OmniReset and NIST environments with float32 matrix multiplies (``physics_allow_tf32=False``),
-  whatever the launching script sets, so that training and playback see the same environment.
-* Collect OmniReset reset states on Newton with ``scripts_v2/tools/record_reset_states.py``: each reset type
-  proposes states from the object's grasp point and assembled pose and keeps those that settle collision free.
-
-Fixed
-^^^^^
-
-* Load the locomotion and goal-tracking task configurations without importing SciPy, trimesh or USD. Isaac Lab
-  3.0.0 loads them before the simulator starts, and Isaac Sim crashed at startup with those libraries loaded.
-* Port the risky-terrain commands and rewards and the Anymal-C symmetry augmentation to the Isaac Lab 3.0.0 data and
-  actuator APIs and the RSL-RL 5 augmentation call.
+* Updated to Isaac Lab 3.1.0 and Newton 1.9.
+* The OmniReset and NIST arms share the calibrated joint friction and controller gains, both randomized.
+* Resets and success use each part's symmetry group.
+* The OmniReset and NIST environments run float32 matrix multiplies (``physics_allow_tf32=False``).
 
 Removed
 ^^^^^^^
 
-* Remove the xArm + LEAP Hand goal-tracking tasks (``UW-TrackGoal-XarmLeap-*``). Their PCA action needs
-  ``hammer_grasping_pca_components.npy``, which is no longer in any UW Lab asset store.
+* Removed the Factory Franka tasks, the UR5e OmniReset configurations and the xArm + LEAP Hand goal-tracking tasks.
 
 0.14.0 (2026-09-28)
 ~~~~~~~~~~~~~~~~~~~
