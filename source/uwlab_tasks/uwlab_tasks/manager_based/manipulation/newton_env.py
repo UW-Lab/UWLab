@@ -11,7 +11,9 @@ environment base class and with it USD, which must wait until the simulation has
 
 import contextlib
 import json
+import os
 import torch
+import uuid
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -19,6 +21,7 @@ import mujoco_warp
 import warp as wp
 from isaaclab.envs import ManagerBasedRLEnv
 
+from . import newton_speed
 from .newton_safety import clamp_mujoco_velocity, clamp_velocity, clear_solver, mujoco_velocity_clamp_rows
 
 if TYPE_CHECKING:
@@ -30,9 +33,6 @@ class AssemblyNewtonEnv(ManagerBasedRLEnv):
     """Scope the substep clamp and observation recovery to this environment instance."""
 
     def __init__(self, cfg: "ManagerBasedRLEnvCfg", **kwargs):
-        import os
-        import uuid
-
         # A task may pin the TF32 matmul mode its policies were trained under (None: keep the process setting).
         allow_tf32 = getattr(cfg, "physics_allow_tf32", None)
         if allow_tf32 is not None:
@@ -67,8 +67,6 @@ class AssemblyNewtonEnv(ManagerBasedRLEnv):
             asset.spawn.collision_props = (
                 list(props) if isinstance(props, (list, tuple)) else [props] if props is not None else []
             ) + [MujocoCollisionCfg(solimp=(0.99, 0.99, 0.001, 0.5, 2.0), solref=solref)]
-        from . import newton_speed
-
         if getattr(cfg, "physics_asset_contact_gap", None) is not None:
             newton_speed.set_contact_gap(cfg, cfg.physics_asset_contact_gap)
         table_z = getattr(cfg, "physics_table_plane_z", None)

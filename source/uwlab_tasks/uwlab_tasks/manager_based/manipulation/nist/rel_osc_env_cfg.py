@@ -26,8 +26,10 @@ from uwlab_tasks.manager_based.manipulation.physics_cfg import assembly_physics_
 from . import mdp as v2_mdp
 from .assembly_keypoints import NIST_BOARD
 from .env_cfg import _UR7E_ARM_JOINTS, NIST_BOARD_ANYWHERE_RANGE, NIST_BOARD_SIM2REAL_RANGE, make_reset_positioning
+from .factory_assets_cfg import ROD_16MM_USD
 from .scene_cfg import NISTOSCSceneCfg, NISTSim2RealSceneCfg
 from .utils.collision_analyzer_cfg import CollisionAnalyzerCfg
+from .utils.rod_spawner import spawn_from_usd_with_collision_approximation, spawn_robot_with_mesh_collisions
 from .utils.self_collision import RobotSelfCollisionCfg
 
 
@@ -532,14 +534,8 @@ class NISTRelOSCSim2RealRealisticDREnvCfg(NISTRelOSCSim2RealEnvCfg):
         self.observations.proprio.joint_pos.clip = (-6.3, 6.3)
         self.observations.proprio.end_effector_pose.clip = (-4.0, 4.0)
         self.observations.pointcloud.scene_pc.clip = (-4.0, 4.0)
-        from .utils.rod_spawner import spawn_robot_with_mesh_collisions
-
         self.scene.robot.spawn.func = spawn_robot_with_mesh_collisions
         # Only the round rod is convexified; preserve native peg/gear/thread geometry.
-        from .factory_assets_cfg import ROD_16MM_USD
-
         if self.scene.rod.spawn.usd_path == ROD_16MM_USD:
-            from .utils.rod_spawner import spawn_from_usd_with_collision_approximation
-
             self.scene.rod.spawn.func = spawn_from_usd_with_collision_approximation
             self.scene.rod.spawn.collision_approximation = "convexHull"

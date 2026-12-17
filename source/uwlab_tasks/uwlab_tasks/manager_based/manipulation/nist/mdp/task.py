@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 
 import warp as wp
 
+from ...assembly_symmetry import pose_error
 from ..assembly_keypoints import NIST_BOARD, ROD_16MM, ObjectGeometryCfg
 
 if TYPE_CHECKING:
@@ -50,8 +51,6 @@ def _assembled_metrics_from_root_poses(
     """Compute assembly metrics from explicit root poses under the held part's symmetry group."""
     if held_geom.symmetry_id is None:
         raise ValueError("assembly metrics require a held-asset symmetry_id")
-    from ...assembly_symmetry import pose_error
-
     seat_pos, seat_quat = fixed_geom.assembled_offset.combine(fixed_pos, fixed_quat)
     target_pos, target_quat = held_geom.assembled_offset.subtract(seat_pos, seat_quat)
     angle, delta = pose_error(held_pos, held_quat, target_pos, target_quat, held_geom.symmetry_id)

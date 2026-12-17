@@ -10,6 +10,7 @@ allows training to continue but does not establish physical validity. Float32 cl
 counts eventually saturate; use integer environment counts and snapshots for failures.
 """
 
+import numpy as np
 import torch
 from typing import TYPE_CHECKING
 
@@ -61,8 +62,6 @@ def mujoco_velocity_clamp_rows(solver: "SolverMuJoCo", model: "Model") -> tuple[
     With ``update_data_interval > 1`` MuJoCo-Warp integrates from its own ``qvel`` between Newton state
     syncs, so clamping only Newton's ``joint_qd`` does not bound the velocities the solver steps with.
     """
-    import numpy as np
-
     mapping = solver.mjc_dof_to_newton_dof.numpy()  # (worlds, nv) -> Newton dof or -1
     starts = model.joint_qd_start.numpy()
     types = model.joint_type.numpy()

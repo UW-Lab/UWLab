@@ -13,6 +13,8 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlparse
 
+from isaaclab.utils import assets as isaaclab_assets
+
 logger = logging.getLogger(__name__)
 
 # Conveniences to other module directories via relative paths
@@ -115,11 +117,9 @@ def _fetch_huggingface_without_ovstorage() -> None:
     Isaac Lab 3.1 fetches remote assets through OVStorage, whose HTTP backend rejects the redirect that
     Hugging Face answers for large files (HTTP 302 to its CDN), so USD assets and checkpoints are reported missing.
     """
-    from isaaclab.utils import assets
-
-    if not hasattr(assets, "_remote_copy"):  # earlier Isaac Lab: omni.client follows the redirect
+    if not hasattr(isaaclab_assets, "_remote_copy"):  # earlier Isaac Lab: omni.client follows the redirect
         return
-    stat, copy, read = assets._remote_stat, assets._remote_copy, assets._remote_read
+    stat, copy, read = isaaclab_assets._remote_stat, isaaclab_assets._remote_copy, isaaclab_assets._remote_read
     host = "https://huggingface.co/"
 
     class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -166,7 +166,11 @@ def _fetch_huggingface_without_ovstorage() -> None:
         except (urllib.error.HTTPError, http.client.HTTPException) as error:
             raise FileNotFoundError(f"Unable to find the file: {url}") from error
 
-    assets._remote_stat, assets._remote_copy, assets._remote_read = remote_stat, remote_copy, remote_read
+    isaaclab_assets._remote_stat, isaaclab_assets._remote_copy, isaaclab_assets._remote_read = (
+        remote_stat,
+        remote_copy,
+        remote_read,
+    )
 
 
 _fetch_huggingface_without_ovstorage()

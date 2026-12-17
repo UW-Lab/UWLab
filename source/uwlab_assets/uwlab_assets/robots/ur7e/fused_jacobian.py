@@ -16,6 +16,14 @@ import torch
 
 import warp as wp
 
+from uwlab_assets.robots.ur7e_robotiq_gripper.kinematics import (
+    _load_calibration,
+    compute_jacobian_analytical,
+    rpy_to_matrix_torch,
+)
+
+from . import UR7E_ROBOTIQ_2F85_USD
+
 
 @wp.func
 def _rz(theta: float) -> wp.mat33:
@@ -98,14 +106,6 @@ def compute_jacobian_fused(joint_angles: torch.Tensor) -> torch.Tensor:
     The returned tensor is a reused buffer: it is overwritten by the next call with the same N.
     The first call per device checks the kernel against the PyTorch reference (max error 1e-4).
     """
-    from uwlab_assets.robots.ur7e_robotiq_gripper.kinematics import (
-        _load_calibration,
-        compute_jacobian_analytical,
-        rpy_to_matrix_torch,
-    )
-
-    from . import UR7E_ROBOTIQ_2F85_USD
-
     device = str(joint_angles.device)
     fused = _FUSED.get(device)
     if fused is None:

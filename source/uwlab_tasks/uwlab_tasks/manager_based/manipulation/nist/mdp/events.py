@@ -25,6 +25,7 @@ from isaaclab.envs.mdp.actions.actions_cfg import DifferentialInverseKinematicsA
 from isaaclab.managers import ManagerTermBase
 from isaaclab.utils.assets import retrieve_file_path
 
+from ...assembly_symmetry import apply, sample_pose
 from ..utils.state_buffer import StateBuffer
 from ..utils.state_ops import get_reset_state, reset_state_dim, set_reset_state
 from ..utils.success_monitor import SuccessMonitor
@@ -112,8 +113,6 @@ def reset_object_pose_uniform(
     positions = support_pos + samples[:, 0:3] - bottom
     orientations = math_utils.quat_from_euler_xyz(samples[:, 3], samples[:, 4], samples[:, 5])
     if symmetry_id is not None:
-        from ...assembly_symmetry import sample_pose
-
         positions, orientations = sample_pose(positions, orientations, symmetry_id)
 
     asset.write_root_pose_to_sim(torch.cat([positions, orientations], dim=-1), env_ids=env_ids)
@@ -156,8 +155,6 @@ def reset_held_asset_on_fixed_asset(
     pose = torch.cat(held_asset_align_offset.subtract(pos, quat), dim=1)
 
     if symmetry_id is not None:
-        from ...assembly_symmetry import sample_pose
-
         pos, quat = sample_pose(pose[:, :3], pose[:, 3:7], symmetry_id)
         pose = torch.cat((pos, quat), dim=-1)
 
@@ -313,8 +310,6 @@ def reset_held_asset_in_gripper(
     pos = pos + samples[:, 0:3]
     quat = math_utils.quat_mul(quat, math_utils.quat_from_euler_xyz(samples[:, 3], samples[:, 4], samples[:, 5]))
     if symmetry_id is not None:
-        from ...assembly_symmetry import apply, sample_pose
-
         grasp_offset = held_asset_graspable_offset.pos_t(env.device).expand(n, -1)
         grasp_pos = pos + apply(quat, grasp_offset)
         _, quat = sample_pose(pos, quat, symmetry_id)

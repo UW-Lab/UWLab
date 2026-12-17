@@ -15,15 +15,24 @@
 
 from __future__ import annotations
 
+import math
 import numpy as np
 import os
 import random
 import tempfile
 import torch
+import yaml
 import zlib
 from typing import TYPE_CHECKING
 
+import warp as wp
 from isaaclab.managers import EventTermCfg, ManagerTermBase
+from isaaclab.utils.math import quat_from_euler_xyz, quat_mul
+from PIL import Image
+
+from uwlab_assets import UWLAB_CLOUD_ASSETS_DIR
+
+from uwlab_tasks.manager_based.manipulation.omnireset.mdp.utils import _download_cloud_assets
 
 if TYPE_CHECKING:
     from isaaclab.envs import ManagerBasedEnv
@@ -31,19 +40,13 @@ if TYPE_CHECKING:
 
 def _asset_subset(config_path: str, cache_subdir: str, count: int, seed: int) -> list[str]:
     """Download a fixed random subset of the cloud assets listed in an RGB recipe config."""
-    import yaml
-
-    from uwlab_assets import UWLAB_CLOUD_ASSETS_DIR
-
-    from uwlab_tasks.manager_based.manipulation.omnireset.mdp import utils
-
     with open(config_path) as f:
         cloud = (yaml.safe_load(f) or {}).get("cloud", [])
     if not cloud or count <= 0:
         return []
     picks = random.Random(seed).sample(cloud, min(count, len(cloud)))
     urls = [p if p.startswith(("http://", "https://")) else f"{UWLAB_CLOUD_ASSETS_DIR}/{p}" for p in picks]
-    return [p for p in utils._download_cloud_assets(urls, cache_subdir) if os.path.exists(p)]
+    return [p for p in _download_cloud_assets(urls, cache_subdir) if os.path.exists(p)]
 
 
 def _generator(env, name: str) -> torch.Generator:
@@ -63,8 +66,6 @@ def _uniform(generator: torch.Generator, low, high, count: int) -> torch.Tensor:
 def _white_texture() -> str:
     path = os.path.join(tempfile.gettempdir(), "uwlab_kitless_dr_white.png")
     if not os.path.exists(path):
-        from PIL import Image
-
         Image.new("RGB", (1, 1), (255, 255, 255)).save(path)
     return path
 
@@ -496,11 +497,6 @@ class randomize_camera_mount(ManagerTermBase):
         euler_delta_deg: float,
         focal_length_range: tuple,
     ):
-        import math
-
-        import warp as wp
-        from isaaclab.utils.math import quat_from_euler_xyz, quat_mul
-
         cam = self.camera
         view = getattr(cam, "_view", None)
         if view is None or getattr(cam, "_ALL_INDICES", None) is None:

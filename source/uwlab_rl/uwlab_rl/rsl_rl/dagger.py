@@ -13,8 +13,11 @@ import math
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+import torchvision.models as tvm
+import torchvision.transforms.v2 as T
 from collections import deque
 from tensordict import TensorDict
+from torchvision.ops import FrozenBatchNorm2d
 from typing import TYPE_CHECKING
 
 from rsl_rl.algorithms import Distillation
@@ -31,8 +34,6 @@ if TYPE_CHECKING:
 
 def _freeze_batchnorm(module: nn.Module) -> None:
     """Replace every BatchNorm2d with a FrozenBatchNorm2d that keeps its (ImageNet) affine and running statistics."""
-    from torchvision.ops import FrozenBatchNorm2d
-
     for name, child in module.named_children():
         if isinstance(child, nn.BatchNorm2d):
             frozen = FrozenBatchNorm2d(child.num_features, eps=child.eps)
@@ -50,9 +51,6 @@ class ResNet18Encoder(nn.Module):
 
     def __init__(self, embed_dim: int = 128, pretrained_path: str = "") -> None:
         super().__init__()
-        import torchvision.models as tvm
-        import torchvision.transforms.v2 as T
-
         backbone = tvm.resnet18(weights=None)
         if pretrained_path.startswith(("http://", "https://")):  # downloaded once to the torch hub cache
             backbone.load_state_dict(
