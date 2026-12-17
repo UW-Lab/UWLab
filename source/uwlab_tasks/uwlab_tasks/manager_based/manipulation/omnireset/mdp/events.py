@@ -17,7 +17,6 @@ import isaaclab.utils.math as math_utils
 from isaaclab.controllers import DifferentialIKControllerCfg
 from isaaclab.managers import EventTermCfg, ManagerTermBase, SceneEntityCfg
 
-
 from uwlab.envs.mdp.actions.actions_cfg import DifferentialInverseKinematicsActionCfg
 
 from uwlab_tasks.manager_based.manipulation.omnireset.mdp import utils
