@@ -26,14 +26,3 @@ UW Lab provide Data-Manager-based and Real-Rl environment workflows:
 
 Based on these workflows, there are the following environment classes for single and multi-agent RL:
 """
-
-import importlib
-
-# Loaded on first use: these import simulation classes, which task configurations must not.
-_LAZY = {"RealRLEnv": ".real_rl_env", "RealRLEnvCfg": ".real_rl_env_cfg"}
-
-
-def __getattr__(name: str):
-    if name in _LAZY:
-        return getattr(importlib.import_module(_LAZY[name], __name__), name)
-    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
