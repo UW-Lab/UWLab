@@ -536,7 +536,7 @@ while [[ $# -gt 0 ]]; do
             # (isaaclab_rl's cfg schema follows the rsl-rl API), so the commit here
             # and the rsl-rl-lib commit in source/uwlab_rl/setup.py must be bumped
             # as a pair. Override for experiments with UWLAB_ISAACLAB_COMMIT=<sha>.
-            ISAACLAB_COMMIT="${UWLAB_ISAACLAB_COMMIT:-f3d97ac395a80cede8267996b44c72df63ff5739}"  # release/3.1.0, 2026-12-16
+            ISAACLAB_COMMIT="${UWLAB_ISAACLAB_COMMIT:-bee87c194d793ea23d6bcfa05530b67afd19684a}"  # release/3.1.0, 2026-12-17
             echo "[INFO] Installing upstream IsaacLab (pinned ${ISAACLAB_COMMIT:0:9}) in editable mode into ${UWLAB_PATH}/_isaaclab ..."
             repo_root="${UWLAB_PATH}/_isaaclab/IsaacLab"
             mkdir -p "${UWLAB_PATH}/_isaaclab"
