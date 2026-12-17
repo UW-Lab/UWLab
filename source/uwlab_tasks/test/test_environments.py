@@ -190,32 +190,3 @@ def test_omnireset_published_expert_robot_defaults(contract):
             "uwlab_tasks.manager_based.manipulation.omnireset.config.ur7e_robotiq_2f85.rl_state_cfg"
         )
         assert module.BaseEventCfg().robot_wrist_armature is None
-
-
-@pytest.mark.isaacsim_ci
-def test_sysid_armature_startup_selects_wrist_joints(monkeypatch):
-    module = importlib.import_module("uwlab_tasks.manager_based.manipulation.omnireset.mdp.events")
-    names = [
-        "shoulder_pan_joint",
-        "shoulder_lift_joint",
-        "elbow_joint",
-        "wrist_1_joint",
-        "wrist_2_joint",
-        "wrist_3_joint",
-    ]
-    nominal = [3.0, 1.2, 1.4, 0.17, 0.08, 0.38]
-    written = []
-    robot = SimpleNamespace(
-        cfg=SimpleNamespace(spawn=SimpleNamespace(usd_path="fixture/robot.usd")),
-        device="cpu",
-        joint_names=names,
-        find_joints=lambda selected: ([names.index(name) for name in selected], selected),
-        write_joint_armature_to_sim_index=lambda **kwargs: written.append(kwargs),
-    )
-    monkeypatch.setattr(module.utils, "read_metadata_from_usd_directory", lambda path: {"sysid": {"armature": nominal}})
-    env = SimpleNamespace(scene={"robot": robot}, num_envs=4)
-    ids = torch.tensor([1, 3])
-    module.set_armature_from_sysid(env, ids, SceneEntityCfg("robot", joint_names=names[3:]))
-    assert written[0]["joint_ids"] == [3, 4, 5]
-    assert torch.equal(written[0]["env_ids"], ids)
-    torch.testing.assert_close(written[0]["armature"], torch.tensor([nominal[3:], nominal[3:]]), rtol=0, atol=0)

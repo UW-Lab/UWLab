@@ -17,7 +17,6 @@ import isaaclab.utils.math as math_utils
 from isaaclab.controllers import DifferentialIKControllerCfg
 from isaaclab.managers import EventTermCfg, ManagerTermBase, SceneEntityCfg
 
-from uwlab_assets.robots.ur7e_robotiq_gripper.kinematics import ARM_JOINT_NAMES
 
 from uwlab.envs.mdp.actions.actions_cfg import DifferentialInverseKinematicsActionCfg
 
@@ -558,24 +557,3 @@ def sample_from_nested_dict(nested_dict: dict, idx: torch.Tensor) -> dict:
         else:
             raise TypeError(f"Unsupported type in nested dictionary: {type(value)}")
     return sampled_dict
-
-
-def set_armature_from_sysid(env: ManagerBasedEnv, env_ids: torch.Tensor | None, asset_cfg: SceneEntityCfg) -> None:
-    """Set selected UR7e motor armatures [kg*m^2] from the robot's metadata.
-
-    Args:
-        env: Environment containing the robot.
-        env_ids: Environments to update, or all environments when None.
-        asset_cfg: Robot and joint-name selection for the calibrated motor inertia.
-    """
-    robot: Articulation = env.scene[asset_cfg.name]
-    metadata = utils.read_metadata_from_usd_directory(robot.cfg.spawn.usd_path)
-    nominal = metadata["sysid"]["armature"]
-    if len(nominal) != len(ARM_JOINT_NAMES):
-        raise ValueError("Expected one calibrated armature for each UR7e arm joint.")
-    joint_ids, joint_names = robot.find_joints(asset_cfg.joint_names)
-    values = torch.tensor(
-        [nominal[ARM_JOINT_NAMES.index(name)] for name in joint_names], device=robot.device, dtype=torch.float32
-    )
-    count = env.num_envs if env_ids is None else len(env_ids)
-    robot.write_joint_armature_to_sim_index(armature=values.repeat(count, 1), joint_ids=joint_ids, env_ids=env_ids)

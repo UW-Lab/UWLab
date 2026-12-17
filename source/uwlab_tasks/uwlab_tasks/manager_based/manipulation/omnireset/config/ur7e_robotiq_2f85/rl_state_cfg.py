@@ -29,6 +29,7 @@ from uwlab_assets.robots.ur7e_robotiq_gripper import IMPLICIT_UR7E_ROBOTIQ_2F85
 from uwlab_assets.robots.ur7e_robotiq_gripper.kinematics import ARM_JOINT_NAMES
 
 from uwlab_tasks.manager_based.manipulation.newton_safety import equality, solver_blowup
+from uwlab_tasks.manager_based.manipulation.nist.mdp.events import randomize_arm_from_sysid
 from uwlab_tasks.manager_based.manipulation.nist.newton_assets import spawn_nist_usd
 from uwlab_tasks.manager_based.manipulation.nist.rel_osc_env_cfg import Sim2RealObservationsCfg
 from uwlab_tasks.manager_based.manipulation.nist.utils.rod_spawner import spawn_robot_with_mesh_collisions
@@ -36,7 +37,6 @@ from uwlab_tasks.manager_based.manipulation.omnireset.config.ur7e_robotiq_2f85.a
     UR7E_ROBOTIQ_2F85_RELATIVE_OSC,
     Ur7eRobotiq2f85RelativeOSCAction,
 )
-from uwlab_tasks.manager_based.manipulation.omnireset.mdp.events import set_armature_from_sysid
 from uwlab_tasks.manager_based.manipulation.physics_cfg import assembly_physics_cfg
 
 from ... import mdp as task_mdp
@@ -647,13 +647,18 @@ class AssemblyTrainActionsCfg(Ur7eRobotiq2f85RelativeOSCAction):
 
 @configclass
 class NewtonRobotEventsCfg:
-    """Gripper linkage constraints, nominal arm armature and pad friction."""
+    """Gripper linkage constraints, calibrated arm joint dynamics and pad friction."""
 
     newton_equalities = EventTerm(func=equality, mode="startup")
-    omni_nominal_armature = EventTerm(
-        func=set_armature_from_sysid,
-        mode="startup",
-        params={"asset_cfg": SceneEntityCfg("robot", joint_names=["shoulder.*", "elbow.*", "wrist.*"])},
+    randomize_arm_sysid = EventTerm(
+        func=randomize_arm_from_sysid,
+        mode="reset",
+        params={
+            "asset_cfg": SceneEntityCfg("robot"),
+            "joint_names": ARM_JOINT_NAMES,
+            "actuator_name": "arm",
+            "scale_range": (0.8, 1.2),
+        },
     )
     omni_nominal_pad_friction = EventTerm(
         func=randomize_rigid_body_material,
