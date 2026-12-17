@@ -29,7 +29,10 @@ from uwlab_assets.robots.ur7e_robotiq_gripper import IMPLICIT_UR7E_ROBOTIQ_2F85
 from uwlab_assets.robots.ur7e_robotiq_gripper.kinematics import ARM_JOINT_NAMES
 
 from uwlab_tasks.manager_based.manipulation.newton_safety import equality, solver_blowup
-from uwlab_tasks.manager_based.manipulation.nist.mdp.events import randomize_arm_from_sysid
+from uwlab_tasks.manager_based.manipulation.nist.mdp.events import (
+    randomize_arm_from_sysid,
+    randomize_rel_cartesian_osc_gains,
+)
 from uwlab_tasks.manager_based.manipulation.nist.newton_assets import spawn_nist_usd
 from uwlab_tasks.manager_based.manipulation.nist.rel_osc_env_cfg import Sim2RealObservationsCfg
 from uwlab_tasks.manager_based.manipulation.nist.utils.rod_spawner import spawn_robot_with_mesh_collisions
@@ -675,7 +678,11 @@ class NewtonRobotEventsCfg:
 
 @configclass
 class AssemblyTrainEventsCfg(NewtonRobotEventsCfg, TrainEventCfg):
-    pass
+    randomize_osc_gains = EventTerm(
+        func=randomize_rel_cartesian_osc_gains,
+        mode="reset",
+        params={"action_name": "arm", "scale_range": (0.8, 1.2)},
+    )
 
 
 @configclass
@@ -733,7 +740,7 @@ class Ur7eRobotiq2f85RlStateCfg(ManagerBasedRLEnvCfg):
         )
 
 
-# Point-cloud policy training configuration (no curriculum, implicit actuator, no sysid DR).
+# Point-cloud policy training configuration (no curriculum, implicit actuator).
 @configclass
 class Ur7eRobotiq2f85RelCartesianOSCTrainCfg(Ur7eRobotiq2f85RlStateCfg):
     """OmniReset training on Newton/MJWarp with the simulation-speed settings (see ``newton_speed``).

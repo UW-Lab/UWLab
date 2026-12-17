@@ -11,14 +11,14 @@ from uwlab_assets.robots.ur7e_robotiq_gripper.actions import ROBOTIQ_GRIPPER_BIN
 
 from ...mdp.actions.actions_cfg import RelCartesianOSCActionCfg
 
-# State-policy training gains.
+# State-policy training gains (same as the NIST tasks).
 UR7E_ROBOTIQ_2F85_RELATIVE_OSC = RelCartesianOSCActionCfg(
     asset_name="robot",
     joint_names=["shoulder.*", "elbow.*", "wrist.*"],
     body_name="wrist_3_link",
     scale_xyz_axisangle=(0.02, 0.02, 0.02, 0.02, 0.02, 0.2),
-    motion_stiffness=(200.0, 200.0, 200.0, 3.0, 3.0, 3.0),
-    motion_damping_ratio=(3.0, 3.0, 3.0, 1.0, 1.0, 1.0),
+    motion_stiffness=(1000.0, 1000.0, 1000.0, 50.0, 50.0, 50.0),
+    motion_damping_ratio=(1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
     torque_limit=(150.0, 150.0, 150.0, 28.0, 28.0, 28.0),
 )
 
