@@ -37,7 +37,7 @@ downloaded once and cached in the system temporary directory. ``--viz newton`` o
              --task UW-OmniReset-Leg-Ur7e-v0 \
              --num_envs 1 \
              --viz newton \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/f0de53c0c56cdb8abd95668e541095a1ca90455c/Policies/OmniReset/state_based_experts/leg/model.pt
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2ffb7e67c3636e79289a90c4d2ea18b4fcdc4554/Policies/OmniReset/state_based_experts/leg/model.pt
 
 
    .. tab-item:: Drawer Assembly
@@ -57,7 +57,7 @@ downloaded once and cached in the system temporary directory. ``--viz newton`` o
              --task UW-OmniReset-Drawer-Ur7e-v0 \
              --num_envs 1 \
              --viz newton \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/f0de53c0c56cdb8abd95668e541095a1ca90455c/Policies/OmniReset/state_based_experts/drawer/model.pt
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2ffb7e67c3636e79289a90c4d2ea18b4fcdc4554/Policies/OmniReset/state_based_experts/drawer/model.pt
 
 
    .. tab-item:: Peg Insertion
@@ -77,7 +77,7 @@ downloaded once and cached in the system temporary directory. ``--viz newton`` o
              --task UW-OmniReset-Peg-Ur7e-v0 \
              --num_envs 1 \
              --viz newton \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/f0de53c0c56cdb8abd95668e541095a1ca90455c/Policies/OmniReset/state_based_experts/peg/model.pt
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2ffb7e67c3636e79289a90c4d2ea18b4fcdc4554/Policies/OmniReset/state_based_experts/peg/model.pt
 
 
    .. tab-item:: Rectangle on Wall
@@ -97,7 +97,7 @@ downloaded once and cached in the system temporary directory. ``--viz newton`` o
              --task UW-OmniReset-Rectangle-Ur7e-v0 \
              --num_envs 1 \
              --viz newton \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/f0de53c0c56cdb8abd95668e541095a1ca90455c/Policies/OmniReset/state_based_experts/rectangle/model.pt
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2ffb7e67c3636e79289a90c4d2ea18b4fcdc4554/Policies/OmniReset/state_based_experts/rectangle/model.pt
 
 
    .. tab-item:: Cube Stacking
@@ -117,7 +117,7 @@ downloaded once and cached in the system temporary directory. ``--viz newton`` o
              --task UW-OmniReset-Cube-Ur7e-v0 \
              --num_envs 1 \
              --viz newton \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/f0de53c0c56cdb8abd95668e541095a1ca90455c/Policies/OmniReset/state_based_experts/cube/model.pt
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2ffb7e67c3636e79289a90c4d2ea18b4fcdc4554/Policies/OmniReset/state_based_experts/cube/model.pt
 
 
    .. tab-item:: Cupcake on Plate
@@ -137,7 +137,7 @@ downloaded once and cached in the system temporary directory. ``--viz newton`` o
              --task UW-OmniReset-Cupcake-Ur7e-v0 \
              --num_envs 1 \
              --viz newton \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/f0de53c0c56cdb8abd95668e541095a1ca90455c/Policies/OmniReset/state_based_experts/cupcake/model.pt
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2ffb7e67c3636e79289a90c4d2ea18b4fcdc4554/Policies/OmniReset/state_based_experts/cupcake/model.pt
 
 
 ----

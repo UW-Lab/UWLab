@@ -43,7 +43,7 @@ Run ``play.py`` for a task with its published checkpoint. ``--viz newton`` opens
              --task UW-Rod-Insert-Ur7e-v0 \
              --num_envs 1 \
              --viz newton \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/f0de53c0c56cdb8abd95668e541095a1ca90455c/Policies/NIST/state_based_experts/rod/model.pt \
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2ffb7e67c3636e79289a90c4d2ea18b4fcdc4554/Policies/NIST/state_based_experts/rod/model.pt \
              env.curriculum.gravity=null \
              "env.events.variable_gravity.params.gravity_distribution_params=[[0.0,0.0,-9.81],[0.0,0.0,-9.81]]" \
              env.events.reset_positioning.params.buffer_size=64
@@ -66,7 +66,7 @@ Run ``play.py`` for a task with its published checkpoint. ``--viz newton`` opens
              --task UW-Gear-Mesh-Ur7e-v0 \
              --num_envs 1 \
              --viz newton \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/f0de53c0c56cdb8abd95668e541095a1ca90455c/Policies/NIST/state_based_experts/gear/model.pt \
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2ffb7e67c3636e79289a90c4d2ea18b4fcdc4554/Policies/NIST/state_based_experts/gear/model.pt \
              env.curriculum.gravity=null \
              "env.events.variable_gravity.params.gravity_distribution_params=[[0.0,0.0,-9.81],[0.0,0.0,-9.81]]" \
              env.events.reset_positioning.params.buffer_size=64
@@ -89,7 +89,7 @@ Run ``play.py`` for a task with its published checkpoint. ``--viz newton`` opens
              --task UW-Nut-Thread-Ur7e-v0 \
              --num_envs 1 \
              --viz newton \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/f0de53c0c56cdb8abd95668e541095a1ca90455c/Policies/NIST/state_based_experts/nut/model.pt \
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2ffb7e67c3636e79289a90c4d2ea18b4fcdc4554/Policies/NIST/state_based_experts/nut/model.pt \
              env.curriculum.gravity=null \
              "env.events.variable_gravity.params.gravity_distribution_params=[[0.0,0.0,-9.81],[0.0,0.0,-9.81]]" \
              env.events.reset_positioning.params.buffer_size=64
@@ -112,7 +112,7 @@ Run ``play.py`` for a task with its published checkpoint. ``--viz newton`` opens
              --task UW-Rectangular-Peg-Insert-Ur7e-v0 \
              --num_envs 1 \
              --viz newton \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/f0de53c0c56cdb8abd95668e541095a1ca90455c/Policies/NIST/state_based_experts/rectangular_peg/model.pt \
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2ffb7e67c3636e79289a90c4d2ea18b4fcdc4554/Policies/NIST/state_based_experts/rectangular_peg/model.pt \
              env.curriculum.gravity=null \
              "env.events.variable_gravity.params.gravity_distribution_params=[[0.0,0.0,-9.81],[0.0,0.0,-9.81]]" \
              env.events.reset_positioning.params.buffer_size=64
@@ -135,7 +135,7 @@ Run ``play.py`` for a task with its published checkpoint. ``--viz newton`` opens
              --task UW-Waterproof-Insert-Ur7e-v0 \
              --num_envs 1 \
              --viz newton \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/f0de53c0c56cdb8abd95668e541095a1ca90455c/Policies/NIST/state_based_experts/waterproof/model.pt \
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2ffb7e67c3636e79289a90c4d2ea18b4fcdc4554/Policies/NIST/state_based_experts/waterproof/model.pt \
              env.curriculum.gravity=null \
              "env.events.variable_gravity.params.gravity_distribution_params=[[0.0,0.0,-9.81],[0.0,0.0,-9.81]]" \
              env.events.reset_positioning.params.buffer_size=64
@@ -158,7 +158,7 @@ Run ``play.py`` for a task with its published checkpoint. ``--viz newton`` opens
              --task UW-BNC-Insert-Ur7e-v0 \
              --num_envs 1 \
              --viz newton \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/f0de53c0c56cdb8abd95668e541095a1ca90455c/Policies/NIST/state_based_experts/bnc/model.pt \
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2ffb7e67c3636e79289a90c4d2ea18b4fcdc4554/Policies/NIST/state_based_experts/bnc/model.pt \
              env.curriculum.gravity=null \
              "env.events.variable_gravity.params.gravity_distribution_params=[[0.0,0.0,-9.81],[0.0,0.0,-9.81]]" \
              env.events.reset_positioning.params.buffer_size=64
@@ -322,7 +322,7 @@ Train the Vision Policy
              --num_envs 512 \
              --enable_cameras \
              --distributed \
-             --teacher_path https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/f0de53c0c56cdb8abd95668e541095a1ca90455c/Policies/NIST/state_based_experts/rod/model.pt \
+             --teacher_path https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2ffb7e67c3636e79289a90c4d2ea18b4fcdc4554/Policies/NIST/state_based_experts/rod/model.pt \
              agent.student.encoder_pretrained_path=https://download.pytorch.org/models/resnet18-f37072fd.pth
 
       **Training Curves**
@@ -340,7 +340,7 @@ Train the Vision Policy
              --num_envs 1 \
              --viz newton \
              --enable_cameras \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/f0de53c0c56cdb8abd95668e541095a1ca90455c/Policies/NIST/rgb_dagger_students/rod/model.pt \
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2ffb7e67c3636e79289a90c4d2ea18b4fcdc4554/Policies/NIST/rgb_dagger_students/rod/model.pt \
              env.events.reset_positioning.params.buffer_size=64
 
 
@@ -356,7 +356,7 @@ Train the Vision Policy
              --num_envs 512 \
              --enable_cameras \
              --distributed \
-             --teacher_path https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/f0de53c0c56cdb8abd95668e541095a1ca90455c/Policies/NIST/state_based_experts/gear/model.pt \
+             --teacher_path https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2ffb7e67c3636e79289a90c4d2ea18b4fcdc4554/Policies/NIST/state_based_experts/gear/model.pt \
              agent.student.encoder_pretrained_path=https://download.pytorch.org/models/resnet18-f37072fd.pth
 
       **Training Curves**
@@ -374,7 +374,7 @@ Train the Vision Policy
              --num_envs 1 \
              --viz newton \
              --enable_cameras \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/f0de53c0c56cdb8abd95668e541095a1ca90455c/Policies/NIST/rgb_dagger_students/gear/model.pt \
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2ffb7e67c3636e79289a90c4d2ea18b4fcdc4554/Policies/NIST/rgb_dagger_students/gear/model.pt \
              env.events.reset_positioning.params.buffer_size=64
 
 
@@ -390,7 +390,7 @@ Train the Vision Policy
              --num_envs 512 \
              --enable_cameras \
              --distributed \
-             --teacher_path https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/f0de53c0c56cdb8abd95668e541095a1ca90455c/Policies/NIST/state_based_experts/nut/model.pt \
+             --teacher_path https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2ffb7e67c3636e79289a90c4d2ea18b4fcdc4554/Policies/NIST/state_based_experts/nut/model.pt \
              agent.student.encoder_pretrained_path=https://download.pytorch.org/models/resnet18-f37072fd.pth
 
       **Training Curves**
@@ -408,7 +408,7 @@ Train the Vision Policy
              --num_envs 1 \
              --viz newton \
              --enable_cameras \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/f0de53c0c56cdb8abd95668e541095a1ca90455c/Policies/NIST/rgb_dagger_students/nut/model.pt \
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2ffb7e67c3636e79289a90c4d2ea18b4fcdc4554/Policies/NIST/rgb_dagger_students/nut/model.pt \
              env.events.reset_positioning.params.buffer_size=64
 
 Sim2Real and Deployment
