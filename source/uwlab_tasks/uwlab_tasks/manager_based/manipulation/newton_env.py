@@ -15,6 +15,7 @@ import torch
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+import mujoco_warp
 import warp as wp
 from isaaclab.envs import ManagerBasedRLEnv
 
@@ -109,6 +110,8 @@ class AssemblyNewtonEnv(ManagerBasedRLEnv):
             )
         self.velocity_stats = wp.zeros(4, dtype=wp.float32, device=model.device)
         solver = backend.solver
+        # unstable worlds are already counted and reset; MuJoCo Warp would print each of them on every substep
+        solver.mjw_model.opt.warn_overflow &= ~mujoco_warp.OverflowType.BADQACC
         mj_clamp = (
             mujoco_velocity_clamp_rows(solver, model)
             if getattr(cfg, "physics_internal_velocity_clamp", False)
