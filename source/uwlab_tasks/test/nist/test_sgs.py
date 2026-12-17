@@ -245,6 +245,12 @@ def test_checkpoint_restores_gravity_curriculum_and_sgs(monkeypatch, tmp_path):
     assert gravity.difficulty_frac == 0.6 and gravity.published == 1
     torch.testing.assert_close(reset.success_rate, torch.tensor([0.2, 0.7, 0.9]))
 
+    # Played with env.curriculum.gravity=null: the saved gravity is skipped and the SGS rates still load.
+    fixed, _, reset = env(torch.zeros(4), 0.0, torch.full((3,), 0.5))
+    fixed.unwrapped.curriculum_manager.cfg.gravity = None
+    runner(fixed).load(str(path))
+    torch.testing.assert_close(reset.success_rate, torch.tensor([0.2, 0.7, 0.9]))
+
 
 def test_checkpoint_keeps_sgs_success_windows(monkeypatch, tmp_path):
     from types import SimpleNamespace

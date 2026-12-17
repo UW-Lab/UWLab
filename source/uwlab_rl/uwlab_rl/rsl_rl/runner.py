@@ -36,7 +36,8 @@ def _curriculum_state(env) -> dict:
 
 
 def _restore_curriculum_state(env, state: dict) -> None:
-    if "gravity_frac" in state:
+    # the gravity term is None when playing with the curriculum disabled (env.curriculum.gravity=null)
+    if "gravity_frac" in state and getattr(env.curriculum_manager.cfg, "gravity", None) is not None:
         gravity = env.curriculum_manager.cfg.gravity.func
         saved = state["gravity_difficulties"].to(gravity.current_adr_difficulties)
         if saved.shape == gravity.current_adr_difficulties.shape:
