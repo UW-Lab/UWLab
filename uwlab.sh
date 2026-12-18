@@ -70,7 +70,7 @@ ensure_cuda_torch() {
         tv_ver="0.26.0"
         cuda_ver="130"
     else
-        # Isaac Sim 6.2 (Isaac Lab 3.0) requires torch==2.11.0. Its default
+        # Isaac Sim 6.3 (Isaac Lab 3.1) requires torch==2.11.0. Its default
         # PyPI wheel is built against CUDA 13.0 and silently yields
         # torch.cuda.is_available() == False on CUDA 12.x drivers, so this pin is
         # re-applied after the Isaac Lab install below (the +cu128 suffix check
@@ -536,7 +536,7 @@ while [[ $# -gt 0 ]]; do
             # (isaaclab_rl's cfg schema follows the rsl-rl API), so the commit here
             # and the rsl-rl-lib commit in source/uwlab_rl/setup.py must be bumped
             # as a pair. Override for experiments with UWLAB_ISAACLAB_COMMIT=<sha>.
-            ISAACLAB_COMMIT="${UWLAB_ISAACLAB_COMMIT:-bee87c194d793ea23d6bcfa05530b67afd19684a}"  # release/3.1.0, 2026-12-17
+            ISAACLAB_COMMIT="${UWLAB_ISAACLAB_COMMIT:-2b21af59b17d7dd645db68b61eb457d396cfbf9f}"  # release/3.1.0, 2026-12-18
             echo "[INFO] Installing upstream IsaacLab (pinned ${ISAACLAB_COMMIT:0:9}) in editable mode into ${UWLAB_PATH}/_isaaclab ..."
             repo_root="${UWLAB_PATH}/_isaaclab/IsaacLab"
             mkdir -p "${UWLAB_PATH}/_isaaclab"

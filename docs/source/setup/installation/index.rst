@@ -4,9 +4,9 @@
 Installation
 ============
 
-.. image:: https://img.shields.io/badge/IsaacSim-6.2.0-silver.svg
+.. image:: https://img.shields.io/badge/IsaacSim-6.3.0-silver.svg
    :target: https://developer.nvidia.com/isaac-sim
-   :alt: Isaac Sim 6.2.0
+   :alt: Isaac Sim 6.3.0
 
 .. image:: https://img.shields.io/badge/IsaacLab-3.1.0-silver.svg
    :target: https://github.com/isaac-sim/IsaacLab
@@ -20,7 +20,7 @@ Installation
    :target: https://releases.ubuntu.com/24.04/
    :alt: Linux x86_64
 
-**One command installs everything.** ``./uwlab.sh -i`` installs the pinned Isaac Lab 3.1, Isaac Sim 6.2,
+**One command installs everything.** ``./uwlab.sh -i`` installs the pinned Isaac Lab 3.1, Isaac Sim 6.3,
 Newton, PyTorch and every UW Lab package into your Python environment. Start with the recommended setup,
 or choose another installation method below.
 
@@ -41,7 +41,7 @@ Choose an installation path
       :link: uwlab-binaries-installation
       :link-type: ref
 
-      Use an Isaac Sim 6.2 download or your own build instead of the pip packages.
+      Use an Isaac Sim 6.3 download or your own build instead of the pip packages.
 
    .. grid-item-card:: **Docker containers**
       :link: installation-method-container
@@ -138,7 +138,7 @@ Once the environment is active, ``python`` works in place of ``./uwlab.sh -p``.
 Isaac Sim binaries or source build
 ----------------------------------
 
-To use an Isaac Sim 6.2 `download <https://docs.isaacsim.omniverse.nvidia.com/latest/installation/download.html>`__
+To use an Isaac Sim 6.3 `download <https://docs.isaacsim.omniverse.nvidia.com/latest/installation/download.html>`__
 or your own `source build <https://github.com/isaac-sim/IsaacSim>`__ instead of the pip packages, link it
 into the UW Lab checkout as ``_isaac_sim`` before installing:
 
@@ -155,7 +155,7 @@ With no Python environment active, ``uwlab.sh`` installs into and runs with Isaa
 Docker containers
 -----------------
 
-UW Lab's container image layers Isaac Lab and UW Lab on the Isaac Sim 6.2 image. See
+UW Lab's container image layers Isaac Lab and UW Lab on the Isaac Sim 6.3 image. See
 :doc:`/source/deployment/index` to build and run it, and :doc:`/source/deployment/cluster` for clusters.
 
 Assets

@@ -17,7 +17,7 @@ batteries-included design.
       :link: source/setup/installation/index
       :link-type: doc
 
-      Install Isaac Sim 6.2, then Isaac Lab 3.1 and UW Lab with ``./uwlab.sh -i``.
+      Install Isaac Sim 6.3, then Isaac Lab 3.1 and UW Lab with ``./uwlab.sh -i``.
 
    .. grid-item-card:: :octicon:`apps` Environments
       :link: source/overview/environments

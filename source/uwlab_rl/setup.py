@@ -57,7 +57,7 @@ setup(
     classifiers=[
         "Natural Language :: English",
         "Programming Language :: Python :: 3.12",
-        "Isaac Sim :: 6.2.0",
+        "Isaac Sim :: 6.3.0",
     ],
     zip_safe=False,
 )

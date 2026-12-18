@@ -52,7 +52,7 @@ set of environment files and one image name.
      - ``uw-lab-base``
      - ``Dockerfile.base``
      - ``.env.base``
-     - the Isaac Sim 6.2 image
+     - the Isaac Sim 6.3 image
    * - ``ros2``
      - ``uw-lab-ros2``
      - ``Dockerfile.ros2``

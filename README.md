@@ -2,7 +2,7 @@
 
 # UW Lab
 
-[![IsaacSim](https://img.shields.io/badge/IsaacSim-6.2.0-silver.svg)](https://docs.isaacsim.omniverse.nvidia.com/latest/index.html)
+[![IsaacSim](https://img.shields.io/badge/IsaacSim-6.3.0-silver.svg)](https://docs.isaacsim.omniverse.nvidia.com/latest/index.html)
 [![Python](https://img.shields.io/badge/python-3.12-blue.svg)](https://docs.python.org/3/whatsnew/3.12.html)
 [![Linux platform](https://img.shields.io/badge/platform-linux--64-orange.svg)](https://releases.ubuntu.com/20.04/)
 [![Windows platform](https://img.shields.io/badge/platform-windows--64-orange.svg)](https://www.microsoft.com/en-us/)
@@ -29,7 +29,7 @@ In addition to what IsaacLab provides, UW Lab brings:
 
 ## Compatibility
 
-UWLab 2.1 uses Isaac Lab **3.1.0**, Isaac Sim **6.2**, Python **3.12**, and RSL-RL **6.1.0**.
+UWLab 2.1 uses Isaac Lab **3.1.0**, Isaac Sim **6.3**, Python **3.12**, and RSL-RL **6.1.0**.
 For Isaac Lab 2.x / Isaac Sim 5.1, use the `isaaclab2` branch.
 
 ## Installation
