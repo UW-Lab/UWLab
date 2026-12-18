@@ -24,7 +24,7 @@ Train the Vision Policy
              --num_envs 512 \
              --enable_cameras \
              --distributed \
-             --teacher_path https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2d97fa9b3f6904b71ea1a9f50f6fa9d16d68e719/Policies/OmniReset/state_based_experts/leg/model.pt \
+             --teacher_path https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/8408b3274c009340d20a25fe9144881295b4c4cb/Policies/OmniReset/state_based_experts/leg/model.pt \
              agent.student.encoder_pretrained_path=https://download.pytorch.org/models/resnet18-f37072fd.pth
 
       **Training Curves**
@@ -42,7 +42,7 @@ Train the Vision Policy
              --num_envs 1 \
              --viz newton \
              --enable_cameras \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2d97fa9b3f6904b71ea1a9f50f6fa9d16d68e719/Policies/OmniReset/rgb_dagger_students/leg/model.pt
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/8408b3274c009340d20a25fe9144881295b4c4cb/Policies/OmniReset/rgb_dagger_students/leg/model.pt
 
 
    .. tab-item:: Drawer Assembly
@@ -57,7 +57,7 @@ Train the Vision Policy
              --num_envs 512 \
              --enable_cameras \
              --distributed \
-             --teacher_path https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2d97fa9b3f6904b71ea1a9f50f6fa9d16d68e719/Policies/OmniReset/state_based_experts/drawer/model.pt \
+             --teacher_path https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/8408b3274c009340d20a25fe9144881295b4c4cb/Policies/OmniReset/state_based_experts/drawer/model.pt \
              agent.student.encoder_pretrained_path=https://download.pytorch.org/models/resnet18-f37072fd.pth
 
       **Training Curves**
@@ -75,7 +75,7 @@ Train the Vision Policy
              --num_envs 1 \
              --viz newton \
              --enable_cameras \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2d97fa9b3f6904b71ea1a9f50f6fa9d16d68e719/Policies/OmniReset/rgb_dagger_students/drawer/model.pt
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/8408b3274c009340d20a25fe9144881295b4c4cb/Policies/OmniReset/rgb_dagger_students/drawer/model.pt
 
 
    .. tab-item:: Peg Insertion
@@ -90,7 +90,7 @@ Train the Vision Policy
              --num_envs 512 \
              --enable_cameras \
              --distributed \
-             --teacher_path https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2d97fa9b3f6904b71ea1a9f50f6fa9d16d68e719/Policies/OmniReset/state_based_experts/peg/model.pt \
+             --teacher_path https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/8408b3274c009340d20a25fe9144881295b4c4cb/Policies/OmniReset/state_based_experts/peg/model.pt \
              agent.student.encoder_pretrained_path=https://download.pytorch.org/models/resnet18-f37072fd.pth
 
       **Training Curves**
@@ -108,7 +108,7 @@ Train the Vision Policy
              --num_envs 1 \
              --viz newton \
              --enable_cameras \
-             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/2d97fa9b3f6904b71ea1a9f50f6fa9d16d68e719/Policies/OmniReset/rgb_dagger_students/peg/model.pt
+             --checkpoint https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/8408b3274c009340d20a25fe9144881295b4c4cb/Policies/OmniReset/rgb_dagger_students/peg/model.pt
 
 
 .. _deploy-on-real-robot:
