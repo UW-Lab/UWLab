@@ -22,8 +22,8 @@ Guidelines for modifications:
 * Feng Yu
 * Joshua Tran
 * Mateo Guaman Castro
+* Octi (Zhengyu) Zhang
 * Patrick Yin
 * Quanquan Peng
 * Rosario Scalise
 * Yanda Bao
-* Zhengyu Zhang
