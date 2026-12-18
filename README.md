@@ -31,7 +31,7 @@ In addition to what IsaacLab provides, UW Lab brings:
 
 UWLab 1.3 targets Isaac Lab **2.3.2**, Isaac Sim **5.1**, Python **3.11**, and RSL-RL **3.1.2**.
 The installer pins Isaac Lab to `37ddf626871758333d6ed89cf64ad702aef127d0`; the existing RSL dependency remains pinned to its 3.x revision.
-Use the `isaaclab2` branch for this stack. The upgraded `main` line targets Isaac Lab 3.0 / Isaac Sim 6.1 and is not a drop-in replacement for older environments or checkpoints.
+Use the `isaaclab2` branch for this stack.
 
 ## Installation
 
