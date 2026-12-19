@@ -20,10 +20,10 @@ from isaaclab.managers import EventTermCfg as EventTerm
 from isaaclab.managers import ObservationGroupCfg as ObsGroup
 from isaaclab.managers import ObservationTermCfg as ObsTerm
 from isaaclab.managers import SceneEntityCfg
-from isaaclab.sensors import TiledCameraCfg
+from isaaclab.sensors import ExposureCfg, TiledCameraCfg
 from isaaclab.utils import configclass
 from isaaclab_ov.renderers import OVRTXRendererCfg
-from isaaclab_ppisp import PpispCfg
+from isaaclab_ppisp import PpispCfg, PpispProcessorCfg
 
 from uwlab_tasks.manager_based.manipulation import kitless_visual_dr
 from uwlab_tasks.manager_based.manipulation.nist.rel_osc_env_cfg import Sim2RealObservationsCfg
@@ -142,7 +142,8 @@ def use_ovrtx(camera: TiledCameraCfg) -> None:
     camera.renderer_cfg = OVRTXRendererCfg(enable_shadows=True)
     isp = PpispCfg()
     isp.inputs["exposureOffset"] = CAMERA_EXPOSURE_EV
-    camera.isp_cfg = isp
+    camera.tensor_processors = [PpispProcessorCfg(isp_cfg=isp)]
+    camera.exposure = ExposureCfg(mode="neutral")  # PPISP applies its own exposure
     # OVRTX renders from the sensor's stored pose: refresh it every step so the wrist camera follows the gripper.
     camera.update_latest_camera_pose = True
 
