@@ -9,7 +9,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
 
-    <title>Collect Resets &amp; Train RL Policy &#8212; UW Lab Documentation</title>
+    <title>Train RL Policy &#8212; UW Lab Documentation</title>
   
   
   
@@ -34,9 +34,10 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css" />
     <link rel="stylesheet" href="../../../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/twemoji.css" />
-    <link rel="stylesheet" type="text/css" href="/opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/site-packages/sphinxcontrib/icon/node_modules/@fortawesome/fontawesome-free/css/all.min.css" />
+    <link rel="stylesheet" type="text/css" href="/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/sphinxcontrib/icon/node_modules/@fortawesome/fontawesome-free/css/all.min.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=5e818d01" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/environment-browser.css?v=29b28216" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.4cbf315f70debaebd550c87a6162cf0f.min.css" />
   
   <!-- So that users can add custom icons -->
@@ -50,21 +51,23 @@
     <script src="../../../_static/sphinx_highlight.js"></script>
     <script src="https://unpkg.com/twemoji@latest/dist/twemoji.min.js"></script>
     <script src="../../../_static/twemoji.js"></script>
-    <script src="/opt/hostedtoolcache/Python/3.11.16/x64/lib/python3.11/site-packages/sphinxcontrib/icon/node_modules/@fortawesome/fontawesome-free/js/all.min.js"></script>
+    <script src="/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/sphinxcontrib/icon/node_modules/@fortawesome/fontawesome-free/js/all.min.js"></script>
     <script src="../../../_static/clipboard.min.js"></script>
     <script src="../../../_static/copybutton.js"></script>
     <script src="../../../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script src="../../../_static/uw-tasks.js?v=6070ba3f"></script>
+    <script src="../../../_static/environment-browser.js?v=7971c98a"></script>
     <script src="../../../_static/design-tabs.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'source/publications/omnireset/rl_training';</script>
     <link rel="icon" href="../../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
-    <link rel="next" title="Sim2Real: SysID &amp; RL Finetuning" href="sim2real.html" />
+    <link rel="next" title="Sim2Real: System Identification" href="sim2real.html" />
     <link rel="prev" title="Create a New Task" href="new_task.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0.0" />
-    <meta name="docbuild:last-update" content="Sep 28, 2026"/>
+  <meta name="docsearch:version" content="2.1.0" />
+    <meta name="docbuild:last-update" content="Dec 21, 2026"/>
   </head>
   
   
@@ -162,6 +165,7 @@
             <option value="rl_training.html" selected>main</option>
             <option value="../../../../isaaclab2/source/publications/omnireset/rl_training.html" >isaaclab2</option>
             <option value="../../../../v2.0.0/source/publications/omnireset/rl_training.html" >v2.0.0</option>
+            <option value="../../../../v1.3.1/source/publications/omnireset/rl_training.html" >v1.3.1</option>
             <option value="../../../../v1.3.0/source/publications/omnireset/rl_training.html" >v1.3.0</option>
             <option value="../../../../v1.2.0/source/publications/omnireset/rl_training.html" >v1.2.0</option>
             <option value="../../../../v1.1.0/index.html" >v1.1.0</option>
@@ -195,7 +199,7 @@
           
           
           
-          <a href="https://developer.nvidia.com/isaac-sim" title="Isaac Sim" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://img.shields.io/badge/IsaacSim-6.1.0-silver.svg" class="icon-link-image" alt="Isaac Sim"/></a>
+          <a href="https://developer.nvidia.com/isaac-sim" title="Isaac Sim" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://img.shields.io/badge/IsaacSim-6.3.0-silver.svg" class="icon-link-image" alt="Isaac Sim"/></a>
         </li>
         <li class="nav-item">
           
@@ -229,21 +233,29 @@
     <div class="bd-toc-item navbar-nav active">
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../setup/installation/index.html">Local Installation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../setup/installation/pip_installation.html">Installation using Isaac Sim Pip Package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../setup/installation/binaries_installation.html">Installation using Isaac Sim Pre-built Binaries</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../setup/installation/source_installation.html">Installation using Isaac Sim Source Code</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../setup/installation/asset_caching.html">Asset Caching</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../setup/installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../overview/environments.html">Environments</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Publications</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">OmniReset</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="new_task.html">Create a New Task</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Train RL Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sim2real.html">Sim2Real: System Identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="distillation.html">RGB DAgger and Deployment</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../../deployment/index.html">Container Deployment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../deployment/docker.html">Docker Guide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../deployment/run_docker_example.html">Running an example with Docker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sgs/index.html">Success-Guided Sampling (SGS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../pg1.html">Parental Guidance(PG1)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../deployment/index.html">Docker Containers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../deployment/cluster.html">Cluster Guide</a></li>
 </ul>
 </details></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Developer Tools</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../overview/developer-guide/index.html">Developer’s Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../overview/developer-guide/vs_code.html">Setting up Visual Studio Code</a></li>
@@ -253,23 +265,6 @@
 </ul>
 </details></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Publications</span></p>
-<ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../pg1.html">Parental Guidance(PG1)</a></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">OmniReset</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="new_task.html">Create a New Task</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">Collect Resets &amp; Train RL Policy</a></li>
-<li class="toctree-l2"><a class="reference internal" href="sim2real.html">Sim2Real: SysID &amp; RL Finetuning</a></li>
-<li class="toctree-l2"><a class="reference internal" href="distillation.html">Distillation &amp; Deployment</a></li>
-</ul>
-</details></li>
-</ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Overview</span></p>
-<ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../../overview/isaac_environments.html">Isaac Lab Environments</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../overview/uw_environments.html">Available UW Environments</a></li>
-
-</ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">References</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../../refs/license.html">License</a></li>
@@ -278,8 +273,9 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference external" href="https://github.com/UW-Lab/UWLab">UW Lab</a></li>
 <li class="toctree-l1"><a class="reference external" href="https://github.com/isaac-sim/IsaacLab">Isaac Lab</a></li>
-<li class="toctree-l1"><a class="reference external" href="https://docs.omniverse.nvidia.com/isaacsim/latest/index.html">NVIDIA Isaac Sim</a></li>
-<li class="toctree-l1"><a class="reference external" href="https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/index.html">NVIDIA PhysX</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://isaac-sim.github.io/IsaacLab/main/index.html">Isaac Lab Documentation</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://docs.isaacsim.omniverse.nvidia.com/latest/index.html">NVIDIA Isaac Sim</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/newton-physics/newton">Newton</a></li>
 </ul>
 
     </div>
@@ -479,7 +475,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Collect Resets & Train RL Policy</h1>
+    <h1>Train RL Policy</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -490,7 +486,6 @@
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-rsl-rl">Modifying RSL-RL</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next-steps">Next Steps</a></li>
 </ul>
             </nav>
         </div>
@@ -502,31 +497,12 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="collect-resets-train-rl-policy">
-<span id="reproduce-training"></span><h1>Collect Resets &amp; Train RL Policy<a class="headerlink" href="#collect-resets-train-rl-policy" title="Permalink to this heading">#</a></h1>
-<p>Reproduce our training results from scratch.</p>
+  <section id="train-rl-policy">
+<span id="reproduce-training"></span><h1>Train RL Policy<a class="headerlink" href="#train-rl-policy" title="Permalink to this heading">#</a></h1>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p><strong>Want to try it quickly?</strong> Start with <strong>Cube Stacking</strong> or <strong>Peg Insertion</strong>. They have the fastest reset state collection times and converge within ~8 hours on 4×L40S GPUs.</p>
-</div>
-<p>Plots show seeds 42, 43, and 44 on 4x L40S each. Relaunches are joined by PPO update;
-dotted links mark gaps without logged samples. The first 30 updates after a resume are
-omitted while the success window refills. Time sums the logged runtime of each run,
-not total elapsed wall-clock time.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><strong>Known performance regressions in Isaac Lab 3</strong></p>
-<ul class="simple">
-<li><p><strong>Leg Twisting:</strong> Training success can drop sharply after roughly 24 hours.
-The current workaround is to restart training from a checkpoint saved <strong>before the drop</strong>,
-rather than from the latest degraded checkpoint. This is a workaround, not a resolved fix.</p></li>
-<li><p><strong>Rectangle on Wall:</strong> Performance has degraded significantly compared with the Isaac Lab 2
-version. If you need this task now, use
-<a class="reference external" href="https://github.com/UW-Lab/UWLab/tree/v1.2.0">UWLab v1.2.0</a> with an <strong>Isaac Lab 2.x</strong> environment,
-rather than mixing that tag with the current Isaac Lab 3 installation.</p></li>
-</ul>
-<p>If you have a fix for either issue, please
-<a class="reference external" href="https://github.com/UW-Lab/UWLab/pulls">open a pull request</a>. We’ll review it.</p>
+<p><strong>Want to try it quickly?</strong> Start with <strong>Cube Stacking</strong> or <strong>Rectangle on Wall</strong>. Both train within
+4 hours on 4× L40S.</p>
 </div>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
@@ -534,938 +510,541 @@ rather than mixing that tag with the current Isaac Lab 3 installation.</p></li>
 Leg Twisting</label><div class="sd-tab-content docutils">
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><strong>Skip directly to Step 4</strong> if you want to train an RL policy with our pre-generated reset state datasets. Only run Steps 1-3 if you want to generate your own.</p>
+<p><strong>Skip directly to Step 2</strong> if you want to train an RL policy with our pre-generated reset state datasets. Only run Step 1 if you want to generate your own.</p>
 </div>
-<p><strong>Step 1: Collect Partial Assemblies</strong> (~30 seconds)</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_partial_assemblies.py<span class="w"> </span>--task<span class="w"> </span>OmniReset-PartialAssemblies-v0<span class="w"> </span>--num_envs<span class="w"> </span><span class="m">10</span><span class="w"> </span>--num_trajectories<span class="w"> </span><span class="m">10</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span>env.scene.insertive_object<span class="o">=</span>fbleg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbtabletop
-</pre></div>
-</div>
-<p><strong>Step 2: Sample Grasp Poses</strong> (~1 minute)</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_grasps.py<span class="w"> </span>--task<span class="w"> </span>OmniReset-Robotiq2f85-GraspSampling-v0<span class="w"> </span>--num_envs<span class="w"> </span><span class="m">8192</span><span class="w"> </span>--num_grasps<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span>env.scene.object<span class="o">=</span>fbleg
-</pre></div>
-</div>
-<p><strong>Step 3: Generate Reset State Datasets</strong> (~1 min to multiple hours depending on the reset and task)</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Object Anywhere, End-Effector Anywhere (Reaching)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectAnywhereEEAnywhere-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbleg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbtabletop
-
-<span class="c1"># Object Resting, End-Effector Grasped (Near Object)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectRestingEEGrasped-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbleg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbtabletop<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_insertive_object_pose_from_reset_states.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_end_effector_pose_from_grasp_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
-
-<span class="c1"># Object Anywhere, End-Effector Grasped (Grasped)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectAnywhereEEGrasped-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbleg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbtabletop<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_end_effector_pose_from_grasp_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
-
-<span class="c1"># Object Partially Assembled, End-Effector Grasped (Near Goal)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectPartiallyAssembledEEGrasped-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbleg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbtabletop<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_insertive_object_pose_from_partial_assembly_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_end_effector_pose_from_grasp_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
-</pre></div>
-</div>
-<p><strong>Step 3.5: Visualize Reset States (Optional)</strong></p>
-<p>Visualize the generated reset states to verify they are correct. By default all four reset distributions are loaded; use the tabs below to visualize one at a time.</p>
+<p><strong>Step 1: Generate Reset State Datasets</strong></p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-6" name="sd-tab-set-1" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-6">
-All</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
+Reaching</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectAnywhereEEAnywhere-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbleg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbtabletop
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-7" name="sd-tab-set-1" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-7">
-Reaching</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectAnywhereEEAnywhere<span class="w"> </span><span class="se">\</span>
+Near Object</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectRestingEEGrasped-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbleg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbtabletop
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-8" name="sd-tab-set-1" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-8">
-Near Object</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectRestingEEGrasped<span class="w"> </span><span class="se">\</span>
+Grasped</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectAnywhereEEGrasped-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbleg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbtabletop
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-9" name="sd-tab-set-1" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-9">
-Grasped</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectAnywhereEEGrasped<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbleg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbtabletop
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-10" name="sd-tab-set-1" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-10">
 Near Goal</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectPartiallyAssembledEEGrasped<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectPartiallyAssembledEEGrasped-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbleg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbtabletop
 </pre></div>
 </div>
 </div>
 </div>
-<p><strong>Step 4: Train RL Policy</strong></p>
-<p>Train with our pre-generated cloud datasets:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--nnodes<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--nproc_per_node<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>scripts/reinforcement_learning/rsl_rl/train.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">16384</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--logger<span class="w"> </span>wandb<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--distributed<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbleg<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.receptive_object<span class="o">=</span>fbtabletop
+<p><strong>Step 1.5: Visualize Reset States (Optional)</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-OmniReset-Leg-Ur7e-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--viz<span class="w"> </span>newton<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset
 </pre></div>
 </div>
-<p>Or, train with your locally generated datasets from Steps 1-3:</p>
+<p><strong>Step 2: Train RL Policy</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--nnodes<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--nproc_per_node<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>scripts/reinforcement_learning/rsl_rl/train.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-OmniReset-Leg-Ur7e-v0<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--num_envs<span class="w"> </span><span class="m">16384</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--logger<span class="w"> </span>wandb<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--distributed
+</pre></div>
+</div>
+<p>Or, train with your locally generated datasets from Step 1:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--nnodes<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--nproc_per_node<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>scripts/reinforcement_learning/rsl_rl/train.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-OmniReset-Leg-Ur7e-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">16384</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--logger<span class="w"> </span>wandb<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--distributed<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbleg<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.receptive_object<span class="o">=</span>fbtabletop<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_from_reset_states.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
+<span class="w">    </span>env.events.reset_from_reset_states.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset
 </pre></div>
 </div>
 <p><strong>Training Curves</strong></p>
-<p>Shown through <strong>22.5 logged hours</strong>, before the first seed drops.</p>
-<div class="pst-scrollable-table-container"><table class="borderless table">
-<colgroup>
-<col style="width: 50.0%" />
-<col style="width: 50.0%" />
-</colgroup>
-<tbody>
-<tr class="row-odd"><td><figure class="align-default">
-<a class="reference internal image-reference" href="../../../_images/leg_success_rate_seeds.jpg"><img alt="Leg twisting success rate over PPO updates" src="../../../_images/leg_success_rate_seeds.jpg" style="width: 100%;" /></a>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../../_images/leg_training_success.png"><img alt="Leg twisting training success over PPO updates and over training time on four GPUs" src="../../../_images/leg_training_success.png" style="width: 100%;" /></a>
 </figure>
-</td>
-<td><figure class="align-default">
-<a class="reference internal image-reference" href="../../../_images/leg_success_rate_seeds_walltime.jpg"><img alt="Leg twisting success rate over cumulative logged runtime" src="../../../_images/leg_success_rate_seeds_walltime.jpg" style="width: 100%;" /></a>
-</figure>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
 </div>
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-1">
 Drawer Assembly</label><div class="sd-tab-content docutils">
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><strong>Skip directly to Step 4</strong> if you want to train an RL policy with our pre-generated reset state datasets. Only run Steps 1-3 if you want to generate your own.</p>
+<p><strong>Skip directly to Step 2</strong> if you want to train an RL policy with our pre-generated reset state datasets. Only run Step 1 if you want to generate your own.</p>
 </div>
-<p><strong>Step 1: Collect Partial Assemblies</strong> (~30 seconds)</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_partial_assemblies.py<span class="w"> </span>--task<span class="w"> </span>OmniReset-PartialAssemblies-v0<span class="w"> </span>--num_envs<span class="w"> </span><span class="m">10</span><span class="w"> </span>--num_trajectories<span class="w"> </span><span class="m">10</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span>env.scene.insertive_object<span class="o">=</span>fbdrawerbottom<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbdrawerbox
-</pre></div>
-</div>
-<p><strong>Step 2: Sample Grasp Poses</strong> (~1 minute)</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_grasps.py<span class="w"> </span>--task<span class="w"> </span>OmniReset-Robotiq2f85-GraspSampling-v0<span class="w"> </span>--num_envs<span class="w"> </span><span class="m">8192</span><span class="w"> </span>--num_grasps<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span>env.scene.object<span class="o">=</span>fbdrawerbottom
-</pre></div>
-</div>
-<p><strong>Step 3: Generate Reset State Datasets</strong> (~1 min to multiple hours depending on the reset and task)</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Object Anywhere, End-Effector Anywhere (Reaching)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectAnywhereEEAnywhere-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbdrawerbottom<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbdrawerbox
-
-<span class="c1"># Object Resting, End-Effector Grasped (Near Object)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectRestingEEGrasped-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbdrawerbottom<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbdrawerbox<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_insertive_object_pose_from_reset_states.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_end_effector_pose_from_grasp_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
-
-<span class="c1"># Object Anywhere, End-Effector Grasped (Grasped)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectAnywhereEEGrasped-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbdrawerbottom<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbdrawerbox<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_end_effector_pose_from_grasp_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
-
-<span class="c1"># Object Partially Assembled, End-Effector Grasped (Near Goal)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectPartiallyAssembledEEGrasped-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbdrawerbottom<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbdrawerbox<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_insertive_object_pose_from_partial_assembly_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_end_effector_pose_from_grasp_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
-</pre></div>
-</div>
-<p><strong>Step 3.5: Visualize Reset States (Optional)</strong></p>
-<p>Visualize the generated reset states to verify they are correct. By default all four reset distributions are loaded; use the tabs below to visualize one at a time.</p>
+<p><strong>Step 1: Generate Reset State Datasets</strong></p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-11" name="sd-tab-set-2" type="radio">
+<input checked="checked" id="sd-tab-item-10" name="sd-tab-set-2" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-10">
+Reaching</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectAnywhereEEAnywhere-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbdrawerbottom<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbdrawerbox
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-11" name="sd-tab-set-2" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-11">
-All</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
+Near Object</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectRestingEEGrasped-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbdrawerbottom<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbdrawerbox
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-12" name="sd-tab-set-2" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-12">
-Reaching</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectAnywhereEEAnywhere<span class="w"> </span><span class="se">\</span>
+Grasped</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectAnywhereEEGrasped-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbdrawerbottom<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbdrawerbox
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-13" name="sd-tab-set-2" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-13">
-Near Object</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectRestingEEGrasped<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbdrawerbottom<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbdrawerbox
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-14" name="sd-tab-set-2" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-14">
-Grasped</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectAnywhereEEGrasped<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbdrawerbottom<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbdrawerbox
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-15" name="sd-tab-set-2" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-15">
 Near Goal</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectPartiallyAssembledEEGrasped<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectPartiallyAssembledEEGrasped-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbdrawerbottom<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>fbdrawerbox
 </pre></div>
 </div>
 </div>
 </div>
-<p><strong>Step 4: Train RL Policy</strong></p>
-<p>Train with our pre-generated cloud datasets:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--nnodes<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--nproc_per_node<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>scripts/reinforcement_learning/rsl_rl/train.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">16384</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--logger<span class="w"> </span>wandb<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--distributed<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbdrawerbottom<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.receptive_object<span class="o">=</span>fbdrawerbox
+<p><strong>Step 1.5: Visualize Reset States (Optional)</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-OmniReset-Drawer-Ur7e-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--viz<span class="w"> </span>newton<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset
 </pre></div>
 </div>
-<p>Or, train with your locally generated datasets from Steps 1-3:</p>
+<p><strong>Step 2: Train RL Policy</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--nnodes<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--nproc_per_node<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>scripts/reinforcement_learning/rsl_rl/train.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-OmniReset-Drawer-Ur7e-v0<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--num_envs<span class="w"> </span><span class="m">16384</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--logger<span class="w"> </span>wandb<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--distributed
+</pre></div>
+</div>
+<p>Or, train with your locally generated datasets from Step 1:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--nnodes<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--nproc_per_node<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>scripts/reinforcement_learning/rsl_rl/train.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-OmniReset-Drawer-Ur7e-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">16384</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--logger<span class="w"> </span>wandb<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--distributed<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>fbdrawerbottom<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.receptive_object<span class="o">=</span>fbdrawerbox<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_from_reset_states.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
+<span class="w">    </span>env.events.reset_from_reset_states.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset
 </pre></div>
 </div>
 <p><strong>Training Curves</strong></p>
-<div class="pst-scrollable-table-container"><table class="borderless table">
-<colgroup>
-<col style="width: 50.0%" />
-<col style="width: 50.0%" />
-</colgroup>
-<tbody>
-<tr class="row-odd"><td><figure class="align-default">
-<a class="reference internal image-reference" href="../../../_images/drawer_success_rate_seeds.jpg"><img alt="Drawer assembly success rate over PPO updates" src="../../../_images/drawer_success_rate_seeds.jpg" style="width: 100%;" /></a>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../../_images/drawer_training_success.png"><img alt="Drawer assembly training success over PPO updates and over training time on four GPUs" src="../../../_images/drawer_training_success.png" style="width: 100%;" /></a>
 </figure>
-</td>
-<td><figure class="align-default">
-<a class="reference internal image-reference" href="../../../_images/drawer_success_rate_seeds_walltime.jpg"><img alt="Drawer assembly success rate over cumulative logged runtime" src="../../../_images/drawer_success_rate_seeds_walltime.jpg" style="width: 100%;" /></a>
-</figure>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
 </div>
 <input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-2">
 Peg Insertion</label><div class="sd-tab-content docutils">
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><strong>Skip directly to Step 4</strong> if you want to train an RL policy with our pre-generated reset state datasets. Only run Steps 1-3 if you want to generate your own.</p>
+<p><strong>Skip directly to Step 2</strong> if you want to train an RL policy with our pre-generated reset state datasets. Only run Step 1 if you want to generate your own.</p>
 </div>
-<p><strong>Step 1: Collect Partial Assemblies</strong> (~30 seconds)</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_partial_assemblies.py<span class="w"> </span>--task<span class="w"> </span>OmniReset-PartialAssemblies-v0<span class="w"> </span>--num_envs<span class="w"> </span><span class="m">10</span><span class="w"> </span>--num_trajectories<span class="w"> </span><span class="m">10</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span>env.scene.insertive_object<span class="o">=</span>peg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>peghole
-</pre></div>
-</div>
-<p><strong>Step 2: Sample Grasp Poses</strong> (~1 minute)</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_grasps.py<span class="w"> </span>--task<span class="w"> </span>OmniReset-Robotiq2f85-GraspSampling-v0<span class="w"> </span>--num_envs<span class="w"> </span><span class="m">8192</span><span class="w"> </span>--num_grasps<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span>env.scene.object<span class="o">=</span>peg
-</pre></div>
-</div>
-<p><strong>Step 3: Generate Reset State Datasets</strong> (~1 min to multiple hours depending on the reset and task)</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Object Anywhere, End-Effector Anywhere (Reaching)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectAnywhereEEAnywhere-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>peg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>peghole
-
-<span class="c1"># Object Resting, End-Effector Grasped (Near Object)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectRestingEEGrasped-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>peg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>peghole<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_insertive_object_pose_from_reset_states.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_end_effector_pose_from_grasp_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
-
-<span class="c1"># Object Anywhere, End-Effector Grasped (Grasped)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectAnywhereEEGrasped-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>peg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>peghole<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_end_effector_pose_from_grasp_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
-
-<span class="c1"># Object Partially Assembled, End-Effector Grasped (Near Goal)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectPartiallyAssembledEEGrasped-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>peg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>peghole<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_insertive_object_pose_from_partial_assembly_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_end_effector_pose_from_grasp_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
-</pre></div>
-</div>
-<p><strong>Step 3.5: Visualize Reset States (Optional)</strong></p>
-<p>Visualize the generated reset states to verify they are correct. By default all four reset distributions are loaded; use the tabs below to visualize one at a time.</p>
+<p><strong>Step 1: Generate Reset State Datasets</strong></p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-16" name="sd-tab-set-3" type="radio">
+<input checked="checked" id="sd-tab-item-14" name="sd-tab-set-3" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-14">
+Reaching</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectAnywhereEEAnywhere-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>peg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>peghole
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-15" name="sd-tab-set-3" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-15">
+Near Object</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectRestingEEGrasped-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>peg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>peghole
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-16" name="sd-tab-set-3" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-16">
-All</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
+Grasped</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectAnywhereEEGrasped-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>peg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>peghole
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-17" name="sd-tab-set-3" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-17">
-Reaching</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectAnywhereEEAnywhere<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>peg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>peghole
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-18" name="sd-tab-set-3" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-18">
-Near Object</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectRestingEEGrasped<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>peg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>peghole
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-19" name="sd-tab-set-3" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-19">
-Grasped</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectAnywhereEEGrasped<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>peg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>peghole
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-20" name="sd-tab-set-3" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-20">
 Near Goal</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectPartiallyAssembledEEGrasped<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectPartiallyAssembledEEGrasped-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>peg<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>peghole
 </pre></div>
 </div>
 </div>
 </div>
-<p><strong>Step 4: Train RL Policy</strong></p>
-<p>Train with our pre-generated cloud datasets:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--nnodes<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--nproc_per_node<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>scripts/reinforcement_learning/rsl_rl/train.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">16384</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--logger<span class="w"> </span>wandb<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--distributed<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>peg<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.receptive_object<span class="o">=</span>peghole
+<p><strong>Step 1.5: Visualize Reset States (Optional)</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-OmniReset-Peg-Ur7e-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--viz<span class="w"> </span>newton<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset
 </pre></div>
 </div>
-<p>Or, train with your locally generated datasets from Steps 1-3:</p>
+<p><strong>Step 2: Train RL Policy</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--nnodes<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--nproc_per_node<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>scripts/reinforcement_learning/rsl_rl/train.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-OmniReset-Peg-Ur7e-v0<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--num_envs<span class="w"> </span><span class="m">16384</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--logger<span class="w"> </span>wandb<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--distributed
+</pre></div>
+</div>
+<p>Or, train with your locally generated datasets from Step 1:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--nnodes<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--nproc_per_node<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>scripts/reinforcement_learning/rsl_rl/train.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-OmniReset-Peg-Ur7e-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">16384</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--logger<span class="w"> </span>wandb<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--distributed<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>peg<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.receptive_object<span class="o">=</span>peghole<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_from_reset_states.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
+<span class="w">    </span>env.events.reset_from_reset_states.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset
 </pre></div>
 </div>
 <p><strong>Training Curves</strong></p>
-<div class="pst-scrollable-table-container"><table class="borderless table">
-<colgroup>
-<col style="width: 50.0%" />
-<col style="width: 50.0%" />
-</colgroup>
-<tbody>
-<tr class="row-odd"><td><figure class="align-default">
-<a class="reference internal image-reference" href="../../../_images/peg_success_rate_seeds.jpg"><img alt="Peg insertion success rate over PPO updates" src="../../../_images/peg_success_rate_seeds.jpg" style="width: 100%;" /></a>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../../_images/peg_training_success.png"><img alt="Peg insertion training success over PPO updates and over training time on four GPUs" src="../../../_images/peg_training_success.png" style="width: 100%;" /></a>
 </figure>
-</td>
-<td><figure class="align-default">
-<a class="reference internal image-reference" href="../../../_images/peg_success_rate_seeds_walltime.jpg"><img alt="Peg insertion success rate over cumulative logged runtime" src="../../../_images/peg_success_rate_seeds_walltime.jpg" style="width: 100%;" /></a>
-</figure>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
 </div>
 <input id="sd-tab-item-3" name="sd-tab-set-0" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-3">
 Rectangle on Wall</label><div class="sd-tab-content docutils">
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><strong>Isaac Lab 3 regression:</strong> Rectangle success stalls at 62-65%.
-For now, use <a class="reference external" href="https://github.com/UW-Lab/UWLab/tree/v1.2.0">UWLab v1.2.0</a>
-with Isaac Lab pinned to 2.x. Have a fix?
-<a class="reference external" href="https://github.com/UW-Lab/UWLab/pulls">Send a PR</a>. We’ll take a look.</p>
-</div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><strong>Skip directly to Step 4</strong> if you want to train an RL policy with our pre-generated reset state datasets. Only run Steps 1-3 if you want to generate your own.</p>
+<p><strong>Skip directly to Step 2</strong> if you want to train an RL policy with our pre-generated reset state datasets. Only run Step 1 if you want to generate your own.</p>
 </div>
-<p><strong>Step 1: Collect Partial Assemblies</strong> (~30 seconds)</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_partial_assemblies.py<span class="w"> </span>--task<span class="w"> </span>OmniReset-PartialAssemblies-v0<span class="w"> </span>--num_envs<span class="w"> </span><span class="m">10</span><span class="w"> </span>--num_trajectories<span class="w"> </span><span class="m">10</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span>env.scene.insertive_object<span class="o">=</span>rectangle<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>wall
-</pre></div>
-</div>
-<p><strong>Step 2: Sample Grasp Poses</strong> (~1 minute)</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_grasps.py<span class="w"> </span>--task<span class="w"> </span>OmniReset-Robotiq2f85-GraspSampling-v0<span class="w"> </span>--num_envs<span class="w"> </span><span class="m">8192</span><span class="w"> </span>--num_grasps<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span>env.scene.object<span class="o">=</span>rectangle
-</pre></div>
-</div>
-<p><strong>Step 3: Generate Reset State Datasets</strong> (~1 min to multiple hours depending on the reset and task)</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Object Anywhere, End-Effector Anywhere (Reaching)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectAnywhereEEAnywhere-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>rectangle<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>wall
-
-<span class="c1"># Object Resting, End-Effector Grasped (Near Object)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectRestingEEGrasped-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>rectangle<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>wall<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_insertive_object_pose_from_reset_states.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_end_effector_pose_from_grasp_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
-
-<span class="c1"># Object Anywhere, End-Effector Grasped (Grasped)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectAnywhereEEGrasped-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>rectangle<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>wall<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_end_effector_pose_from_grasp_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
-
-<span class="c1"># Object Partially Assembled, End-Effector Grasped (Near Goal)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectPartiallyAssembledEEGrasped-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>rectangle<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>wall<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_insertive_object_pose_from_partial_assembly_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_end_effector_pose_from_grasp_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
-</pre></div>
-</div>
-<p><strong>Step 3.5: Visualize Reset States (Optional)</strong></p>
-<p>Visualize the generated reset states to verify they are correct. By default all four reset distributions are loaded; use the tabs below to visualize one at a time.</p>
+<p><strong>Step 1: Generate Reset State Datasets</strong></p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-21" name="sd-tab-set-4" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-21">
-All</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>rectangle<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>wall
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-22" name="sd-tab-set-4" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-22">
+<input checked="checked" id="sd-tab-item-18" name="sd-tab-set-4" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-18">
 Reaching</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectAnywhereEEAnywhere<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectAnywhereEEAnywhere-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>rectangle<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>wall
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-23" name="sd-tab-set-4" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-23">
+<input id="sd-tab-item-19" name="sd-tab-set-4" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-19">
 Near Object</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectRestingEEGrasped<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectRestingEEGrasped-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>rectangle<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>wall
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-24" name="sd-tab-set-4" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-24">
+<input id="sd-tab-item-20" name="sd-tab-set-4" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-20">
 Grasped</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectAnywhereEEGrasped<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectAnywhereEEGrasped-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>rectangle<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>wall
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-25" name="sd-tab-set-4" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-25">
+<input id="sd-tab-item-21" name="sd-tab-set-4" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-21">
 Near Goal</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectPartiallyAssembledEEGrasped<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectPartiallyAssembledEEGrasped-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>rectangle<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>wall
 </pre></div>
 </div>
 </div>
 </div>
-<p><strong>Step 4: Train RL Policy</strong></p>
-<p>Train with our pre-generated cloud datasets:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--nnodes<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--nproc_per_node<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>scripts/reinforcement_learning/rsl_rl/train.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">16384</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--logger<span class="w"> </span>wandb<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--distributed<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>rectangle<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.receptive_object<span class="o">=</span>wall
+<p><strong>Step 1.5: Visualize Reset States (Optional)</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-OmniReset-Rectangle-Ur7e-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--viz<span class="w"> </span>newton<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset
 </pre></div>
 </div>
-<p>Or, train with your locally generated datasets from Steps 1-3:</p>
+<p><strong>Step 2: Train RL Policy</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--nnodes<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--nproc_per_node<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>scripts/reinforcement_learning/rsl_rl/train.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-OmniReset-Rectangle-Ur7e-v0<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--num_envs<span class="w"> </span><span class="m">16384</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--logger<span class="w"> </span>wandb<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--distributed
+</pre></div>
+</div>
+<p>Or, train with your locally generated datasets from Step 1:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--nnodes<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--nproc_per_node<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>scripts/reinforcement_learning/rsl_rl/train.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-OmniReset-Rectangle-Ur7e-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">16384</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--logger<span class="w"> </span>wandb<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--distributed<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>rectangle<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.receptive_object<span class="o">=</span>wall<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_from_reset_states.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
+<span class="w">    </span>env.events.reset_from_reset_states.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset
 </pre></div>
 </div>
 <p><strong>Training Curves</strong></p>
-<div class="pst-scrollable-table-container"><table class="borderless table">
-<colgroup>
-<col style="width: 50.0%" />
-<col style="width: 50.0%" />
-</colgroup>
-<tbody>
-<tr class="row-odd"><td><figure class="align-default">
-<a class="reference internal image-reference" href="../../../_images/rectangle_success_rate_seeds.jpg"><img alt="Rectangle on wall success rate over PPO updates" src="../../../_images/rectangle_success_rate_seeds.jpg" style="width: 100%;" /></a>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../../_images/rectangle_training_success.png"><img alt="Rectangle on wall training success over PPO updates and over training time on four GPUs" src="../../../_images/rectangle_training_success.png" style="width: 100%;" /></a>
 </figure>
-</td>
-<td><figure class="align-default">
-<a class="reference internal image-reference" href="../../../_images/rectangle_success_rate_seeds_walltime.jpg"><img alt="Rectangle on wall success rate over cumulative logged runtime" src="../../../_images/rectangle_success_rate_seeds_walltime.jpg" style="width: 100%;" /></a>
-</figure>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
 </div>
 <input id="sd-tab-item-4" name="sd-tab-set-0" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-4">
 Cube Stacking</label><div class="sd-tab-content docutils">
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><strong>Skip directly to Step 4</strong> if you want to train an RL policy with our pre-generated reset state datasets. Only run Steps 1-3 if you want to generate your own.</p>
+<p><strong>Skip directly to Step 2</strong> if you want to train an RL policy with our pre-generated reset state datasets. Only run Step 1 if you want to generate your own.</p>
 </div>
-<p><strong>Step 1: Collect Partial Assemblies</strong> (~30 seconds)</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_partial_assemblies.py<span class="w"> </span>--task<span class="w"> </span>OmniReset-PartialAssemblies-v0<span class="w"> </span>--num_envs<span class="w"> </span><span class="m">10</span><span class="w"> </span>--num_trajectories<span class="w"> </span><span class="m">10</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span>env.scene.insertive_object<span class="o">=</span>cube<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>cube
-</pre></div>
-</div>
-<p><strong>Step 2: Sample Grasp Poses</strong> (~1 minute)</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_grasps.py<span class="w"> </span>--task<span class="w"> </span>OmniReset-Robotiq2f85-GraspSampling-v0<span class="w"> </span>--num_envs<span class="w"> </span><span class="m">8192</span><span class="w"> </span>--num_grasps<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span>env.scene.object<span class="o">=</span>cube
-</pre></div>
-</div>
-<p><strong>Step 3: Generate Reset State Datasets</strong> (~1 min to multiple hours depending on the reset and task)</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Object Anywhere, End-Effector Anywhere (Reaching)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectAnywhereEEAnywhere-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cube<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>cube
-
-<span class="c1"># Object Resting, End-Effector Grasped (Near Object)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectRestingEEGrasped-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cube<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>cube<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_insertive_object_pose_from_reset_states.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_end_effector_pose_from_grasp_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
-
-<span class="c1"># Object Anywhere, End-Effector Grasped (Grasped)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectAnywhereEEGrasped-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cube<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>cube<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_end_effector_pose_from_grasp_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
-
-<span class="c1"># Object Partially Assembled, End-Effector Grasped (Near Goal)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectPartiallyAssembledEEGrasped-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cube<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>cube<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_insertive_object_pose_from_partial_assembly_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_end_effector_pose_from_grasp_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
-</pre></div>
-</div>
-<p><strong>Step 3.5: Visualize Reset States (Optional)</strong></p>
-<p>Visualize the generated reset states to verify they are correct. By default all four reset distributions are loaded; use the tabs below to visualize one at a time.</p>
+<p><strong>Step 1: Generate Reset State Datasets</strong></p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-26" name="sd-tab-set-5" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-26">
-All</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cube<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>cube
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-27" name="sd-tab-set-5" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-27">
+<input checked="checked" id="sd-tab-item-22" name="sd-tab-set-5" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-22">
 Reaching</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectAnywhereEEAnywhere<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectAnywhereEEAnywhere-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cube<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>cube
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-28" name="sd-tab-set-5" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-28">
+<input id="sd-tab-item-23" name="sd-tab-set-5" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-23">
 Near Object</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectRestingEEGrasped<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectRestingEEGrasped-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cube<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>cube
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-29" name="sd-tab-set-5" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-29">
+<input id="sd-tab-item-24" name="sd-tab-set-5" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-24">
 Grasped</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectAnywhereEEGrasped<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectAnywhereEEGrasped-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cube<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>cube
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-30" name="sd-tab-set-5" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-30">
+<input id="sd-tab-item-25" name="sd-tab-set-5" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-25">
 Near Goal</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectPartiallyAssembledEEGrasped<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectPartiallyAssembledEEGrasped-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cube<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>cube
 </pre></div>
 </div>
 </div>
 </div>
-<p><strong>Step 4: Train RL Policy</strong></p>
-<p>Train with our pre-generated cloud datasets:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--nnodes<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--nproc_per_node<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>scripts/reinforcement_learning/rsl_rl/train.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">16384</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--logger<span class="w"> </span>wandb<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--distributed<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cube<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.receptive_object<span class="o">=</span>cube
+<p><strong>Step 1.5: Visualize Reset States (Optional)</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-OmniReset-Cube-Ur7e-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--viz<span class="w"> </span>newton<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset
 </pre></div>
 </div>
-<p>Or, train with your locally generated datasets from Steps 1-3:</p>
+<p><strong>Step 2: Train RL Policy</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--nnodes<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--nproc_per_node<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>scripts/reinforcement_learning/rsl_rl/train.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-OmniReset-Cube-Ur7e-v0<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--num_envs<span class="w"> </span><span class="m">16384</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--logger<span class="w"> </span>wandb<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--distributed
+</pre></div>
+</div>
+<p>Or, train with your locally generated datasets from Step 1:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--nnodes<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--nproc_per_node<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>scripts/reinforcement_learning/rsl_rl/train.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-OmniReset-Cube-Ur7e-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">16384</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--logger<span class="w"> </span>wandb<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--distributed<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cube<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.receptive_object<span class="o">=</span>cube<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_from_reset_states.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
+<span class="w">    </span>env.events.reset_from_reset_states.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset
 </pre></div>
 </div>
 <p><strong>Training Curves</strong></p>
-<div class="pst-scrollable-table-container"><table class="borderless table">
-<colgroup>
-<col style="width: 50.0%" />
-<col style="width: 50.0%" />
-</colgroup>
-<tbody>
-<tr class="row-odd"><td><figure class="align-default">
-<a class="reference internal image-reference" href="../../../_images/cube_success_rate_seeds.jpg"><img alt="Cube stacking success rate over PPO updates" src="../../../_images/cube_success_rate_seeds.jpg" style="width: 100%;" /></a>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../../_images/cube_training_success.png"><img alt="Cube stacking training success over PPO updates and over training time on four GPUs" src="../../../_images/cube_training_success.png" style="width: 100%;" /></a>
 </figure>
-</td>
-<td><figure class="align-default">
-<a class="reference internal image-reference" href="../../../_images/cube_success_rate_seeds_walltime.jpg"><img alt="Cube stacking success rate over cumulative logged runtime" src="../../../_images/cube_success_rate_seeds_walltime.jpg" style="width: 100%;" /></a>
-</figure>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
 </div>
 <input id="sd-tab-item-5" name="sd-tab-set-0" type="radio">
 <label class="sd-tab-label" for="sd-tab-item-5">
 Cupcake on Plate</label><div class="sd-tab-content docutils">
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><strong>Skip directly to Step 4</strong> if you want to train an RL policy with our pre-generated reset state datasets. Only run Steps 1-3 if you want to generate your own.</p>
+<p><strong>Skip directly to Step 2</strong> if you want to train an RL policy with our pre-generated reset state datasets. Only run Step 1 if you want to generate your own.</p>
 </div>
-<p><strong>Step 1: Collect Partial Assemblies</strong> (~30 seconds)</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_partial_assemblies.py<span class="w"> </span>--task<span class="w"> </span>OmniReset-PartialAssemblies-v0<span class="w"> </span>--num_envs<span class="w"> </span><span class="m">10</span><span class="w"> </span>--num_trajectories<span class="w"> </span><span class="m">10</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span>env.scene.insertive_object<span class="o">=</span>cupcake<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>plate
-</pre></div>
-</div>
-<p><strong>Step 2: Sample Grasp Poses</strong> (~1 minute)</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_grasps.py<span class="w"> </span>--task<span class="w"> </span>OmniReset-Robotiq2f85-GraspSampling-v0<span class="w"> </span>--num_envs<span class="w"> </span><span class="m">8192</span><span class="w"> </span>--num_grasps<span class="w"> </span><span class="m">1000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span>env.scene.object<span class="o">=</span>cupcake
-</pre></div>
-</div>
-<p><strong>Step 3: Generate Reset State Datasets</strong> (~1 min to multiple hours depending on the reset and task)</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Object Anywhere, End-Effector Anywhere (Reaching)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectAnywhereEEAnywhere-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cupcake<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>plate
-
-<span class="c1"># Object Resting, End-Effector Grasped (Near Object)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectRestingEEGrasped-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cupcake<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>plate<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_insertive_object_pose_from_reset_states.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_end_effector_pose_from_grasp_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
-
-<span class="c1"># Object Anywhere, End-Effector Grasped (Grasped)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectAnywhereEEGrasped-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cupcake<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>plate<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_end_effector_pose_from_grasp_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
-
-<span class="c1"># Object Partially Assembled, End-Effector Grasped (Near Goal)</span>
-python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-UR5eRobotiq2f85-ObjectPartiallyAssembledEEGrasped-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cupcake<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>plate<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_insertive_object_pose_from_partial_assembly_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_end_effector_pose_from_grasp_dataset.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
-</pre></div>
-</div>
-<p><strong>Step 3.5: Visualize Reset States (Optional)</strong></p>
-<p>Visualize the generated reset states to verify they are correct. By default all four reset distributions are loaded; use the tabs below to visualize one at a time.</p>
+<p><strong>Step 1: Generate Reset State Datasets</strong></p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-31" name="sd-tab-set-6" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-31">
-All</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cupcake<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>plate
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-32" name="sd-tab-set-6" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-32">
+<input checked="checked" id="sd-tab-item-26" name="sd-tab-set-6" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-26">
 Reaching</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectAnywhereEEAnywhere<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectAnywhereEEAnywhere-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cupcake<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>plate
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-33" name="sd-tab-set-6" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-33">
+<input id="sd-tab-item-27" name="sd-tab-set-6" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-27">
 Near Object</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectRestingEEGrasped<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectRestingEEGrasped-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cupcake<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>plate
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-34" name="sd-tab-set-6" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-34">
+<input id="sd-tab-item-28" name="sd-tab-set-6" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-28">
 Grasped</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectAnywhereEEGrasped<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectAnywhereEEGrasped-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cupcake<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>plate
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-35" name="sd-tab-set-6" type="radio">
-<label class="sd-tab-label" for="sd-tab-item-35">
+<input id="sd-tab-item-29" name="sd-tab-set-6" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-29">
 Near Goal</label><div class="sd-tab-content docutils">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset_isaaclab3<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--reset_type<span class="w"> </span>ObjectPartiallyAssembledEEGrasped<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/record_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-UR7e-ObjectPartiallyAssembledEEGrasped-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--num_reset_states<span class="w"> </span><span class="m">10000</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cupcake<span class="w"> </span>env.scene.receptive_object<span class="o">=</span>plate
 </pre></div>
 </div>
 </div>
 </div>
-<p><strong>Step 4: Train RL Policy</strong></p>
-<p>Train with our pre-generated cloud datasets:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--nnodes<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--nproc_per_node<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>scripts/reinforcement_learning/rsl_rl/train.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-v0<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">16384</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--logger<span class="w"> </span>wandb<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--distributed<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cupcake<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.receptive_object<span class="o">=</span>plate
+<p><strong>Step 1.5: Visualize Reset States (Optional)</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts_v2/tools/visualize_reset_states.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-OmniReset-Cupcake-Ur7e-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">4</span><span class="w"> </span>--viz<span class="w"> </span>newton<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset_dir<span class="w"> </span>./Datasets/OmniReset
 </pre></div>
 </div>
-<p>Or, train with your locally generated datasets from Steps 1-3:</p>
+<p><strong>Step 2: Train RL Policy</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--nnodes<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--nproc_per_node<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>scripts/reinforcement_learning/rsl_rl/train.py<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--task<span class="w"> </span>OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-OmniReset-Cupcake-Ur7e-v0<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--num_envs<span class="w"> </span><span class="m">16384</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--logger<span class="w"> </span>wandb<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--visualizer<span class="w"> </span>none<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--distributed
+</pre></div>
+</div>
+<p>Or, train with your locally generated datasets from Step 1:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>torch.distributed.run<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--nnodes<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--nproc_per_node<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>scripts/reinforcement_learning/rsl_rl/train.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task<span class="w"> </span>UW-OmniReset-Cupcake-Ur7e-v0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--num_envs<span class="w"> </span><span class="m">16384</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--logger<span class="w"> </span>wandb<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--distributed<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.insertive_object<span class="o">=</span>cupcake<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.scene.receptive_object<span class="o">=</span>plate<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>env.events.reset_from_reset_states.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset_isaaclab3
+<span class="w">    </span>env.events.reset_from_reset_states.params.dataset_dir<span class="o">=</span>./Datasets/OmniReset
 </pre></div>
 </div>
 <p><strong>Training Curves</strong></p>
-<div class="pst-scrollable-table-container"><table class="borderless table">
-<colgroup>
-<col style="width: 50.0%" />
-<col style="width: 50.0%" />
-</colgroup>
-<tbody>
-<tr class="row-odd"><td><figure class="align-default">
-<a class="reference internal image-reference" href="../../../_images/cupcake_success_rate_seeds.jpg"><img alt="Cupcake on plate success rate over PPO updates" src="../../../_images/cupcake_success_rate_seeds.jpg" style="width: 100%;" /></a>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../../../_images/cupcake_training_success.png"><img alt="Cupcake on plate training success over PPO updates and over training time on four GPUs" src="../../../_images/cupcake_training_success.png" style="width: 100%;" /></a>
 </figure>
-</td>
-<td><figure class="align-default">
-<a class="reference internal image-reference" href="../../../_images/cupcake_success_rate_seeds_walltime.jpg"><img alt="Cupcake on plate success rate over cumulative logged runtime" src="../../../_images/cupcake_success_rate_seeds_walltime.jpg" style="width: 100%;" /></a>
-</figure>
-</td>
-</tr>
-</tbody>
-</table>
 </div>
 </div>
-</div>
-<hr class="docutils" />
 <section id="modifying-rsl-rl">
 <h2>Modifying RSL-RL<a class="headerlink" href="#modifying-rsl-rl" title="Permalink to this heading">#</a></h2>
-<p>If you want to modify the RSL-RL algorithm (e.g. custom loss functions, network architectures, or training loops), you can install a local editable copy. Clone it as a sibling of UWLab:</p>
+<p>To modify the RSL-RL algorithm, such as its loss functions, network
+architectures, or training loop, install a local editable copy. Clone it as a
+sibling of UWLab:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>parent_dir/
 ├── UWLab/
 └── rsl_rl/
@@ -1477,16 +1056,7 @@ pip<span class="w"> </span>uninstall<span class="w"> </span>rsl-rl-lib
 pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
 </pre></div>
 </div>
-<p>Any changes you make to the cloned <code class="docutils literal notranslate"><span class="pre">rsl_rl/</span></code> directory will take effect immediately without reinstalling.</p>
-</section>
-<hr class="docutils" />
-<section id="next-steps">
-<h2>Next Steps<a class="headerlink" href="#next-steps" title="Permalink to this heading">#</a></h2>
-<p>With a trained policy, you can:</p>
-<ul class="simple">
-<li><p><strong>Go sim-to-real:</strong> Continue to <a class="reference internal" href="sim2real.html"><span class="doc">Sim2Real: SysID &amp; RL Finetuning</span></a> to finetune with system identification.</p></li>
-<li><p><strong>RGB student-teacher distillation:</strong> See <a class="reference internal" href="distillation.html"><span class="doc">Distillation &amp; Deployment</span></a> for collecting RGB data with the state-based expert and training an RGB BC policy.</p></li>
-</ul>
+<p>Changes to the cloned <code class="docutils literal notranslate"><span class="pre">rsl_rl/</span></code> directory take effect without reinstalling.</p>
 </section>
 </section>
 
@@ -1515,7 +1085,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Sim2Real: SysID &amp; RL Finetuning</p>
+        <p class="prev-next-title">Sim2Real: System Identification</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1537,7 +1107,6 @@ pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </s
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modifying-rsl-rl">Modifying RSL-RL</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next-steps">Next Steps</a></li>
 </ul>
   </nav></div>
 
@@ -1571,7 +1140,7 @@ By The UW Lab Project Developers.
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Sep 28, 2026.
+  Last updated on Dec 21, 2026.
   <br/>
 </p>
   </div>

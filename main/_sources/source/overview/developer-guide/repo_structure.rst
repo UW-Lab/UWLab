@@ -9,7 +9,6 @@ Repository organization
    ├── CONTRIBUTING.md
    ├── CONTRIBUTORS.md
    ├── LICENSE
-   ├── uwlab.bat
    ├── uwlab.sh
    ├── pyproject.toml
    ├── README.md
