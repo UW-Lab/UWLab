@@ -22,7 +22,7 @@ In a single Blender session:
 
    <div style="text-align: center; margin: 20px 0;">
      <video width="640" controls>
-       <source src="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Media/OmniReset/omnireset-new-task-blender-tutorial.mp4" type="video/mp4">
+       <source src="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Media/OmniReset/omnireset-new-task-blender-tutorial.mp4" type="video/mp4">
        Your browser does not support the video tag.
      </video>
    </div>
@@ -46,7 +46,7 @@ Import the exported mesh into Isaac Sim and restructure it into the standard ass
 
    <div style="text-align: center; margin: 20px 0;">
      <video width="640" controls>
-       <source src="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Media/OmniReset/omnireset-new-task-isaacsim-tutorial.mp4" type="video/mp4">
+       <source src="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Media/OmniReset/omnireset-new-task-isaacsim-tutorial.mp4" type="video/mp4">
        Your browser does not support the video tag.
      </video>
    </div>

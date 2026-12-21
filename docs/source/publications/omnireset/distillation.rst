@@ -43,7 +43,7 @@ Download our pretrained vision policy checkpoints and evaluate immediately. All 
 
       .. code:: bash
 
-         wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/distilled_rgb_policies/peg_distilled_rgb.ckpt
+         wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Policies/OmniReset/distilled_rgb_policies/peg_distilled_rgb.ckpt
 
          python scripts_v2/tools/eval_distilled_policy.py \
              --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-RGB-Play-v0 \
@@ -60,7 +60,7 @@ Download our pretrained vision policy checkpoints and evaluate immediately. All 
 
       .. code:: bash
 
-         wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/distilled_rgb_policies/leg_distilled_rgb.ckpt
+         wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Policies/OmniReset/distilled_rgb_policies/leg_distilled_rgb.ckpt
 
          python scripts_v2/tools/eval_distilled_policy.py \
              --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-RGB-Play-v0 \
@@ -77,7 +77,7 @@ Download our pretrained vision policy checkpoints and evaluate immediately. All 
 
       .. code:: bash
 
-         wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/distilled_rgb_policies/drawer_distilled_rgb.ckpt
+         wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Policies/OmniReset/distilled_rgb_policies/drawer_distilled_rgb.ckpt
 
          python scripts_v2/tools/eval_distilled_policy.py \
              --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-RGB-Play-v0 \

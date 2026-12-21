@@ -25,7 +25,7 @@ Download our pretrained checkpoint and run evaluation.
 
          <div style="text-align: center; margin-bottom: 20px;">
            <video width="400" height="300" controls>
-             <source src="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Media/OmniReset/leg.mp4" type="video/mp4">
+             <source src="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Media/OmniReset/leg.mp4" type="video/mp4">
              Your browser does not support the video tag.
            </video>
          </div>
@@ -36,7 +36,7 @@ Download our pretrained checkpoint and run evaluation.
 
             .. code:: bash
 
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts/leg_state_rl_expert_seed42.pt
+               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Policies/OmniReset/state_based_experts/leg_state_rl_expert_seed42.pt
 
                python scripts/reinforcement_learning/rsl_rl/play.py \
                    --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
@@ -49,7 +49,7 @@ Download our pretrained checkpoint and run evaluation.
 
             .. code:: bash
 
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts/leg_state_rl_expert_seed0.pt
+               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Policies/OmniReset/state_based_experts/leg_state_rl_expert_seed0.pt
 
                python scripts/reinforcement_learning/rsl_rl/play.py \
                    --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
@@ -62,7 +62,7 @@ Download our pretrained checkpoint and run evaluation.
 
             .. code:: bash
 
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts/leg_state_rl_expert_seed1.pt
+               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Policies/OmniReset/state_based_experts/leg_state_rl_expert_seed1.pt
 
                python scripts/reinforcement_learning/rsl_rl/play.py \
                    --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
@@ -77,7 +77,7 @@ Download our pretrained checkpoint and run evaluation.
 
          <div style="text-align: center; margin-bottom: 20px;">
            <video width="400" height="300" controls>
-             <source src="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Media/OmniReset/drawer.mp4" type="video/mp4">
+             <source src="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Media/OmniReset/drawer.mp4" type="video/mp4">
              Your browser does not support the video tag.
            </video>
          </div>
@@ -88,7 +88,7 @@ Download our pretrained checkpoint and run evaluation.
 
             .. code:: bash
 
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts/drawer_state_rl_expert_seed42.pt
+               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Policies/OmniReset/state_based_experts/drawer_state_rl_expert_seed42.pt
 
                python scripts/reinforcement_learning/rsl_rl/play.py \
                    --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
@@ -101,7 +101,7 @@ Download our pretrained checkpoint and run evaluation.
 
             .. code:: bash
 
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts/drawer_state_rl_expert_seed0.pt
+               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Policies/OmniReset/state_based_experts/drawer_state_rl_expert_seed0.pt
 
                python scripts/reinforcement_learning/rsl_rl/play.py \
                    --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
@@ -114,7 +114,7 @@ Download our pretrained checkpoint and run evaluation.
 
             .. code:: bash
 
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts/drawer_state_rl_expert_seed1.pt
+               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Policies/OmniReset/state_based_experts/drawer_state_rl_expert_seed1.pt
 
                python scripts/reinforcement_learning/rsl_rl/play.py \
                    --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
@@ -129,7 +129,7 @@ Download our pretrained checkpoint and run evaluation.
 
          <div style="text-align: center; margin-bottom: 20px;">
            <video width="400" height="300" controls>
-             <source src="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Media/OmniReset/peg.mp4" type="video/mp4">
+             <source src="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Media/OmniReset/peg.mp4" type="video/mp4">
              Your browser does not support the video tag.
            </video>
          </div>
@@ -140,7 +140,7 @@ Download our pretrained checkpoint and run evaluation.
 
             .. code:: bash
 
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts/peg_state_rl_expert_seed42.pt
+               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Policies/OmniReset/state_based_experts/peg_state_rl_expert_seed42.pt
 
                python scripts/reinforcement_learning/rsl_rl/play.py \
                    --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
@@ -153,7 +153,7 @@ Download our pretrained checkpoint and run evaluation.
 
             .. code:: bash
 
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts/peg_state_rl_expert_seed0.pt
+               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Policies/OmniReset/state_based_experts/peg_state_rl_expert_seed0.pt
 
                python scripts/reinforcement_learning/rsl_rl/play.py \
                    --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
@@ -166,7 +166,7 @@ Download our pretrained checkpoint and run evaluation.
 
             .. code:: bash
 
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts/peg_state_rl_expert_seed1.pt
+               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Policies/OmniReset/state_based_experts/peg_state_rl_expert_seed1.pt
 
                python scripts/reinforcement_learning/rsl_rl/play.py \
                    --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Play-v0 \
@@ -181,7 +181,7 @@ Download our pretrained checkpoint and run evaluation.
 
          <div style="text-align: center; margin-bottom: 20px;">
            <video width="400" height="300" controls>
-             <source src="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Media/OmniReset/rectangle.mp4" type="video/mp4">
+             <source src="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Media/OmniReset/rectangle.mp4" type="video/mp4">
              Your browser does not support the video tag.
            </video>
          </div>
@@ -189,7 +189,7 @@ Download our pretrained checkpoint and run evaluation.
       .. code:: bash
 
          # Download checkpoint
-         wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts/rectangle_state_rl_expert_seed0.pt
+         wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Policies/OmniReset/state_based_experts/rectangle_state_rl_expert_seed0.pt
 
          # Run evaluation
          python scripts/reinforcement_learning/rsl_rl/play.py \
@@ -205,7 +205,7 @@ Download our pretrained checkpoint and run evaluation.
 
          <div style="text-align: center; margin-bottom: 20px;">
            <video width="400" height="300" controls>
-             <source src="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Media/OmniReset/cube.mp4" type="video/mp4">
+             <source src="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Media/OmniReset/cube.mp4" type="video/mp4">
              Your browser does not support the video tag.
            </video>
          </div>
@@ -213,7 +213,7 @@ Download our pretrained checkpoint and run evaluation.
       .. code:: bash
 
          # Download checkpoint
-         wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts/cube_state_rl_expert_seed42.pt
+         wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Policies/OmniReset/state_based_experts/cube_state_rl_expert_seed42.pt
 
          # Run evaluation
          python scripts/reinforcement_learning/rsl_rl/play.py \
@@ -229,7 +229,7 @@ Download our pretrained checkpoint and run evaluation.
 
          <div style="text-align: center; margin-bottom: 20px;">
            <video width="400" height="300" controls>
-             <source src="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Media/OmniReset/cupcake.mp4" type="video/mp4">
+             <source src="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Media/OmniReset/cupcake.mp4" type="video/mp4">
              Your browser does not support the video tag.
            </video>
          </div>
@@ -237,7 +237,7 @@ Download our pretrained checkpoint and run evaluation.
       .. code:: bash
 
          # Download checkpoint
-         wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts/cupcake_state_rl_expert_seed42.pt
+         wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/v1.3.1/Policies/OmniReset/state_based_experts/cupcake_state_rl_expert_seed42.pt
 
          # Run evaluation
          python scripts/reinforcement_learning/rsl_rl/play.py \
