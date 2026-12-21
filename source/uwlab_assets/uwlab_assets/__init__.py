@@ -33,7 +33,7 @@ UWLAB_CLOUD_ASSETS_REVISION = "83860532010b2737aa80d6e8621235ee554186f0"  # bran
 
 Pinned rather than a branch name so that asset changes on HuggingFace are opt-in: bump this
 constant deliberately when new assets or datasets are published. Isaac Lab 3.0
-assets and compatible state checkpoints live on ``isaaclab3``; ``isaaclab2`` keeps the Isaac Lab 2.x files.
+assets and compatible state checkpoints live on ``isaaclab3``; the ``v1.3.1`` tag keeps the Isaac Lab 2.x files.
 """
 
 UWLAB_CLOUD_ASSETS_DIR = f"{UWLAB_CLOUD_ASSETS_REPO}/resolve/{UWLAB_CLOUD_ASSETS_REVISION}"
