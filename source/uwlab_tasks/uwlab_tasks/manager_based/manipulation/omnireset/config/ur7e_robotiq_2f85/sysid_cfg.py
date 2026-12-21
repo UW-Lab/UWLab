@@ -5,8 +5,8 @@
 
 """Scene and manager-based env config for UR7e system identification (CMA-ES).
 
-Reuses the same robot and RelCartesianOSCAction as RL. Sysid scripts use the
-registered gym env so the in-env OSC is used (no duplicate controller).
+Uses the training robot, controller and Newton physics, so the identified
+parameters describe the model the policies train on.
 """
 
 from __future__ import annotations
@@ -14,16 +14,21 @@ from __future__ import annotations
 import isaaclab.sim as sim_utils
 from isaaclab.assets import AssetBaseCfg
 from isaaclab.envs import ManagerBasedRLEnvCfg
+from isaaclab.managers import EventTermCfg as EventTerm
 from isaaclab.managers import ObservationGroupCfg as ObsGroup
 from isaaclab.managers import ObservationTermCfg as ObsTerm
 from isaaclab.managers import TerminationTermCfg as DoneTerm
 from isaaclab.scene import InteractiveSceneCfg
 from isaaclab.utils import configclass
 
-from uwlab_assets.robots.ur7e_robotiq_gripper import EXPLICIT_UR7E_ROBOTIQ_2F85
+from uwlab_assets.robots.ur7e.osc_action import RelCartesianOSCAction
+
+from uwlab_tasks.manager_based.manipulation.newton_safety import equality
+from uwlab_tasks.manager_based.manipulation.physics_cfg import assembly_physics_cfg
 
 from ... import mdp as task_mdp
-from .actions import Ur7eRobotiq2f85SysidOSCAction
+from .actions import UR7E_ROBOTIQ_2F85_RELATIVE_OSC_UNSCALED, Ur7eRobotiq2f85SysidOSCAction
+from .rl_state_cfg import OMNIRESET_TRAIN_ROBOT
 
 # Default simulation timestep for sysid (500 Hz, matches real robot control rate)
 SYSID_SIM_DT = 1.0 / 500.0
@@ -33,10 +38,12 @@ SYSID_SIM_DT = 1.0 / 500.0
 class SysidSceneCfg(InteractiveSceneCfg):
     """Scene for system identification: robot + ground + light, no objects."""
 
-    robot = EXPLICIT_UR7E_ROBOTIQ_2F85.replace(prim_path="{ENV_REGEX_NS}/Robot")
+    # The robot the policies are trained and deployed with.
+    robot = OMNIRESET_TRAIN_ROBOT
 
     ground = AssetBaseCfg(
         prim_path="/World/defaultGroundPlane",
+        init_state=AssetBaseCfg.InitialStateCfg(pos=(0.0, 0.0, -0.868)),
         spawn=sim_utils.GroundPlaneCfg(),
     )
 
@@ -61,6 +68,17 @@ class SysidObservationsCfg:
 
 
 @configclass
+class SysidActionsCfg(Ur7eRobotiq2f85SysidOSCAction):
+    arm = UR7E_ROBOTIQ_2F85_RELATIVE_OSC_UNSCALED.replace(class_type=RelCartesianOSCAction)
+
+
+@configclass
+class SysidEventsCfg:
+    newton_equalities = EventTerm(func=equality, mode="startup")
+    """Gripper linkage stiffness, as in training. The sysid scripts set the joint dynamics."""
+
+
+@configclass
 class SysidRewardsCfg:
     pass
 
@@ -72,10 +90,11 @@ class SysidTerminationsCfg:
 
 @configclass
 class SysidEnvCfg(ManagerBasedRLEnvCfg):
-    """Manager-based env for sysid: same scene + RelCartesianOSC as RL, decimation=1."""
+    """Manager-based env for sysid: training robot + RelCartesianOSC on Newton, decimation=1."""
 
     scene: SysidSceneCfg = SysidSceneCfg(num_envs=512, env_spacing=2.0)
-    actions: Ur7eRobotiq2f85SysidOSCAction = Ur7eRobotiq2f85SysidOSCAction()
+    actions: SysidActionsCfg = SysidActionsCfg()
+    events: SysidEventsCfg = SysidEventsCfg()
     observations: SysidObservationsCfg = SysidObservationsCfg()
     rewards: SysidRewardsCfg = SysidRewardsCfg()
     terminations: SysidTerminationsCfg = SysidTerminationsCfg()
@@ -84,3 +103,5 @@ class SysidEnvCfg(ManagerBasedRLEnvCfg):
         self.decimation = 1
         self.episode_length_s = 99999.0
         self.sim.dt = SYSID_SIM_DT
+        self.sim.use_newton_actuators = False
+        self.sim.physics = assembly_physics_cfg()

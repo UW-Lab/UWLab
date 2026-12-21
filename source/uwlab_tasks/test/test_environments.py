@@ -190,3 +190,17 @@ def test_omnireset_published_expert_robot_defaults(contract):
             "uwlab_tasks.manager_based.manipulation.omnireset.config.ur7e_robotiq_2f85.rl_state_cfg"
         )
         assert module.BaseEventCfg().robot_wrist_armature is None
+
+
+@pytest.mark.isaacsim_ci
+def test_sysid_uses_the_training_robot_on_newton():
+    from isaaclab_newton.physics import NewtonCfg
+
+    from uwlab_assets.robots.ur7e import UR7E_ROBOTIQ_2F85_USD
+
+    module = importlib.import_module(
+        "uwlab_tasks.manager_based.manipulation.omnireset.config.ur7e_robotiq_2f85.sysid_cfg"
+    )
+    cfg = module.SysidEnvCfg()
+    assert cfg.scene.robot.spawn.usd_path == UR7E_ROBOTIQ_2F85_USD
+    assert isinstance(cfg.sim.physics, NewtonCfg)
