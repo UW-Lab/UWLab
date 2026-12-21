@@ -39,7 +39,6 @@ Follow the [installation guide](https://uw-lab.github.io/UWLab/main/source/setup
 
 ## Getting Started
 
-- **Train Your First Policy** — Train an ant to run in minutes → [Quickstart](https://uw-lab.github.io/UWLab/main/source/setup/installation/index.html)
 - **OmniReset** — RL for manipulation without reward engineering or demos → [Quickstart](https://uw-lab.github.io/UWLab/main/source/publications/omnireset/index.html#quick-start)
 - **Success-Guided Sampling (SGS)** — NIST assembly tasks solved with OmniReset + adaptive task sampling → [Quickstart](https://uw-lab.github.io/UWLab/main/source/publications/sgs/index.html#quick-start)
 
