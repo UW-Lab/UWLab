@@ -75,7 +75,7 @@ class SysidActionsCfg(Ur7eRobotiq2f85SysidOSCAction):
 @configclass
 class SysidEventsCfg:
     newton_equalities = EventTerm(func=equality, mode="startup")
-    """Gripper linkage constraints. No joint-dynamics event: the sysid scripts set those."""
+    """Gripper linkage stiffness, as in training. The sysid scripts set the joint dynamics."""
 
 
 @configclass
