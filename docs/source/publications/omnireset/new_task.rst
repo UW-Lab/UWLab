@@ -177,7 +177,7 @@ how the object leaves its assembled pose.
 
    Use local absolute paths during development. Switch to ``UWLAB_CLOUD_ASSETS_DIR`` when sharing.
    Publish Isaac Lab 3.1 / Isaac Sim 6.3 assets on the ``isaaclab3`` branch of the asset repository
-   (``main`` holds the Isaac Lab 2.x files), then pin ``uwlab_assets.UWLAB_CLOUD_ASSETS_REVISION``
+   (``isaaclab2`` holds the Isaac Lab 2.x files), then pin ``uwlab_assets.UWLAB_CLOUD_ASSETS_REVISION``
    to a commit that contains them.
 
 ----
