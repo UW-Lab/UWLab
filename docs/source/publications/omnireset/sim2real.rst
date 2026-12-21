@@ -84,7 +84,7 @@ Install ROS 2 and set up the UR robot driver following the `NVIDIA Isaac ROS Uni
 **2. Update the robot USD**
 
 Download the existing calibrated robot USD from
-`here <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/main/Robots/UniversalRobots/Ur5e2f85RobotiqGripperCalibrated/ur5e_robotiq_gripper_d415_mount_safety_calibrated.usd>`__
+`here <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Robots/UniversalRobots/Ur5e2f85RobotiqGripperCalibrated/ur5e_robotiq_gripper_d415_mount_safety_calibrated.usd>`__
 and open it in Isaac Sim. Replace the UR5e/UR7e arm in the USD with the URDF of your newly calibrated UR5e/UR7e. After replacing the arm, relink the joint that attaches the gripper to the arm. This joint connection must be re-established in Isaac Sim for the gripper to remain properly attached.
 
 **3. Verify alignment**
@@ -118,7 +118,7 @@ Place the calibrated USD and a ``metadata.yaml`` side by side:
      ur5e_robotiq_gripper_d415_mount_safety_calibrated.usd
      metadata.yaml
 
-Copy the base ``metadata.yaml`` from `here <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/main/Robots/UniversalRobots/Ur5e2f85RobotiqGripperCalibrated/metadata.yaml>`__ and update the ``calibrated_joints`` (xyz/rpy) and ``link_inertials`` (masses/coms/inertias) sections with the values from your calibrated URDF. The ``sysid`` block will be filled in after :ref:`system identification <sysid-section>` below.
+Copy the base ``metadata.yaml`` from `here <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Robots/UniversalRobots/Ur5e2f85RobotiqGripperCalibrated/metadata.yaml>`__ and update the ``calibrated_joints`` (xyz/rpy) and ``link_inertials`` (masses/coms/inertias) sections with the values from your calibrated URDF. The ``sysid`` block will be filled in after :ref:`system identification <sysid-section>` below.
 
 **5. Recollect reset states & retrain**
 
@@ -181,7 +181,7 @@ Inspect the overlay plots. A good fit should show close tracking across all join
 
 **4. Save parameters**
 
-Replace the ``sysid`` block in ``metadata.yaml`` (next to your robot USD) with the identified values for ``armature``, ``static_friction``, ``dynamic_ratio``, and ``viscous_friction``. These are loaded automatically during finetuning and evaluation. See the current calibrated robot's `metadata.yaml <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/main/Robots/UniversalRobots/Ur5e2f85RobotiqGripperCalibrated/metadata.yaml>`_ for reference.
+Replace the ``sysid`` block in ``metadata.yaml`` (next to your robot USD) with the identified values for ``armature``, ``static_friction``, ``dynamic_ratio``, and ``viscous_friction``. These are loaded automatically during finetuning and evaluation. See the current calibrated robot's `metadata.yaml <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Robots/UniversalRobots/Ur5e2f85RobotiqGripperCalibrated/metadata.yaml>`_ for reference.
 
 **5. Teleop to verify motion**
 
@@ -402,7 +402,7 @@ All commands below run in ``env_uwlab`` from the UWLab directory.
 
             .. code:: bash
 
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/main/Policies/OmniReset/state_based_experts_finetuned/peg_state_rl_expert_finetuned_seed42.pt
+               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts_finetuned/peg_state_rl_expert_finetuned_seed42.pt
 
                python scripts/reinforcement_learning/rsl_rl/play.py \
                    --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Finetune-Play-v0 \
@@ -415,7 +415,7 @@ All commands below run in ``env_uwlab`` from the UWLab directory.
 
             .. code:: bash
 
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/main/Policies/OmniReset/state_based_experts_finetuned/peg_state_rl_expert_finetuned_seed0.pt
+               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts_finetuned/peg_state_rl_expert_finetuned_seed0.pt
 
                python scripts/reinforcement_learning/rsl_rl/play.py \
                    --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Finetune-Play-v0 \
@@ -428,7 +428,7 @@ All commands below run in ``env_uwlab`` from the UWLab directory.
 
             .. code:: bash
 
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/main/Policies/OmniReset/state_based_experts_finetuned/peg_state_rl_expert_finetuned_seed1.pt
+               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts_finetuned/peg_state_rl_expert_finetuned_seed1.pt
 
                python scripts/reinforcement_learning/rsl_rl/play.py \
                    --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Finetune-Play-v0 \
@@ -445,7 +445,7 @@ All commands below run in ``env_uwlab`` from the UWLab directory.
 
             .. code:: bash
 
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/main/Policies/OmniReset/state_based_experts_finetuned/leg_state_rl_expert_finetuned_seed42.pt
+               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts_finetuned/leg_state_rl_expert_finetuned_seed42.pt
 
                python scripts/reinforcement_learning/rsl_rl/play.py \
                    --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Finetune-Play-v0 \
@@ -458,7 +458,7 @@ All commands below run in ``env_uwlab`` from the UWLab directory.
 
             .. code:: bash
 
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/main/Policies/OmniReset/state_based_experts_finetuned/leg_state_rl_expert_finetuned_seed0.pt
+               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts_finetuned/leg_state_rl_expert_finetuned_seed0.pt
 
                python scripts/reinforcement_learning/rsl_rl/play.py \
                    --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Finetune-Play-v0 \
@@ -471,7 +471,7 @@ All commands below run in ``env_uwlab`` from the UWLab directory.
 
             .. code:: bash
 
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/main/Policies/OmniReset/state_based_experts_finetuned/leg_state_rl_expert_finetuned_seed1.pt
+               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts_finetuned/leg_state_rl_expert_finetuned_seed1.pt
 
                python scripts/reinforcement_learning/rsl_rl/play.py \
                    --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Finetune-Play-v0 \
@@ -488,7 +488,7 @@ All commands below run in ``env_uwlab`` from the UWLab directory.
 
             .. code:: bash
 
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/main/Policies/OmniReset/state_based_experts_finetuned/drawer_state_rl_expert_finetuned_seed42.pt
+               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts_finetuned/drawer_state_rl_expert_finetuned_seed42.pt
 
                python scripts/reinforcement_learning/rsl_rl/play.py \
                    --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Finetune-Play-v0 \
@@ -501,7 +501,7 @@ All commands below run in ``env_uwlab`` from the UWLab directory.
 
             .. code:: bash
 
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/main/Policies/OmniReset/state_based_experts_finetuned/drawer_state_rl_expert_finetuned_seed0.pt
+               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts_finetuned/drawer_state_rl_expert_finetuned_seed0.pt
 
                python scripts/reinforcement_learning/rsl_rl/play.py \
                    --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Finetune-Play-v0 \
@@ -514,7 +514,7 @@ All commands below run in ``env_uwlab`` from the UWLab directory.
 
             .. code:: bash
 
-               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/main/Policies/OmniReset/state_based_experts_finetuned/drawer_state_rl_expert_finetuned_seed1.pt
+               wget https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Policies/OmniReset/state_based_experts_finetuned/drawer_state_rl_expert_finetuned_seed1.pt
 
                python scripts/reinforcement_learning/rsl_rl/play.py \
                    --task OmniReset-Ur5eRobotiq2f85-RelCartesianOSC-State-Finetune-Play-v0 \
@@ -554,13 +554,13 @@ Download the STL files below and print them on any 3D printer. Higher infill (e.
    * - Part
      - Download
    * - D415 wrist-camera mount (Robotiq 2F-85)
-     - `2f85_d415_mount.stl <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/main/Props/STL/OmniReset/2f85_d415_mount.stl>`__
+     - `2f85_d415_mount.stl <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Props/STL/OmniReset/2f85_d415_mount.stl>`__
    * - Peg insertion task
-     - `peg.stl <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/main/Props/STL/OmniReset/peg.stl>`__, `peghole.stl <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/main/Props/STL/OmniReset/peghole.stl>`__
+     - `peg.stl <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Props/STL/OmniReset/peg.stl>`__, `peghole.stl <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Props/STL/OmniReset/peghole.stl>`__
    * - Leg twisting task (based on `FurnitureBench <https://arxiv.org/abs/2305.12821>`__)
-     - `fbleg.stl <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/main/Props/STL/OmniReset/fbleg.stl>`__, `fbtabletop.stl <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/main/Props/STL/OmniReset/fbtabletop.stl>`__
+     - `fbleg.stl <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Props/STL/OmniReset/fbleg.stl>`__, `fbtabletop.stl <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Props/STL/OmniReset/fbtabletop.stl>`__
    * - Drawer assembly task (based on `FurnitureBench <https://arxiv.org/abs/2305.12821>`__)
-     - `drawer_bottom.stl <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/main/Props/STL/OmniReset/drawer_bottom.stl>`__, `drawer_box.stl <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/main/Props/STL/OmniReset/drawer_box.stl>`__
+     - `drawer_bottom.stl <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Props/STL/OmniReset/drawer_bottom.stl>`__, `drawer_box.stl <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/isaaclab2/Props/STL/OmniReset/drawer_box.stl>`__
 
 ----
 
