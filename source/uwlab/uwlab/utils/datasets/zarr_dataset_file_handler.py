@@ -3,7 +3,6 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
-
 """
 Zarr Dataset File Handler
 This module provides a Zarr-based dataset file handler that works with

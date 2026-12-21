@@ -1,5 +1,5 @@
 # Everything past this stage is to install
-# ROS2 Humble
+# ROS2 Jazzy, the distribution for the Isaac Sim image's Ubuntu 24.04
 
 # What is the docker name suffix for the base image to load? (defaults to empty string)
 ARG DOCKER_NAME_SUFFIX=""
@@ -8,31 +8,32 @@ FROM uw-lab-base${DOCKER_NAME_SUFFIX} AS ros2
 
 # Which ROS2 apt package to install
 ARG ROS2_APT_PACKAGE
+ARG ROS_DISTRO=jazzy
 
-# ROS2 Humble Apt installations
+# ROS2 Apt installations
 RUN --mount=type=cache,target=/var/cache/apt \
     apt-get update && apt-get install -y --no-install-recommends \
     curl \
-    # Install ROS2 Humble \
+    # Install ROS2 \
     software-properties-common && \
     add-apt-repository universe && \
     curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg && \
-    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo jammy) main" | tee /etc/apt/sources.list.d/ros2.list > /dev/null && \
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo $UBUNTU_CODENAME) main" | tee /etc/apt/sources.list.d/ros2.list > /dev/null && \
     apt-get update && apt-get install -y --no-install-recommends \
-    ros-humble-${ROS2_APT_PACKAGE} \
-    ros-humble-vision-msgs \
+    ros-${ROS_DISTRO}-${ROS2_APT_PACKAGE} \
+    ros-${ROS_DISTRO}-vision-msgs \
     # Install both FastRTPS and CycloneDDS
-    ros-humble-rmw-cyclonedds-cpp \
-    ros-humble-rmw-fastrtps-cpp \
+    ros-${ROS_DISTRO}-rmw-cyclonedds-cpp \
+    ros-${ROS_DISTRO}-rmw-fastrtps-cpp \
     # This includes various dev tools including colcon
     ros-dev-tools && \
     # Install rosdeps for extensions that declare a ros_ws in
     # their extension.toml
-    ${UWLAB_PATH}/uwlab.sh -p ${UWLAB_PATH}/tools/install_deps.py rosdep ${UWLAB_PATH}/source && \
+    ${UWLAB_PATH}/uwlab.sh -p ${UWLAB_PATH}/tools/install_deps.py rosdep ${UWLAB_PATH}/source --ros_distro ${ROS_DISTRO} && \
     apt -y autoremove && apt clean autoclean && \
     rm -rf /var/lib/apt/lists/* && \
     # Add sourcing of setup.bash to .bashrc
-    echo "source /opt/ros/humble/setup.bash" >> ${HOME}/.bashrc
+    echo "source /opt/ros/${ROS_DISTRO}/setup.bash" >> ${HOME}/.bashrc
 
 # Copy the RMW specifications for ROS2
 # https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_ros.html

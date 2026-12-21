@@ -1,5 +1,5 @@
 # Copyright (c) 2024-2026, The Isaac Lab Project Developers (https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
-# All rights reserved.
+# All Rights Reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 

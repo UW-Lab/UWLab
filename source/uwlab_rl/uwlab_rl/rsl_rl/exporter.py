@@ -3,13 +3,9 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
-"""JIT export of an rsl-rl >= 5.0 actor with its output distribution.
+"""JIT export of an RSL-RL actor with its output distribution.
 
-rsl-rl's own ``OnPolicyRunner.export_policy_to_jit`` exports the mean action only. Demo collection
-(``scripts_v2/tools/collect_demos.py``) samples from the expert, so the exported module also needs
-``compute_distribution(obs) -> (mean, std)``. Fixed-std Gaussians have their std evaluated once at export
-time; heteroscedastic Gaussians (std predicted by the MLP next to the mean) and gSDE compute it per observation
-with the same clamping as the distribution, so all of them export exactly.
+The export adds ``compute_distribution(obs) -> (mean, std)`` to the mean action that RSL-RL's own export gives.
 """
 
 from __future__ import annotations

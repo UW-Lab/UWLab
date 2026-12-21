@@ -3,7 +3,6 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
-
 """Script to train RL agent with Stable Baselines3."""
 
 """Launch Isaac Sim Simulator first."""

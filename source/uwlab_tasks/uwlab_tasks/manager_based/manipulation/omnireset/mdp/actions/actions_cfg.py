@@ -18,7 +18,7 @@ from . import task_space_actions
 class RelCartesianOSCActionCfg(ActionTermCfg):
     """Configuration for Relative Cartesian OSC action term.
 
-    Uses the analytical Jacobian from calibrated UR5e kinematics and a simple
+    Uses the analytical Jacobian from calibrated UR7e kinematics and a simple
     task-space PD controller matching the real robot's OSC implementation:
         tau = J^T @ (Kp * pose_error + Kd * vel_error)
 

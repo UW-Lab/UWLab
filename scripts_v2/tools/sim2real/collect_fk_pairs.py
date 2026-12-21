@@ -54,7 +54,7 @@ from isaaclab.utils import configclass  # noqa: E402
 
 import uwlab_tasks  # noqa: F401, E402
 from uwlab_tasks.manager_based.manipulation.omnireset import mdp as task_mdp  # noqa: E402
-from uwlab_tasks.manager_based.manipulation.omnireset.config.ur5e_robotiq_2f85.sysid_cfg import (  # noqa: E402
+from uwlab_tasks.manager_based.manipulation.omnireset.config.ur7e_robotiq_2f85.sysid_cfg import (  # noqa: E402
     SysidEnvCfg,
 )
 
@@ -97,7 +97,7 @@ def main():
     env_cfg.scene.num_envs = args_cli.num_samples
     env_cfg.events = FkPairsEventCfg()
 
-    env = gym.make("OmniReset-Ur5eRobotiq2f85-Sysid-v0", cfg=env_cfg)
+    env = gym.make("UW-UR7e-Sysid-v0", cfg=env_cfg)
     device = env.unwrapped.device
 
     robot = env.unwrapped.scene["robot"]

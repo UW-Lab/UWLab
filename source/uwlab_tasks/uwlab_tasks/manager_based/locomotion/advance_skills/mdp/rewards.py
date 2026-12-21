@@ -6,12 +6,17 @@
 # Reference: [Advanced Skills by Learning Locomotion and Local Navigation End-to-End, Nikita Rudin(s),
 #             https://arxiv.org/pdf/2209.12827]
 
-import torch
+from __future__ import annotations
 
-from isaaclab.assets import Articulation
-from isaaclab.envs import ManagerBasedRLEnv
+import torch
+from typing import TYPE_CHECKING
+
 from isaaclab.managers import SceneEntityCfg
-from isaaclab.sensors import ContactSensor
+
+if TYPE_CHECKING:
+    from isaaclab.assets import Articulation
+    from isaaclab.envs import ManagerBasedRLEnv
+    from isaaclab.sensors import ContactSensor
 
 
 def task_reward(env: ManagerBasedRLEnv, reward_window: float = 1.0):  # Represents Tr, the length of the reward window

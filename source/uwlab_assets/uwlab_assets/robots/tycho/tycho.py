@@ -52,7 +52,7 @@ HEBI_IMPLICIT_ACTUATOR_CFG.actuators = {
         joint_names_expr=["HEBI_.*"],
         stiffness={"HEBI_(base|elbow|shoulder).*": 120.0, "HEBI_(wrist|chopstick).*": 40.0},
         damping={"HEBI_(base|elbow|shoulder).*": 20.0, "HEBI_(wrist|chopstick).*": 3.0},
-        effort_limit={"HEBI_(base|elbow).*": 23.3, "HEBI_shoulder.*": 44.7632, "HEBI_(wrist|chopstick).*": 2.66},
+        joint_effort_limit={"HEBI_(base|elbow).*": 23.3, "HEBI_shoulder.*": 44.7632, "HEBI_(wrist|chopstick).*": 2.66},
         # velocity_limit=1,
     ),
 }

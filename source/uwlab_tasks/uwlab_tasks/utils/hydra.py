@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 import functools
+import sys
 from collections.abc import Callable, Mapping
 
 try:
@@ -18,7 +19,24 @@ except ImportError:
 from isaaclab.envs import DirectRLEnvCfg, ManagerBasedRLEnvCfg
 from isaaclab.envs.utils.spaces import replace_env_cfg_spaces_with_strings, replace_strings_with_env_cfg_spaces
 from isaaclab.utils import replace_slices_with_strings, replace_strings_with_slices
+from isaaclab_tasks.utils.hydra import collect_presets, resolve_presets
 from isaaclab_tasks.utils.parse_cfg import load_cfg_from_registry
+
+
+def _resolve_presets(env_cfg, agent_cfg):
+    """Replace Isaac Lab presets with one alternative each.
+
+    Each preset is replaced by its default, or by the alternative named in a ``presets=a,b`` argument, which is
+    consumed here. Configurations without presets are returned unchanged.
+    """
+    selected = []
+    for arg in [arg for arg in sys.argv[1:] if arg.startswith("presets=")]:
+        selected += [name.strip() for name in arg.split("=", 1)[1].split(",") if name.strip()]
+        sys.argv.remove(arg)
+    cfgs = {"env": env_cfg, "agent": agent_cfg}
+    if selected or collect_presets(cfgs):
+        resolve_presets(cfgs, selected)
+    return cfgs["env"], cfgs["agent"]
 
 
 def register_task_to_hydra(
@@ -41,6 +59,7 @@ def register_task_to_hydra(
     agent_cfg = None
     if agent_cfg_entry_point:
         agent_cfg = load_cfg_from_registry(task_name, agent_cfg_entry_point)
+    env_cfg, agent_cfg = _resolve_presets(env_cfg, agent_cfg)
     # replace gymnasium spaces with strings because OmegaConf does not support them.
     # this must be done before converting the env configs to dictionary to avoid internal reinterpretations
     env_cfg = replace_env_cfg_spaces_with_strings(env_cfg)

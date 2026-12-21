@@ -1,6 +1,24 @@
 Changelog
 ---------
 
+0.9.1 (2026-12-17)
+~~~~~~~~~~~~~~~~~~
+
+Changed
+^^^^^^^
+
+* Updated to Isaac Lab 3.1.0. Environment, action and terrain configurations name their classes and functions as
+  lazy ``"module:name"`` references, because Isaac Lab loads task configurations before the simulator starts.
+* Terrain generators that use the :mod:`uwlab.terrains.utils` patch-sampling configurations must use
+  :class:`uwlab.terrains.terrain_generator_cfg.TerrainGeneratorCfg`.
+* Height-field terrain functions also return the terrain origin.
+
+Removed
+^^^^^^^
+
+* Removed the unused PCA joint action.
+
+
 0.9.0 (2026-09-28)
 ~~~~~~~~~~~~~~~~~~
 

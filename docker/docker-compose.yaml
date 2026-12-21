@@ -107,7 +107,7 @@ services:
     stdin_open: true
     tty: true
 
-  # This service adds a ROS2 Humble
+  # This service adds a ROS2 Jazzy
   # installation on top of the base image
   uw-lab-ros2:
     profiles: [ "ros2" ]

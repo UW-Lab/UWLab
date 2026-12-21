@@ -1,6 +1,32 @@
 Changelog
 ---------
 
+0.14.1 (2026-12-17)
+~~~~~~~~~~~~~~~~~~~
+
+Added
+^^^^^
+
+* Added the six SGS NIST tasks and the six OmniReset tasks for the calibrated UR7e on Newton/MuJoCo Warp, trained
+  with symmetric point-cloud PPO.
+* Added RGB DAgger tasks for OmniReset peg, leg and drawer and NIST rod, gear and nut, rendered with OVRTX.
+* Added ``scripts_v2/tools/record_reset_states.py``, which collects OmniReset reset states on Newton.
+
+Changed
+^^^^^^^
+
+* Updated to Isaac Lab 3.1.0 and Newton 1.9.
+* The OmniReset and NIST arms share the calibrated joint friction and controller gains, both randomized.
+* Resets and success use each part's symmetry group.
+* The OmniReset and NIST environments run float32 matrix multiplies (``physics_allow_tf32=False``).
+
+Removed
+^^^^^^^
+
+* Removed the Factory Franka tasks, the UR5e OmniReset configurations and the xArm + LEAP Hand goal-tracking tasks.
+* Removed the Isaac Lab Mimic scripts (``scripts/imitation_learning/isaaclab_mimic`` and
+  ``scripts/imitation_learning/locomanipulation_sdg``); Isaac Lab 3.1 deprecates Mimic.
+
 0.14.0 (2026-09-28)
 ~~~~~~~~~~~~~~~~~~~
 

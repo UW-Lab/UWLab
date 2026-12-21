@@ -23,7 +23,9 @@ class EffortMotor(ActuatorBase):
         super().__init__(cfg, *args, **kwargs)
 
     def compute(self, control_action: ArticulationActions, joint_pos: torch.Tensor, joint_vel: torch.Tensor):
-        self.computed_effort = torch.clip(control_action.joint_efforts, -self.effort_limit, self.effort_limit)
+        self.computed_effort = torch.clip(
+            control_action.joint_efforts, -self.actuator_effort_limit, self.actuator_effort_limit
+        )
         self.applied_effort = self.computed_effort
         control_action.joint_efforts = self.applied_effort
         control_action.joint_positions = None

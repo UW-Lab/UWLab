@@ -12,5 +12,6 @@ from .events import *
 from .observations import *
 from .recorders import *
 from .rewards import *
+from .scripted_reset_cfg import *
 from .terminations import *
 from .utils import *

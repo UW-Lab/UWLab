@@ -1,6 +1,24 @@
 Changelog
 ---------
 
+0.6.1 (2026-12-17)
+~~~~~~~~~~~~~~~~~~
+
+Added
+^^^^^
+
+* Added the SGS and NIST assets.
+
+Changed
+^^^^^^^
+
+* Updated to Isaac Lab 3.1.0.
+
+Removed
+^^^^^^^
+
+* Removed the LEAP Hand and xArm + LEAP Hand robot configurations.
+
 0.6.0 (2026-09-28)
 ~~~~~~~~~~~~~~~~~~
 

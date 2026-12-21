@@ -9,8 +9,6 @@ from typing import Literal
 from isaaclab.terrains.terrain_generator_cfg import SubTerrainBaseCfg
 from isaaclab.utils import configclass
 
-import uwlab.terrains.trimesh.mesh_terrains as mesh_terrains
-
 """
 Different trimesh terrain configurations.
 """
@@ -20,7 +18,7 @@ Different trimesh terrain configurations.
 class MeshObjTerrainCfg(SubTerrainBaseCfg):
     """Configuration for a plane mesh terrain."""
 
-    function = mesh_terrains.obj_terrain
+    function: str = "{DIR}.mesh_terrains:obj_terrain"
 
     obj_path: str = MISSING
 
@@ -31,7 +29,7 @@ class MeshObjTerrainCfg(SubTerrainBaseCfg):
 class CachedTerrainGenCfg(MeshObjTerrainCfg):
     """Configuration for a plane mesh terrain."""
 
-    function = mesh_terrains.cached_terrain_gen
+    function: str = "{DIR}.mesh_terrains:cached_terrain_gen"
 
     height: float = MISSING
 
@@ -46,7 +44,7 @@ class CachedTerrainGenCfg(MeshObjTerrainCfg):
 class TerrainGenCfg(MeshObjTerrainCfg):
     """Configuration for a plane mesh terrain."""
 
-    function = mesh_terrains.terrain_gen
+    function: str = "{DIR}.mesh_terrains:terrain_gen"
 
     height: float = MISSING
 
@@ -69,7 +67,7 @@ class MeshStonesEverywhereTerrainCfg(SubTerrainBaseCfg):
     A terrain with stones everywhere
     """
 
-    function = mesh_terrains.stones_everywhere_terrain
+    function: str = "{DIR}.mesh_terrains:stones_everywhere_terrain"
 
     # stone gap width
     w_gap: tuple[float, float] = MISSING
@@ -97,7 +95,7 @@ class MeshBalanceBeamsTerrainCfg(SubTerrainBaseCfg):
     """
 
     # balance beams terrain function
-    function = mesh_terrains.balance_beams_terrain
+    function: str = "{DIR}.mesh_terrains:balance_beams_terrain"
 
     # the platform width
     platform_width: float = MISSING
@@ -119,7 +117,7 @@ class MeshSteppingBeamsTerrainCfg(SubTerrainBaseCfg):
     """
 
     # stepping beams terrain function
-    function = mesh_terrains.stepping_beams_terrain
+    function: str = "{DIR}.mesh_terrains:stepping_beams_terrain"
 
     # the platform width
     platform_width: float = MISSING
@@ -146,7 +144,7 @@ class MeshDiversityBoxTerrainCfg(SubTerrainBaseCfg):
     A terrain with boxes for anymal parkour
     """
 
-    function = mesh_terrains.box_terrain
+    function: str = "{DIR}.mesh_terrains:box_terrain"
 
     # the box width range
     box_width_range: tuple[float, float] = MISSING
@@ -168,7 +166,7 @@ class MeshPassageTerrainCfg(SubTerrainBaseCfg):
     A terrain with passage
     """
 
-    function = mesh_terrains.passage_terrain
+    function: str = "{DIR}.mesh_terrains:passage_terrain"
 
     # the passage width (y dir)
     passage_width: float | tuple[float, float] = MISSING
@@ -184,5 +182,5 @@ class MeshPassageTerrainCfg(SubTerrainBaseCfg):
 class MeshStructuredTerrainCfg(SubTerrainBaseCfg):
     """Configuration for a structured terrain."""
 
-    function = mesh_terrains.structured_terrain
+    function: str = "{DIR}.mesh_terrains:structured_terrain"
     terrain_type: Literal["stairs", "inverted_stairs", "obstacles", "walls"] = MISSING

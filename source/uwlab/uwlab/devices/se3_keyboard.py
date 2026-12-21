@@ -5,17 +5,21 @@
 
 from __future__ import annotations
 
+import numpy as np
 import torch
+import weakref
+from collections.abc import Callable
+from scipy.spatial.transform import Rotation
 from typing import TYPE_CHECKING
 
-from isaaclab.devices import Se3Keyboard
+from isaaclab.devices import DeviceBase
 from isaaclab.utils.math import matrix_from_quat
 
 if TYPE_CHECKING:
     from uwlab.devices import KeyboardCfg
 
 
-class Se3Keyboard(Se3Keyboard):
+class Se3Keyboard(DeviceBase):
     """A keyboard controller for sending SE(3) commands as absolute poses and binary command (open/close).
 
     This class is designed to provide a keyboard controller for a robotic arm with a gripper.
@@ -49,25 +53,54 @@ class Se3Keyboard(Se3Keyboard):
     """
 
     def __init__(self, cfg: KeyboardCfg, device="cuda:0"):
-        """Initialize the keyboard layer.
+        """Initialize the keyboard layer; needs the Kit application window.
 
         Args:
-            pos_sensitivity:    Magnitude of input position command scaling. Defaults to 0.05.
-            rot_sensitivity:    Magnitude of scale input rotation commands scaling. Defaults to 0.5.
+            cfg: Sensitivities and whether a gripper command is returned.
+            device: Device of the returned tensors.
         """
-        super().__init__(cfg.pos_sensitivity, cfg.rot_sensitivity)
+        import carb
+        import omni.appwindow
+
         self.device = device
         self.enable_gripper_command = cfg.enable_gripper_command
         self.init_pose = torch.tensor([[0.0, 0.0, 0.0, 0.0, 0.0, 0.0]], device=self.device)
         self.abs_pose = torch.zeros((1, 6), device=self.device)
+        # key -> (start of its slot in the 6D velocity, axis, signed step)
+        pos, rot = cfg.pos_sensitivity, cfg.rot_sensitivity
+        self._key_step = {
+            "W": (0, 0, pos), "S": (0, 0, -pos), "A": (0, 1, pos), "D": (0, 1, -pos), "Q": (0, 2, pos), "E": (0, 2, -pos),
+            "Z": (3, 0, rot), "X": (3, 0, -rot), "T": (3, 1, rot), "G": (3, 1, -rot), "C": (3, 2, rot), "V": (3, 2, -rot),
+        }  # fmt: skip
+        self._velocity = np.zeros(6)  # position [m] and roll, pitch, yaw [rad] added per advance()
+        self._close_gripper = False
+        self._additional_callbacks = {}
+        self._key_press = carb.input.KeyboardEventType.KEY_PRESS
+        self._key_release = carb.input.KeyboardEventType.KEY_RELEASE
+        self._input = carb.input.acquire_input_interface()
+        self._keyboard = omni.appwindow.get_default_app_window().get_keyboard()
+        # weak reference: the subscription must not keep this object alive
+        self._keyboard_sub = self._input.subscribe_to_keyboard_events(
+            self._keyboard, lambda event, *args, obj=weakref.proxy(self): obj._on_keyboard_event(event, *args)
+        )
+
+    def __del__(self):
+        """Release the keyboard interface."""
+        self._input.unsubscribe_to_keyboard_events(self._keyboard, self._keyboard_sub)
+        self._keyboard_sub = None
 
     """
     Operations
     """
 
     def reset(self):
-        super().reset()
+        self._velocity[:] = 0.0
+        self._close_gripper = False
         self.abs_pose = self.init_pose.clone()
+
+    def add_callback(self, key: str, func: Callable):
+        """Call ``func`` (no arguments) when ``key`` is pressed."""
+        self._additional_callbacks[key] = func
 
     def advance(self):
         """Provides the result from internal target command modified by keyboard event.
@@ -75,21 +108,32 @@ class Se3Keyboard(Se3Keyboard):
         Returns:
             A tuple containing the absolute pose command and gripper commands.
         """
-        delta_pose, gripper_command = super().advance()
-        delta_pose = delta_pose.astype("float32")
-        # convert to torch
-        delta_pose = torch.tensor(delta_pose, device=self.device).view(1, -1)
-        self.abs_pose[:, :3] += delta_pose[:, :3]
-        self.abs_pose[:, 3:] += delta_pose[:, 3:]
+        delta = np.concatenate([self._velocity[:3], Rotation.from_euler("XYZ", self._velocity[3:]).as_rotvec()])
+        self.abs_pose += torch.tensor(delta, dtype=torch.float32, device=self.device).view(1, -1)
 
         if self.enable_gripper_command:
-            if gripper_command:
-                gripper_command = torch.tensor([[1.0]], device=self.device)
-            else:
-                gripper_command = torch.tensor([[-1.0]], device=self.device)
+            gripper_command = torch.tensor([[1.0 if self._close_gripper else -1.0]], device=self.device)
             return self.abs_pose.clone(), gripper_command
         else:
             return self.abs_pose.clone()
+
+    def _on_keyboard_event(self, event, *args, **kwargs):
+        """Kit keyboard callback: held keys move the target, K toggles the gripper, L resets."""
+        key = event.input.name
+        if event.type == self._key_press:
+            if key == "L":
+                self.reset()
+            elif key == "K":
+                self._close_gripper = not self._close_gripper
+            elif key in self._key_step:
+                start, axis, step = self._key_step[key]
+                self._velocity[start + axis] += step
+            if key in self._additional_callbacks:
+                self._additional_callbacks[key]()
+        elif event.type == self._key_release and key in self._key_step:
+            start, axis, step = self._key_step[key]
+            self._velocity[start + axis] -= step
+        return True
 
 
 def apply_local_translation(current_position, local_translation, orientation_quaternion):

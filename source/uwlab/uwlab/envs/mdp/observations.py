@@ -3,9 +3,13 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
-import torch
+from __future__ import annotations
 
-from isaaclab.envs import ManagerBasedRLEnv
+import torch
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from isaaclab.envs import ManagerBasedRLEnv
 
 
 def life_spent(env: ManagerBasedRLEnv) -> torch.Tensor:

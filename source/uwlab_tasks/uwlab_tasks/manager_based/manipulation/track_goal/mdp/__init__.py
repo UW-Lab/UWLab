@@ -3,9 +3,6 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
-from isaaclab.envs.mdp import *
+from isaaclab.utils.module import lazy_export
 
-from uwlab.envs.mdp import *
-
-from .command_cfg import HandJointCommandCfg
-from .rewards import *
+lazy_export()

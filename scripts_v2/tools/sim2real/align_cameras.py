@@ -3,16 +3,12 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
-"""Interactive sim2real camera alignment for UR5e + Robotiq 2F-85.
+"""Interactive sim2real camera alignment for UR7e + Robotiq 2F-85.
 
 Renders the simulation camera view, blends it with a real reference image,
 and lets you move/rotate the camera and adjust focal length with the keyboard.
 Press 'p' to print the final (pos, rot, focal_length) values that you can
-paste into data_collection_rgb_cfg.py.
-
-Mirrors the sysid workflow:
-  scripts_v2/tools/sim2real/sysid_ur5e_osc.py   →  tunes physics params
-  scripts_v2/tools/sim2real/align_cameras.py    →  tunes camera poses
+paste into rgb_scene_cfg.py.
 
 Usage (front camera example):
     python scripts_v2/tools/sim2real/align_cameras.py \
@@ -66,6 +62,7 @@ parser.add_argument("--gripper_pos", type=float, default=1.0, help="Gripper posi
 parser.add_argument("--warmup_steps", type=int, default=30, help="Simulation warmup steps before interaction")
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
+args_cli.enable_cameras = True  # the tool renders the cameras it aligns
 
 # launch omniverse app
 app_launcher = AppLauncher(args_cli)
@@ -82,7 +79,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from pxr import Gf, UsdGeom  # noqa: E402
 
 import uwlab_tasks  # noqa: F401
-from uwlab_tasks.manager_based.manipulation.omnireset.config.ur5e_robotiq_2f85.camera_align_cfg import CameraAlignEnvCfg
+from uwlab_tasks.manager_based.manipulation.omnireset.config.ur7e_robotiq_2f85.camera_align_cfg import CameraAlignEnvCfg
 
 # ---- RGB key lookup ----
 CAMERA_TO_RGB = {
@@ -114,6 +111,7 @@ class CameraAligner:
         self.pos = np.array(self._xform_ops[UsdGeom.XformOp.TypeTranslate].Get(), dtype=np.float64)
         quat = self._xform_ops[UsdGeom.XformOp.TypeOrient].Get()
         self.rot = np.array([quat.GetReal(), *quat.GetImaginary()], dtype=np.float64)
+        self._initial_pose = (self.pos.copy(), self.rot.copy())
 
         # Tuning step sizes
         self.pos_step = 0.005
@@ -248,9 +246,7 @@ class CameraAligner:
 
         # --- reset ---
         elif k == "r":
-            self.pos = np.array(self.camera.cfg.offset.pos, dtype=np.float64)
-            rot_cfg = self.camera.cfg.offset.rot
-            self.rot = np.array(rot_cfg, dtype=np.float64)
+            self.pos, self.rot = (value.copy() for value in self._initial_pose)
             print("Reset to initial camera pose")
 
         # --- print / save ---
@@ -286,7 +282,7 @@ class CameraAligner:
         print(f"Euler (roll, pitch, yaw) rad:  ({euler[0]:.6f}, {euler[1]:.6f}, {euler[2]:.6f})")
         print(f"Focal length:                  {fl:.2f}")
         print()
-        print("--- Paste into data_collection_rgb_cfg.py ---")
+        print("--- Paste into rgb_scene_cfg.py ---")
         print("--- (same values for BOTH TiledCameraCfg.OffsetCfg AND BaseRGBEventCfg) ---")
         print(f"    pos=({self.pos[0]:.7f}, {self.pos[1]:.7f}, {self.pos[2]:.7f}),")
         print(f"    rot=({self.rot[1]:.8f}, {self.rot[2]:.8f}, {self.rot[3]:.8f}, {self.rot[0]:.8f}),  # (x, y, z, w)")
@@ -323,7 +319,7 @@ def main():
     for name, rad in zip(joint_names, joint_rads):
         env_cfg.scene.robot.init_state.joint_pos[name] = rad
 
-    env = gym.make("OmniReset-Ur5eRobotiq2f85-CameraAlign-v0", cfg=env_cfg)
+    env = gym.make("UW-UR7e-CameraAlign-v0", cfg=env_cfg)
     device = env.unwrapped.device
 
     # Send zero OSC deltas so the robot holds the init joint config.

@@ -1,6 +1,21 @@
 Changelog
 ---------
 
+0.2.1 (2026-12-17)
+~~~~~~~~~~~~~~~~~~
+
+Added
+^^^^^
+
+* Added the SGS point-cloud encoder model with Gaussian actions.
+* Added RGB DAgger (``uwlab_rl.rsl_rl.dagger``): a ResNet18 student distilled from a state-based expert with
+  RSL-RL's distillation runner.
+
+Changed
+^^^^^^^
+
+* Updated to RSL-RL 6.1 from the UW fork.
+
 0.2.0 (2026-09-28)
 ~~~~~~~~~~~~~~~~~~
 

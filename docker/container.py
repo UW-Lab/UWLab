@@ -95,7 +95,7 @@ def main(args: argparse.Namespace):
     if not shutil.which("docker"):
         raise RuntimeError(
             "Docker is not installed! Please check the 'Docker Guide' for instruction: "
-            "https://uw-lab.github.io/UWLab/source/deployment/docker.html"
+            "https://uw-lab.github.io/UWLab/main/source/deployment/index.html"
         )
 
     # creating container interface

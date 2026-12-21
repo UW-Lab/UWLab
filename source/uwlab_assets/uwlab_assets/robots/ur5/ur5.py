@@ -55,20 +55,20 @@ IMPLICIT_UR5.actuators = {
         stiffness=261.8,
         damping=26.18,
         # velocity_limit=3.14,
-        effort_limit={"shoulder.*": 9000, "elbow.*": 9000, "wrist.*": 1680},
+        joint_effort_limit={"shoulder.*": 9000, "elbow.*": 9000, "wrist.*": 1680},
     ),
     "gripper": ImplicitActuatorCfg(
         joint_names_expr=["finger_joint"],
         stiffness=17,
         damping=5,
         # velocity_limit=2.27,
-        effort_limit=165,
+        joint_effort_limit=165,
     ),
     "inner_finger": ImplicitActuatorCfg(
         joint_names_expr=[".*_inner_finger_joint"],
         stiffness=0.2,
         damping=0.02,
         # velocity_limit=5.3,
-        effort_limit=0.5,
+        joint_effort_limit=0.5,
     ),
 }

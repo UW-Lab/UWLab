@@ -1,5 +1,5 @@
 # Copyright (c) 2022-2026, The Isaac Lab Project Developers (https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
-# All rights reserved.
+# All Rights Reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
@@ -91,8 +91,8 @@ def design_scene():
             density=density,
         )
     else:
-        from isaaclab_physx.sim.schemas import PhysxCollisionCfg, PhysxDeformableBodyPropertiesCfg
-        from isaaclab_physx.sim.spawners.materials import PhysxDeformableBodyMaterialCfg
+        from isaaclab_isaacsim.sim.schemas import PhysxCollisionCfg, PhysxDeformableBodyPropertiesCfg
+        from isaaclab_isaacsim.sim.spawners.materials import PhysxDeformableBodyMaterialCfg
 
         deformable_props = PhysxDeformableBodyPropertiesCfg()
         collision_props = [PhysxCollisionCfg(rest_offset=0.0, contact_offset=0.001)]

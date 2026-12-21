@@ -11,11 +11,11 @@ import torch
 from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
-from isaaclab.assets import Articulation
 from isaaclab.managers import CommandTerm
 from isaaclab.utils.math import combine_frame_transforms
 
 if TYPE_CHECKING:
+    from isaaclab.assets import Articulation
     from isaaclab.envs import ManagerBasedRLEnv
 
     from .command_cfg import HandJointCommandCfg
@@ -69,7 +69,7 @@ class HandJointCommand(CommandTerm):
 
     def _update_metrics(self):
         # transform command from base frame to simulation world frame
-        current_joint_pos = self.robot.data.joint_pos[:, self.joint_indices]
+        current_joint_pos = self.robot.data.joint_pos.torch[:, self.joint_indices]
         self.metrics["position_error"] = torch.norm(self.current_joint_goal - current_joint_pos, dim=-1)
 
     def _resample_command(self, env_ids: Sequence[int]):
@@ -108,8 +108,8 @@ class HandJointCommand(CommandTerm):
         writ_pose_command: CommandTerm = self.env.command_manager.get_term(self.cfg.wrist_pose_term)
         pose_command_b = writ_pose_command.command
         pos_command_w, quat_command_w = combine_frame_transforms(
-            self.robot.data.root_pos_w,
-            self.robot.data.root_quat_w,
+            self.robot.data.root_pos_w.torch,
+            self.robot.data.root_quat_w.torch,
             pose_command_b[:, :3],
             pose_command_b[:, 3:],
         )

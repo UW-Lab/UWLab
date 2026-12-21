@@ -15,7 +15,6 @@ from collections.abc import Sequence
 from prettytable import PrettyTable
 from typing import TYPE_CHECKING
 
-import omni.kit.app
 from isaaclab.managers.manager_base import ManagerBase, ManagerTermBase
 
 from .manager_term_cfg import DataTermCfg
@@ -97,6 +96,8 @@ class DataTerm(ManagerTermBase):
         if debug_vis:
             # create a subscriber for the post update event if it doesn't exist
             if self._debug_vis_handle is None:
+                import omni.kit.app
+
                 app_interface = omni.kit.app.get_app_interface()
                 self._debug_vis_handle = app_interface.get_post_update_event_stream().create_subscription_to_pop(
                     lambda event, obj=weakref.proxy(self): obj._debug_vis_callback(event)

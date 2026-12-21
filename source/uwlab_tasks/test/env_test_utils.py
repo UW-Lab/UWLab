@@ -59,6 +59,10 @@ def setup_environment(
         if "PegInsert" in task_spec.id:
             continue
 
+        # skip the RGB DAgger tasks: their OVRTX renderer cannot load in a process that has launched Kit
+        if "RGBDAgger" in task_spec.id:
+            continue
+
         # filter Play environments, if needed
         if not include_play and task_spec.id.endswith("Play-v0"):
             continue
@@ -199,6 +203,10 @@ def _check_random_actions(
     try:
         # parse config
         env_cfg = parse_env_cfg(task_name, device=device, num_envs=num_envs)
+        # NIST tasks fill a bank of reset states before the first step; a small one lets a single environment start
+        reset_positioning = getattr(getattr(env_cfg, "events", None), "reset_positioning", None)
+        if reset_positioning is not None:
+            reset_positioning.params["buffer_size"] = 64
         # set config args
         env_cfg.sim.create_stage_in_memory = create_stage_in_memory
         if disable_clone_in_fabric:

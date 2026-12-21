@@ -6,7 +6,7 @@
 from dataclasses import MISSING
 
 from isaaclab.utils import configclass
-from isaaclab_rl.rsl_rl import RslRlMLPModelCfg, RslRlPpoActorCriticCfg, RslRlPpoAlgorithmCfg  # noqa: F401
+from isaaclab_rl.rsl_rl import RslRlMLPModelCfg, RslRlPpoAlgorithmCfg  # noqa: F401
 
 
 @configclass
@@ -54,14 +54,6 @@ class OffPolicyAlgorithmCfg:
 
     behavior_cloning_cfg: BehaviorCloningCfg | None = None
     """The configuration for the offline behavior cloning(dagger)."""
-
-
-# Must stay an alias, not a subclass: isaaclab_rl's `policy` -> `actor`/`critic` shim
-# dispatches on `type(cfg.policy) is RslRlPpoActorCriticCfg`, so a subclass falls through
-# every branch and leaves `actor` MISSING (surfacing as `KeyError: 'class_name'` in
-# PPO.construct_algorithm). See isaaclab_rl/rsl_rl/utils.py.
-RslRlFancyActorCriticCfg = RslRlPpoActorCriticCfg
-"""Alias of :class:`RslRlPpoActorCriticCfg`; see the note above."""
 
 
 @configclass

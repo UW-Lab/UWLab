@@ -82,19 +82,22 @@ class UniformPolarPose2dCommand(CommandTerm):
 
     def _update_metrics(self):
         # logs data
-        self.metrics["error_pos_2d"] = torch.norm(self.pos_command_w[:, :2] - self.robot.data.root_pos_w[:, :2], dim=1)
-        self.metrics["error_heading"] = torch.abs(wrap_to_pi(self.heading_command_w - self.robot.data.heading_w))
+        self.metrics["error_pos_2d"] = torch.norm(
+            self.pos_command_w[:, :2] - self.robot.data.root_pos_w.torch[:, :2], dim=1
+        )
+        self.metrics["error_heading"] = torch.abs(wrap_to_pi(self.heading_command_w - self.robot.data.heading_w.torch))
 
     def _resample_command(self, env_ids: Sequence[int]):
         # obtain env origins for the environments
-        self.pos_command_w[env_ids] = self.robot.data.root_state_w[env_ids, :3]
+        num_envs = len(range(self.num_envs)[env_ids]) if isinstance(env_ids, slice) else len(env_ids)
+        self.pos_command_w[env_ids] = self.robot.data.root_state_w.torch[env_ids, :3]
         # offset the position command by the current root position
         r = (
-            torch.rand(len(env_ids), device=self.device)
+            torch.rand(num_envs, device=self.device)
             * (self.cfg.ranges.distance_range[1] - self.cfg.ranges.distance_range[0])
             + self.cfg.ranges.distance_range[0]
         )
-        angle = torch.rand(len(env_ids), device=self.device) * 2 * torch.pi
+        angle = torch.rand(num_envs, device=self.device) * 2 * torch.pi
         self.total_distance[env_ids] = r
         # set the position command x and y values
         self.pos_command_w[env_ids, 0] += r * torch.cos(angle)
@@ -102,14 +105,16 @@ class UniformPolarPose2dCommand(CommandTerm):
 
         if self.cfg.simple_heading:
             # set heading command to point towards target
-            target_vec = self.pos_command_w[env_ids] - self.robot.data.root_pos_w[env_ids]
+            target_vec = self.pos_command_w[env_ids] - self.robot.data.root_pos_w.torch[env_ids]
             target_direction = torch.atan2(target_vec[:, 1], target_vec[:, 0])
             flipped_target_direction = wrap_to_pi(target_direction + torch.pi)
 
             # compute errors to find the closest direction to the current heading
             # this is done to avoid the discontinuity at the -pi/pi boundary
-            curr_to_target = wrap_to_pi(target_direction - self.robot.data.heading_w[env_ids]).abs()
-            curr_to_flipped_target = wrap_to_pi(flipped_target_direction - self.robot.data.heading_w[env_ids]).abs()
+            curr_to_target = wrap_to_pi(target_direction - self.robot.data.heading_w.torch[env_ids]).abs()
+            curr_to_flipped_target = wrap_to_pi(
+                flipped_target_direction - self.robot.data.heading_w.torch[env_ids]
+            ).abs()
 
             # set the heading command to the closest direction
             self.heading_command_w[env_ids] = torch.where(
@@ -119,14 +124,14 @@ class UniformPolarPose2dCommand(CommandTerm):
             )
         else:
             # random heading command
-            r = torch.empty(len(env_ids), device=self.device)
+            r = torch.empty(num_envs, device=self.device)
             self.heading_command_w[env_ids] = r.uniform_(*self.cfg.ranges.heading)
 
     def _update_command(self):
         """Re-target the position command to the current root state."""
-        target_vec = self.pos_command_w - self.robot.data.root_pos_w[:, :3]
-        self.pos_command_b[:] = quat_apply_inverse(yaw_quat(self.robot.data.root_quat_w), target_vec)
-        self.heading_command_b[:] = wrap_to_pi(self.heading_command_w - self.robot.data.heading_w)
+        target_vec = self.pos_command_w - self.robot.data.root_pos_w.torch[:, :3]
+        self.pos_command_b[:] = quat_apply_inverse(yaw_quat(self.robot.data.root_quat_w.torch), target_vec)
+        self.heading_command_b[:] = wrap_to_pi(self.heading_command_w - self.robot.data.heading_w.torch)
 
     def _set_debug_vis_impl(self, debug_vis: bool):
         # create markers if necessary for the first tome
@@ -155,6 +160,6 @@ class UniformPolarPose2dCommand(CommandTerm):
             ),
         )
         self.current_pose_visualizer.visualize(
-            translations=self.robot.data.root_pos_w,
-            orientations=self.robot.data.root_quat_w,
+            translations=self.robot.data.root_pos_w.torch,
+            orientations=self.robot.data.root_quat_w.torch,
         )

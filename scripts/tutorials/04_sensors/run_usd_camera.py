@@ -1,5 +1,5 @@
 # Copyright (c) 2022-2026, The Isaac Lab Project Developers (https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
-# All rights reserved.
+# All Rights Reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 
@@ -67,7 +67,7 @@ import random
 
 import numpy as np
 import torch
-from isaaclab_physx.renderers import IsaacRtxRendererCfg
+from isaaclab_isaacsim.renderers import IsaacRtxRendererCfg
 
 import omni.replicator.core as rep
 

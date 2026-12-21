@@ -7,27 +7,23 @@
 
 from __future__ import annotations
 
-"""Launch Isaac Sim Simulator first."""
-
 import argparse
 import os
 import torch
 from tqdm import tqdm
 from typing import cast
 
-from isaaclab.app import AppLauncher
+from isaaclab.app import add_launcher_args, launch_simulation
 
 # add argparse arguments
 parser = argparse.ArgumentParser(description="Record reset states for object pairs.")
 parser.add_argument("--num_envs", type=int, default=1, help="Number of environments to simulate.")
-parser.add_argument(
-    "--task", type=str, default="OmniReset-UR5eRobotiq2f85-ObjectAnywhereEEAnywhere-v0", help="Name of the task."
-)
+parser.add_argument("--task", type=str, default="UW-UR7e-ObjectAnywhereEEAnywhere-v0", help="Name of the task.")
 parser.add_argument(
     "--dataset_dir",
     type=str,
-    default="./Datasets/OmniReset_isaaclab3/",
-    help="Root Datasets/OmniReset_isaaclab3/ directory.",
+    default="./Datasets/OmniReset/",
+    help="Root Datasets/OmniReset/ directory.",
 )
 parser.add_argument(
     "--reset_type",
@@ -39,14 +35,8 @@ parser.add_argument(
     "--num_reset_states", type=int, default=100, help="Number of reset states to record. Set to 0 for infinite."
 )
 
-AppLauncher.add_app_launcher_args(parser)
+add_launcher_args(parser)
 args_cli, remaining_args = parser.parse_known_args()
-
-# Launch omniverse app
-app_launcher = AppLauncher(args_cli)
-simulation_app = app_launcher.app
-
-"""Rest everything else."""
 
 import gymnasium as gym
 import time
@@ -61,8 +51,6 @@ import uwlab_tasks  # noqa: F401
 import uwlab_tasks.manager_based.manipulation.omnireset.mdp as task_mdp
 from uwlab_tasks.utils.hydra import hydra_task_compose
 
-torch.backends.cuda.matmul.allow_tf32 = True
-torch.backends.cudnn.allow_tf32 = True
 torch.backends.cudnn.deterministic = False
 torch.backends.cudnn.benchmark = False
 
@@ -116,67 +104,68 @@ def main(env_cfg, agent_cfg) -> None:
     env_cfg.recorders.dataset_export_mode = DatasetExportMode.EXPORT_SUCCEEDED_ONLY
     env_cfg.recorders.dataset_file_handler_class_type = TorchDatasetFileHandler
 
-    # create environment
-    env = cast(ManagerBasedRLEnv, gym.make(args_cli.task, cfg=env_cfg)).unwrapped
-    env.reset()
+    with launch_simulation(env_cfg, args_cli):
+        # create environment
+        env = cast(ManagerBasedRLEnv, gym.make(args_cli.task, cfg=env_cfg)).unwrapped
+        env.reset()
 
-    # Run reset state sampling
-    num_reset_conditions_evaluated = 0
-    current_successful_reset_conditions = 0
-    actions = torch.zeros(env.action_space.shape, device=env.device, dtype=torch.float32)
-    if "ObjectAnywhereEEGrasped" in args_cli.task or "ObjectRestingEEGrasped" in args_cli.task:
-        actions[:, -1] = -1.0
-    else:
-        actions[:, -1] = (
-            torch.randint(0, 2, (env.num_envs,), device=env.device, dtype=torch.float32) * 2 - 1
-        )  # Randomly choose between -1 and 1
+        # Run reset state sampling
+        num_reset_conditions_evaluated = 0
+        current_successful_reset_conditions = 0
+        actions = torch.zeros(env.action_space.shape, device=env.device, dtype=torch.float32)
+        grasped = "EEGrasped" in args_cli.task
+        if grasped:
+            # Close on the object, unless it is pushed with an open gripper.
+            pushed = getattr(env.event_manager.get_term_cfg("reset_end_effector_pose").func, "push", False)
+            actions[:, -1] = 1.0 if pushed else -1.0
+        else:
+            actions[:, -1] = (
+                torch.randint(0, 2, (env.num_envs,), device=env.device, dtype=torch.float32) * 2 - 1
+            )  # Randomly choose between -1 and 1
 
-    # Create progress bar
-    pbar = tqdm(total=args_cli.num_reset_states, desc="Successful reset states", unit="reset states")
+        # Create progress bar
+        pbar = tqdm(total=args_cli.num_reset_states, desc="Successful reset states", unit="reset states")
 
-    start_time = time.time()
+        start_time = time.time()
 
-    while current_successful_reset_conditions < args_cli.num_reset_states:
-        # Step environment (this will evaluate grasps in parallel across environments)
-        _, _, terminated, truncated, _ = env.step(actions)
-        dones = terminated | truncated
-        done_idx = torch.where(dones)[0]
+        while current_successful_reset_conditions < args_cli.num_reset_states:
+            # Step environment (this will evaluate grasps in parallel across environments)
+            _, _, terminated, truncated, _ = env.step(actions)
+            dones = terminated | truncated
+            done_idx = torch.where(dones)[0]
 
-        # Reset actions for environments that are done
-        if done_idx.numel() > 0 and not (
-            "ObjectAnywhereEEGrasped" in args_cli.task or "ObjectRestingEEGrasped" in args_cli.task
-        ):
-            actions[done_idx, -1] = (
-                torch.randint(0, 2, (done_idx.numel(),), device=env.device, dtype=torch.float32) * 2 - 1
-            )
+            # Reset actions for environments that are done
+            if done_idx.numel() > 0 and not grasped:
+                actions[done_idx, -1] = (
+                    torch.randint(0, 2, (done_idx.numel(),), device=env.device, dtype=torch.float32) * 2 - 1
+                )
 
-        # Update progress based on successful reset conditions
-        new_successful_count = env.recorder_manager.exported_successful_episode_count
-        if new_successful_count > current_successful_reset_conditions:
-            increment = new_successful_count - current_successful_reset_conditions
-            current_successful_reset_conditions = new_successful_count
-            pbar.update(increment)
+            # Update progress based on successful reset conditions
+            new_successful_count = env.recorder_manager.exported_successful_episode_count
+            if new_successful_count > current_successful_reset_conditions:
+                increment = new_successful_count - current_successful_reset_conditions
+                current_successful_reset_conditions = new_successful_count
+                pbar.update(increment)
 
-        # Count total reset conditions evaluated (sum across all environments)
-        num_reset_conditions_evaluated += dones.sum().item()
+            # Count total reset conditions evaluated (sum across all environments)
+            num_reset_conditions_evaluated += dones.sum().item()
 
-        if env.sim.is_stopped():
-            break
+            if env.sim.is_stopped():
+                break
 
-    pbar.close()
+        pbar.close()
 
-    # Get final statistics
-    final_successful_reset_conditions = env.recorder_manager.exported_successful_episode_count
-    print("Reset state recording complete!")
-    print(f"Total reset conditions evaluated: {num_reset_conditions_evaluated}")
-    print(f"Successful reset conditions: {final_successful_reset_conditions}")
-    if num_reset_conditions_evaluated > 0:
-        print(f"Success rate: {final_successful_reset_conditions / num_reset_conditions_evaluated:.2%}")
-        print(f"Time taken: {(time.time() - start_time) / 60:.2f} minutes")
+        # Get final statistics
+        final_successful_reset_conditions = env.recorder_manager.exported_successful_episode_count
+        print("Reset state recording complete!")
+        print(f"Total reset conditions evaluated: {num_reset_conditions_evaluated}")
+        print(f"Successful reset conditions: {final_successful_reset_conditions}")
+        if num_reset_conditions_evaluated > 0:
+            print(f"Success rate: {final_successful_reset_conditions / num_reset_conditions_evaluated:.2%}")
+            print(f"Time taken: {(time.time() - start_time) / 60:.2f} minutes")
 
-    env.close()
+        env.close()
 
 
 if __name__ == "__main__":
     main()
-    simulation_app.close()
