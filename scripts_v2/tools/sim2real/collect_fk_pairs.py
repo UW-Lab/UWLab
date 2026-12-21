@@ -56,11 +56,12 @@ import uwlab_tasks  # noqa: F401, E402
 from uwlab_tasks.manager_based.manipulation.omnireset import mdp as task_mdp  # noqa: E402
 from uwlab_tasks.manager_based.manipulation.omnireset.config.ur7e_robotiq_2f85.sysid_cfg import (  # noqa: E402
     SysidEnvCfg,
+    SysidEventsCfg,
 )
 
 
 @configclass
-class FkPairsEventCfg:
+class FkPairsEventCfg(SysidEventsCfg):
     """Reset events: IK-based EE workspace randomization matching training."""
 
     reset_everything = EventTerm(

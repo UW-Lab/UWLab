@@ -54,27 +54,17 @@ from uwlab_tasks.manager_based.manipulation.omnireset.mdp.utils import settle_ro
 # ============================================================================
 
 
-def apply_params(robot, params, arm_joint_ids, num_joints, device):
+def apply_params(robot, params, arm_joint_ids, device):
     """Apply 25-element param vector (single env) to robot."""
-    N = 1
-    env_ids = torch.arange(N, device=device)
+    env_ids = torch.arange(1, device=device)
     p = torch.tensor(params, device=device, dtype=torch.float32).unsqueeze(0)
 
-    armature_full = torch.zeros(N, num_joints, device=device)
-    static_friction_full = torch.zeros(N, num_joints, device=device)
-    dynamic_friction_full = torch.zeros(N, num_joints, device=device)
-    viscous_friction_full = torch.zeros(N, num_joints, device=device)
-    armature_full[:, arm_joint_ids] = p[:, 0:6]
-    static_fric = p[:, 6:12]
-    dynamic_ratio = p[:, 12:18]
-    static_friction_full[:, arm_joint_ids] = static_fric
-    dynamic_friction_full[:, arm_joint_ids] = dynamic_ratio * static_fric
-    viscous_friction_full[:, arm_joint_ids] = p[:, 18:24]
-    robot.write_joint_armature_to_sim(armature_full, env_ids=env_ids)
-    robot.write_joint_friction_coefficient_to_sim(
-        static_friction_full,
-        joint_dynamic_friction_coeff=dynamic_friction_full,
-        joint_viscous_friction_coeff=viscous_friction_full,
+    robot.write_joint_armature_to_sim(p[:, 0:6], joint_ids=arm_joint_ids, env_ids=env_ids)
+    # Newton has one Coulomb term: the sliding torque (static times dynamic ratio).
+    robot.write_joint_friction_coefficient_to_sim_index(
+        joint_friction_coeff=p[:, 12:18] * p[:, 6:12],
+        joint_viscous_friction_coeff=p[:, 18:24],
+        joint_ids=arm_joint_ids,
         env_ids=env_ids,
     )
 
@@ -93,6 +83,7 @@ def apply_params(robot, params, arm_joint_ids, num_joints, device):
 
 def closed_loop_replay(
     env,
+    params,
     wp_step_indices,
     wp_target_pos,
     wp_target_quat,
@@ -116,6 +107,8 @@ def closed_loop_replay(
     default_joint_pos[:, arm_joint_ids] = initial_joint_pos.unsqueeze(0)
     default_joint_vel[:] = 0.0
     env.reset()
+    # After the reset, which redraws the actuator's delay.
+    apply_params(robot, params, arm_joint_ids, device)
     settle_robot(robot, sim, default_joint_pos, default_joint_vel, arm_joint_ids, sim_dt, headless=headless)
 
     sim_positions, sim_velocities, sim_ee_positions = [], [], []
@@ -301,20 +294,15 @@ def main():
 
     unwrapped = env.unwrapped
     robot: Articulation = unwrapped.scene["robot"]
-    device = unwrapped.device
     arm_joint_ids = robot.find_joints(ARM_JOINT_NAMES)[0]
     ee_frame_idx = robot.find_bodies(EE_BODY_NAME)[0][0]
-    num_joints = robot.num_joints
     sim_dt = env_cfg.sim.dt
-
-    # Apply best params
-    print(f"\nApplying best params (delay={delay})...")
-    apply_params(robot, best_params, arm_joint_ids, num_joints, device)
 
     # Run closed-loop replay
     print(f"\nRunning closed-loop replay ({T_steps} steps)...")
     result = closed_loop_replay(
         env,
+        best_params,
         wp_step_indices,
         wp_target_pos,
         wp_target_quat,
@@ -323,7 +311,6 @@ def main():
         ee_frame_idx,
         sim_dt,
         T_steps,
-        headless=not app_launcher.has_gui(),
     )
 
     sim_joints = result["joint_positions"]

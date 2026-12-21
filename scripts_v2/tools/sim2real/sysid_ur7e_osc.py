@@ -6,8 +6,8 @@
 """
 System Identification for UR7e using CMA-ES (Closed-Loop Replay).
 
-Uses the manager-based env (UW-UR7e-Sysid-v0) so the same
-RelCartesianOSCAction as RL is used — no duplicate OSC. PACE-style integration.
+Uses the manager-based env (UW-UR7e-Sysid-v0): the training robot and
+RelCartesianOSCAction on Newton. PACE-style integration.
 
 Parameters (25 total): armature*6, static_friction*6, dynamic_ratio*6,
   viscous_friction*6, motor_delay*1.
@@ -119,26 +119,16 @@ def build_bounds(args):
     return bounds
 
 
-def apply_params_to_envs(robot, params_tensor, arm_joint_ids, num_joints, device):
-    """Apply 25 params to all envs (joint dynamics + per-env motor delay)."""
-    N = params_tensor.shape[0]
-    env_ids = torch.arange(N, device=device)
-
-    armature_full = torch.zeros(N, num_joints, device=device)
-    static_friction_full = torch.zeros(N, num_joints, device=device)
-    dynamic_friction_full = torch.zeros(N, num_joints, device=device)
-    viscous_friction_full = torch.zeros(N, num_joints, device=device)
-    armature_full[:, arm_joint_ids] = params_tensor[:, 0:6]
+def apply_params_to_envs(robot, params_tensor, arm_joint_ids, device):
+    """Apply 25 params to all envs (joint dynamics + per-env motor delay), as training does."""
+    env_ids = torch.arange(params_tensor.shape[0], device=device)
     static_fric = params_tensor[:, 6:12]
-    dynamic_ratio = params_tensor[:, 12:18]
-    static_friction_full[:, arm_joint_ids] = static_fric
-    dynamic_friction_full[:, arm_joint_ids] = dynamic_ratio * static_fric
-    viscous_friction_full[:, arm_joint_ids] = params_tensor[:, 18:24]
-    robot.write_joint_armature_to_sim(armature_full, env_ids=env_ids)
-    robot.write_joint_friction_coefficient_to_sim(
-        static_friction_full,
-        joint_dynamic_friction_coeff=dynamic_friction_full,
-        joint_viscous_friction_coeff=viscous_friction_full,
+    robot.write_joint_armature_to_sim(params_tensor[:, 0:6], joint_ids=arm_joint_ids, env_ids=env_ids)
+    # Newton has one Coulomb term: the sliding torque (static times dynamic ratio).
+    robot.write_joint_friction_coefficient_to_sim_index(
+        joint_friction_coeff=params_tensor[:, 12:18] * static_fric,
+        joint_viscous_friction_coeff=params_tensor[:, 18:24],
+        joint_ids=arm_joint_ids,
         env_ids=env_ids,
     )
 
@@ -231,7 +221,6 @@ def main():
     device = unwrapped.device
     arm_joint_ids = robot.find_joints(ARM_JOINT_NAMES)[0]
     ee_frame_idx = robot.find_bodies(EE_BODY_NAME)[0][0]
-    num_joints = robot.num_joints
     sim_dt = env_cfg.sim.dt
     action_dim = unwrapped.action_manager.total_action_dim  # 7 (arm 6 + gripper 1)
 
@@ -264,9 +253,9 @@ def main():
 
         params_np = cmaes.ask()
         params_tensor = torch.tensor(params_np, device=device, dtype=torch.float32)
-        apply_params_to_envs(robot, params_tensor, arm_joint_ids, num_joints, device)
-
         env.reset()
+        # After the reset, which redraws each actuator's delay.
+        apply_params_to_envs(robot, params_tensor, arm_joint_ids, device)
         settle_robot(robot, sim, default_joint_pos, default_joint_vel, arm_joint_ids, sim_dt, headless=True)
 
         scores = torch.zeros(N, device=device)

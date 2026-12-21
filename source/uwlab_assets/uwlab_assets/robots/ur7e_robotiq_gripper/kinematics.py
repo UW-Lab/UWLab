@@ -50,12 +50,12 @@ def _load_calibration(usd_path: str | None = None) -> dict[str, torch.Tensor]:
     """Download (once per asset) and parse calibrated kinematics from the robot metadata.
 
     Args:
-        usd_path: Robot USD whose directory holds ``metadata.yaml``. Defaults to the OmniReset UR7e asset.
+        usd_path: Robot USD whose directory holds ``metadata.yaml``. Defaults to the training UR7e asset.
     """
     if usd_path is None:
-        from .ur7e_robotiq_2f85_gripper import UR7E_ARTICULATION
+        from uwlab_assets.robots.ur7e import UR7E_ROBOTIQ_2F85_USD
 
-        usd_path = UR7E_ARTICULATION.spawn.usd_path
+        usd_path = UR7E_ROBOTIQ_2F85_USD
     usd_dir = os.path.dirname(usd_path)
     meta_path = os.path.join(usd_dir, "metadata.yaml")
     local = retrieve_file_path(meta_path, download_dir=tempfile.gettempdir())
