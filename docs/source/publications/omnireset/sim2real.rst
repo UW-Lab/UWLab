@@ -30,12 +30,13 @@ Robot Setup
 Installing Diffusion Policy
 ----------------------------
 
-The real UR7e is controlled from the `diffusion_policy <https://github.com/WEIRDLabUW/diffusion_policy/tree/omnireset>`_ repo (``omnireset`` branch), which has its own conda environment (``robodiff_real``). It is independent of UWLab, so clone it anywhere on the robot machine. On Ubuntu, install the RealSense SDK dependencies first if you will use cameras; see the `Diffusion Policy README <https://github.com/WEIRDLabUW/diffusion_policy/tree/omnireset>`_.
+The real UR7e is controlled from the `diffusion_policy <https://github.com/UW-Lab/diffusion_policy/tree/2f0bea3fb40bb9b60b38a3193be75835de3868b3>`_ repo (commit ``2f0bea3``), which has its own conda environment (``robodiff_real``). It is independent of UWLab, so clone it anywhere on the robot machine. On Ubuntu, install the RealSense SDK dependencies first if you will use cameras; see the `Diffusion Policy README <https://github.com/UW-Lab/diffusion_policy/tree/2f0bea3fb40bb9b60b38a3193be75835de3868b3>`_.
 
 .. code:: bash
 
-   git clone -b omnireset https://github.com/WEIRDLabUW/diffusion_policy.git
+   git clone https://github.com/UW-Lab/diffusion_policy.git
    cd diffusion_policy
+   git checkout 2f0bea3fb40bb9b60b38a3193be75835de3868b3
    mamba env create -f conda_environment_real.yaml   # or: conda env create -f conda_environment_real.yaml
    conda activate robodiff_real
    python -m pip install -e .
@@ -243,7 +244,7 @@ Virtual cameras in simulation must match your real camera poses and intrinsics s
 
 Calibrate the side and wrist cameras one at a time. For each camera: (a) run ArUco calibration and capture a reference RGB on the real robot, (b) convert extrinsics, (c) interactively align the sim camera to the real image, then (d) paste the result into the config. **Unplug the other camera** while calibrating one.
 
-Real-world scripts live in the `diffusion_policy <https://github.com/WEIRDLabUW/diffusion_policy/tree/omnireset>`_ repo (``omnireset`` branch) under ``scripts/sim2real/``. The interactive alignment tool lives in UWLab.
+Real-world scripts live in the `diffusion_policy <https://github.com/UW-Lab/diffusion_policy/tree/2f0bea3fb40bb9b60b38a3193be75835de3868b3>`_ repo (commit ``2f0bea3``) under ``scripts/sim2real/``. The interactive alignment tool lives in UWLab.
 
 .. tab-set::
 

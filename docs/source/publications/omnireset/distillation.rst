@@ -120,7 +120,7 @@ After training a vision policy (or using a published checkpoint above):
 
 1. Ensure your cameras are physically mounted to match the calibrated poses (see :ref:`camera-calibration-section` in the Sim2Real guide).
 2. Run the play command above. It exports the policy to ``exported/policy.pt`` next to the checkpoint (``play.py`` prints the checkpoint's path). Copy that file to the real-robot machine.
-3. Run the evaluation script from the `diffusion_policy <https://github.com/WEIRDLabUW/diffusion_policy/tree/omnireset>`_ repo, in its ``robodiff_real`` environment (see :ref:`Installing Diffusion Policy <installing-diffusion-policy>`):
+3. Run the evaluation script from the `diffusion_policy <https://github.com/UW-Lab/diffusion_policy/tree/2f0bea3fb40bb9b60b38a3193be75835de3868b3>`_ repo, in its ``robodiff_real`` environment (see :ref:`Installing Diffusion Policy <installing-diffusion-policy>`):
 
 .. code:: bash
 
