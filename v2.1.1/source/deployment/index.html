@@ -1,0 +1,873 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
+
+    <title>Docker Containers &#8212; UW Lab Documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+    <link rel="stylesheet" href="../../_static/styles/sphinx-book-theme.css?digest=14f4ca6b54d191a8c7657f6c759bf11a5fb86285" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/twemoji.css" />
+    <link rel="stylesheet" type="text/css" href="/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/sphinxcontrib/icon/node_modules/@fortawesome/fontawesome-free/css/all.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=5e818d01" />
+    <link rel="stylesheet" type="text/css" href="../../_static/environment-browser.css?v=29b28216" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.4cbf315f70debaebd550c87a6162cf0f.min.css" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/sphinx_highlight.js"></script>
+    <script src="https://unpkg.com/twemoji@latest/dist/twemoji.min.js"></script>
+    <script src="../../_static/twemoji.js"></script>
+    <script src="/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/sphinxcontrib/icon/node_modules/@fortawesome/fontawesome-free/js/all.min.js"></script>
+    <script src="../../_static/clipboard.min.js"></script>
+    <script src="../../_static/copybutton.js"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
+    <script src="../../_static/uw-tasks.js?v=b7b52dc0"></script>
+    <script src="../../_static/environment-browser.js?v=7971c98a"></script>
+    <script src="../../_static/design-tabs.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'source/deployment/index';</script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Cluster Guide" href="cluster.html" />
+    <link rel="prev" title="Parental Guidance(PG1)" href="../publications/pg1.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.1.1" />
+    <meta name="docbuild:last-update" content="Dec 26, 2026"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/UW-logo-white.png" class="logo__image only-light" alt=""/>
+    <img src="../../_static/UW-logo-black.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">UW Lab Documentation</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<nav class="bd-links bd-docs-nav">
+    <div class="bd-toc-item navbar-nav">
+      <ul class="nav bd-sidenav">
+        <li class="toctree-l1 has-children" style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
+          <div  style ="text-align:center;">
+            <label for="version-select" style="font-weight: bold; display: block;">Version</label>
+          </div>
+          <select id="version-select" class="version-dropdown" style="margin: 0 auto; display: block;" onchange="location = this.value;">
+            <option value="../../../main/source/deployment/index.html" >main</option>
+            <option value="../../../isaaclab2/source/deployment/index.html" >isaaclab2</option>
+            <option value="index.html" selected>v2.1.1</option>
+            <option value="../../../v2.1.0/source/deployment/index.html" >v2.1.0</option>
+            <option value="../../../v2.0.0/source/deployment/index.html" >v2.0.0</option>
+            <option value="../../../v1.3.1/source/deployment/index.html" >v1.3.1</option>
+            <option value="../../../v1.3.0/source/deployment/index.html" >v1.3.0</option>
+            <option value="../../../v1.2.0/source/deployment/index.html" >v1.2.0</option>
+            <option value="../../../v1.1.0/source/deployment/index.html" >v1.1.0</option>
+            <option value="../../../v1.0.0/index.html" >v1.0.0</option>
+          </select>
+        </li>
+      </ul>
+    </div>
+</nav>
+</div>
+        <div class="sidebar-primary-item"><ul class="navbar-icon-links"
+    aria-label="Quick Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/uw-lab/UWLab" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://developer.nvidia.com/isaac-sim" title="Isaac Sim" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://img.shields.io/badge/IsaacSim-6.3.0-silver.svg" class="icon-link-image" alt="Isaac Sim"/></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://img.shields.io/github/stars/uw-lab/UWLab?color=fedcba" title="Stars" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="https://img.shields.io/github/stars/uw-lab/UWLab?color=fedcba" class="icon-link-image" alt="Stars"/></a>
+        </li>
+</ul></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../setup/installation/index.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/environments.html">Environments</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Publications</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../publications/omnireset/index.html">OmniReset</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../publications/omnireset/new_task.html">Create a New Task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../publications/omnireset/rl_training.html">Train RL Policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../publications/omnireset/sim2real.html">Sim2Real: System Identification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../publications/omnireset/distillation.html">RGB DAgger and Deployment</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../publications/sgs/index.html">Success-Guided Sampling (SGS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../publications/pg1.html">Parental Guidance(PG1)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Deployment</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Docker Containers</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="cluster.html">Cluster Guide</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Developer Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../overview/developer-guide/index.html">Developer’s Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../overview/developer-guide/vs_code.html">Setting up Visual Studio Code</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../overview/developer-guide/repo_structure.html">Repository organization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview/developer-guide/development.html">Extension Development</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../refs/license.html">License</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Project Links</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://github.com/UW-Lab/UWLab">UW Lab</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/isaac-sim/IsaacLab">Isaac Lab</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://isaac-sim.github.io/IsaacLab/main/index.html">Isaac Lab Documentation</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://docs.isaacsim.omniverse.nvidia.com/latest/index.html">NVIDIA Isaac Sim</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/newton-physics/newton">Newton</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/uw-lab/UWLab" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/uw-lab/UWLab/edit/main/docs/source/deployment/index.rst" target="_blank"
+   class="btn btn-sm btn-source-edit-button dropdown-item"
+   title="Suggest edit"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-pencil-alt"></i>
+  </span>
+<span class="btn__text-container">Suggest edit</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/uw-lab/UWLab/issues/new?title=Issue%20on%20page%20%2Fsource/deployment/index.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/source/deployment/index.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Docker Containers</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#container-profiles">Container profiles</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-run-and-retrieve-results">Start, run and retrieve results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#container-py-command-reference">container.py command reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#volumes">Volumes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#display-forwarding-with-x11">Display forwarding with X11</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-interpreter">Python interpreter</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="docker-containers">
+<span id="deployment-docker"></span><span id="container-deployment"></span><h1>Docker Containers<a class="headerlink" href="#docker-containers" title="Permalink to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">docker/container.py</span></code> builds and runs UW Lab in a container. It wraps <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span></code>, so that you
+name a profile and the script picks the matching Dockerfile, environment files and volume mounts. The
+image it builds is also what <a class="reference internal" href="cluster.html"><span class="doc">Cluster Guide</span></a> converts to an Apptainer image.</p>
+<p>Clone UW Lab before running the commands below:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/uw-lab/UWLab.git
+<span class="nb">cd</span><span class="w"> </span>UWLab
+</pre></div>
+</div>
+<div class="admonition caution">
+<p class="admonition-title">Caution</p>
+<p>The image is built on the Isaac Sim Docker image. By running the container you agree to the
+<a class="reference external" href="https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-software-license-agreement">NVIDIA Software License Agreement</a>. If you do not agree to the EULA, do not run it.</p>
+</div>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Permalink to this heading">#</a></h2>
+<p>Install <a class="reference external" href="https://docs.docker.com/engine/install/">Docker Engine</a>, <a class="reference external" href="https://docs.docker.com/compose/install/linux/#install-using-the-repository">Docker Compose</a> and the <a class="reference external" href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html">NVIDIA Container Toolkit</a>, and follow Docker’s
+<a class="reference external" href="https://docs.docker.com/engine/install/linux-postinstall/">post-installation steps</a> so that it runs without <code class="docutils literal notranslate"><span class="pre">sudo</span></code>. Use Docker Engine 26.0.0 and Docker Compose
+2.25.0 or newer. The Isaac Sim documentation on <a class="reference external" href="https://docs.isaacsim.omniverse.nvidia.com/latest/installation/install_container.html">container installation</a> covers the same prerequisites
+in more detail.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Due to limitations with <a class="reference external" href="https://snapcraft.io/docs/home-outside-home">snap</a>, keep the UW Lab
+directory under the <code class="docutils literal notranslate"><span class="pre">/home</span></code> directory tree when using Docker.</p>
+</div>
+</section>
+<section id="container-profiles">
+<h2>Container profiles<a class="headerlink" href="#container-profiles" title="Permalink to this heading">#</a></h2>
+<p>A profile is a Docker Compose profile. Naming one selects a matched set: one service, one Dockerfile, one
+set of environment files and one image name.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 12.0%" />
+<col style="width: 18.0%" />
+<col style="width: 22.0%" />
+<col style="width: 24.0%" />
+<col style="width: 24.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Profile</p></th>
+<th class="head"><p>Compose service</p></th>
+<th class="head"><p>Dockerfile</p></th>
+<th class="head"><p>Environment files</p></th>
+<th class="head"><p>Built on top of</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">base</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uw-lab-base</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Dockerfile.base</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.env.base</span></code></p></td>
+<td><p>the Isaac Sim 6.3 image</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ros2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uw-lab-ros2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Dockerfile.ros2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.env.base</span></code>, <code class="docutils literal notranslate"><span class="pre">.env.ros2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uw-lab-base</span></code>, plus ROS 2 Jazzy</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every command below takes the profile as its first positional argument and defaults to <code class="docutils literal notranslate"><span class="pre">base</span></code>. The
+image and the container are both named <code class="docutils literal notranslate"><span class="pre">uw-lab-&lt;profile&gt;</span></code>. Pass <code class="docutils literal notranslate"><span class="pre">--suffix</span></code> to append a name suffix
+(<code class="docutils literal notranslate"><span class="pre">uw-lab-base-custom</span></code>) when you want several variants of one profile side by side; do not use it with
+cluster deployments.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">ros2</span></code> profile installs the apt package named by <code class="docutils literal notranslate"><span class="pre">ROS2_APT_PACKAGE</span></code> in <code class="docutils literal notranslate"><span class="pre">docker/.env.ros2</span></code>
+(<code class="docutils literal notranslate"><span class="pre">ros-base</span></code> by default) with both FastRTPS and CycloneDDS; <code class="docutils literal notranslate"><span class="pre">RMW_IMPLEMENTATION</span></code> selects the middleware,
+and their XML profiles are in <code class="docutils literal notranslate"><span class="pre">docker/.ros</span></code>.</p>
+</section>
+<section id="start-run-and-retrieve-results">
+<h2>Start, run and retrieve results<a class="headerlink" href="#start-run-and-retrieve-results" title="Permalink to this heading">#</a></h2>
+<p>From the repository root on the host, build and start the <code class="docutils literal notranslate"><span class="pre">base</span></code> container, then open a shell in it.
+Append a profile to target a different image:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./docker/container.py<span class="w"> </span>start
+./docker/container.py<span class="w"> </span>enter
+</pre></div>
+</div>
+<p>Inside the container, <code class="docutils literal notranslate"><span class="pre">uwlab</span></code> is an alias for <code class="docutils literal notranslate"><span class="pre">/workspace/uwlab/uwlab.sh</span></code>. Train the ant for two updates:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uwlab<span class="w"> </span>-p<span class="w"> </span>scripts/reinforcement_learning/rsl_rl/train.py<span class="w"> </span>--task<span class="w"> </span>Isaac-Ant<span class="w"> </span>--max_iterations<span class="w"> </span><span class="m">2</span>
+</pre></div>
+</div>
+<p>The run writes its checkpoints and TensorBoard events under <code class="docutils literal notranslate"><span class="pre">/workspace/uwlab/logs</span></code>. Type <code class="docutils literal notranslate"><span class="pre">exit</span></code> to
+return to the host shell, and copy the results out <strong>before</strong> stopping the container:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./docker/container.py<span class="w"> </span>copy
+./docker/container.py<span class="w"> </span>stop
+</pre></div>
+</div>
+<p>The logs are now in <code class="docutils literal notranslate"><span class="pre">docker/artifacts/logs</span></code> on the host. <code class="docutils literal notranslate"><span class="pre">stop</span></code> removes the container together with
+its named volumes (caches, logs and data), so anything you have not copied is gone. The image remains; to
+remove it as well, run <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">image</span> <span class="pre">rm</span> <span class="pre">uw-lab-base</span></code>, and the next <code class="docutils literal notranslate"><span class="pre">start</span></code> rebuilds it.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The image copies the repository to <code class="docutils literal notranslate"><span class="pre">/workspace/uwlab</span></code> at build time. To keep the development loop
+fast, the compose file bind-mounts <code class="docutils literal notranslate"><span class="pre">source</span></code>, <code class="docutils literal notranslate"><span class="pre">scripts</span></code>, <code class="docutils literal notranslate"><span class="pre">docs</span></code> and <code class="docutils literal notranslate"><span class="pre">tools</span></code> from the host, so
+changes to those directories appear inside the container immediately. Everything else requires a
+rebuild: run <code class="docutils literal notranslate"><span class="pre">./docker/container.py</span> <span class="pre">start</span></code> again.</p>
+</div>
+</section>
+<section id="container-py-command-reference">
+<h2>container.py command reference<a class="headerlink" href="#container-py-command-reference" title="Permalink to this heading">#</a></h2>
+<p>Run <code class="docutils literal notranslate"><span class="pre">./docker/container.py</span> <span class="pre">--help</span></code> to list the commands and <code class="docutils literal notranslate"><span class="pre">./docker/container.py</span> <span class="pre">&lt;command&gt;</span> <span class="pre">--help</span></code>
+for a command’s arguments.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 85.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">start</span></code></p></td>
+<td><p>Build the image and start the container in the background.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">enter</span></code></p></td>
+<td><p>Open a Bash shell in the running container.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">config</span></code></p></td>
+<td><p>Print the merged Compose configuration. Use <code class="docutils literal notranslate"><span class="pre">--output-yaml</span> <span class="pre">&lt;path&gt;</span></code> to write it to a file instead.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">copy</span></code></p></td>
+<td><p>Copy logs, data and built documentation to <code class="docutils literal notranslate"><span class="pre">docker/artifacts</span></code> on the host.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stop</span></code></p></td>
+<td><p>Stop and remove the container and its named volumes.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every command accepts the following arguments:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">profile</span></code></p></td>
+<td><p>Optional profile name; defaults to <code class="docutils literal notranslate"><span class="pre">base</span></code>. The other profile is <code class="docutils literal notranslate"><span class="pre">ros2</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--files</span> <span class="pre">[FILE</span> <span class="pre">...]</span></code></p></td>
+<td><p>Merge additional Compose YAML files after <code class="docutils literal notranslate"><span class="pre">docker-compose.yaml</span></code>, in the supplied order.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--env-files</span> <span class="pre">[FILE</span> <span class="pre">...]</span></code></p></td>
+<td><p>Merge additional environment files after the profile defaults, in the supplied order.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--suffix</span> <span class="pre">[SUFFIX]</span></code></p></td>
+<td><p>Append <code class="docutils literal notranslate"><span class="pre">-SUFFIX</span></code> to the image and container names.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="volumes">
+<h2>Volumes<a class="headerlink" href="#volumes" title="Permalink to this heading">#</a></h2>
+<p>The compose file declares named volumes for Isaac Sim’s caches, logs and your own data. They live as long
+as the container: <code class="docutils literal notranslate"><span class="pre">container.py</span> <span class="pre">stop</span></code> deletes them. <code class="docutils literal notranslate"><span class="pre">container.py</span> <span class="pre">copy</span></code> extracts the three you are
+most likely to want on the host (<code class="docutils literal notranslate"><span class="pre">logs</span></code>, <code class="docutils literal notranslate"><span class="pre">data_storage</span></code> and <code class="docutils literal notranslate"><span class="pre">docs/_build</span></code>) into
+<code class="docutils literal notranslate"><span class="pre">docker/artifacts</span></code>. For anything else, use <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">cp</span></code>, for example
+<code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">cp</span> <span class="pre">uw-lab-base:/workspace/uwlab/logs</span> <span class="pre">.</span></code>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">All named volumes and their container paths</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 40.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p class="sd-card-text">Volume</p></th>
+<th class="head"><p class="sd-card-text">Stores</p></th>
+<th class="head"><p class="sd-card-text">Container path</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">isaac-cache-kit</span></code></p></td>
+<td><p class="sd-card-text">Cached Kit resources</p></td>
+<td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">/isaac-sim/kit/cache</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">isaac-cache-ov</span></code></p></td>
+<td><p class="sd-card-text">Cached OV resources</p></td>
+<td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">/root/.cache/ov</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">isaac-cache-pip</span></code></p></td>
+<td><p class="sd-card-text">Cached pip resources</p></td>
+<td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">/root/.cache/pip</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">isaac-cache-gl</span></code></p></td>
+<td><p class="sd-card-text">Cached GLCache resources</p></td>
+<td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">/root/.cache/nvidia/GLCache</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">isaac-cache-compute</span></code></p></td>
+<td><p class="sd-card-text">Cached compute resources</p></td>
+<td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">/root/.nv/ComputeCache</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">isaac-logs</span></code></p></td>
+<td><p class="sd-card-text">Logs generated by Omniverse</p></td>
+<td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">/root/.nvidia-omniverse/logs</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">isaac-carb-logs</span></code></p></td>
+<td><p class="sd-card-text">Logs generated by carb</p></td>
+<td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">/isaac-sim/kit/logs/Kit/Isaac-Sim</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">isaac-data</span></code></p></td>
+<td><p class="sd-card-text">Data generated by Omniverse</p></td>
+<td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">/root/.local/share/ov/data</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">isaac-docs</span></code></p></td>
+<td><p class="sd-card-text">Documents generated by Omniverse</p></td>
+<td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">/root/Documents</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">uw-lab-docs</span></code></p></td>
+<td><p class="sd-card-text">UW Lab documentation built inside the container</p></td>
+<td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">/workspace/uwlab/docs/_build</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">uw-lab-logs</span></code></p></td>
+<td><p class="sd-card-text">Logs of UW Lab workflows run inside the container</p></td>
+<td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">/workspace/uwlab/logs</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">uw-lab-data</span></code></p></td>
+<td><p class="sd-card-text">Data you want to keep while the container exists</p></td>
+<td><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">/workspace/uwlab/data_storage</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="sd-card-text">Run <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">volume</span> <span class="pre">ls</span></code> on the host to find the actual names, which include the Compose project
+prefix, then <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">volume</span> <span class="pre">inspect</span> <span class="pre">&lt;volume-name&gt;</span></code>.</p>
+</div>
+</details></section>
+<section id="display-forwarding-with-x11">
+<h2>Display forwarding with X11<a class="headerlink" href="#display-forwarding-with-x11" title="Permalink to this heading">#</a></h2>
+<p>X11 forwarding lets GUI applications started inside the container display on the host. The first
+<code class="docutils literal notranslate"><span class="pre">start</span></code> asks whether to enable it and records the answer in <code class="docutils literal notranslate"><span class="pre">docker/.container.cfg</span></code>. To change it
+later, set <code class="docutils literal notranslate"><span class="pre">X11_FORWARDING_ENABLED</span></code> to <code class="docutils literal notranslate"><span class="pre">0</span></code> or <code class="docutils literal notranslate"><span class="pre">1</span></code> in that file and run <code class="docutils literal notranslate"><span class="pre">start</span></code> again; the rebuild
+is what applies the change.</p>
+</section>
+<section id="python-interpreter">
+<h2>Python interpreter<a class="headerlink" href="#python-interpreter" title="Permalink to this heading">#</a></h2>
+<p>The container uses Isaac Sim’s Python, <code class="docutils literal notranslate"><span class="pre">/isaac-sim/python.sh</span></code>. Interactive shells alias <code class="docutils literal notranslate"><span class="pre">python</span></code>,
+<code class="docutils literal notranslate"><span class="pre">python3</span></code>, <code class="docutils literal notranslate"><span class="pre">pip</span></code>, <code class="docutils literal notranslate"><span class="pre">pip3</span></code> and <code class="docutils literal notranslate"><span class="pre">tensorboard</span></code> to it; in scripts, call <code class="docutils literal notranslate"><span class="pre">/workspace/uwlab/uwlab.sh</span> <span class="pre">-p</span></code>.</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../publications/pg1.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Parental Guidance(PG1)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="cluster.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Cluster Guide</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#container-profiles">Container profiles</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-run-and-retrieve-results">Start, run and retrieve results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#container-py-command-reference">container.py command reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#volumes">Volumes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#display-forwarding-with-x11">Display forwarding with X11</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-interpreter">Python interpreter</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The UW Lab Project Developers.
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2022-2025, The UW Lab Project Developers..
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    <p class="last-updated">
+  Last updated on Dec 26, 2026.
+  <br/>
+</p>
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
