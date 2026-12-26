@@ -73,7 +73,7 @@ Install ROS 2 and set up the UR robot driver following the `NVIDIA Isaac ROS Uni
 **2. Update the robot USD**
 
 Download the existing calibrated robot USD from
-`here <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/202aff03bdd671ffa3bb0e67a35bbe33c8522242/Robots/UniversalRobots/Ur7eRobotiq2f85Calibrated/ur7e_robotiq_gripper_d415_mount_safety_calibrated.usd>`__
+`here <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/c53e449af514336bd7bc5a8a3fb90d4a52d2ab0c/Robots/UniversalRobots/Ur7eRobotiq2f85Calibrated/ur7e_robotiq_gripper_d415_mount_safety_calibrated.usd>`__
 and open it in Isaac Sim. Replace the UR7e arm in the USD with the URDF of your newly calibrated UR7e. After replacing the arm, relink the joint that attaches the gripper to the arm. This joint connection must be re-established in Isaac Sim for the gripper to remain properly attached.
 
 **3. Verify alignment**
@@ -107,7 +107,7 @@ Place the calibrated USD and a ``metadata.yaml`` side by side:
      ur7e_robotiq_gripper_d415_mount_safety_calibrated.usd
      metadata.yaml
 
-Copy the base ``metadata.yaml`` from `here <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/202aff03bdd671ffa3bb0e67a35bbe33c8522242/Robots/UniversalRobots/Ur7eRobotiq2f85Calibrated/metadata.yaml>`__ and update the ``calibrated_joints`` (xyz/rpy) and ``link_inertials`` (masses/coms/inertias) sections with the values from your calibrated URDF. The ``sysid`` block will be filled in after :ref:`system identification <sysid-section>` below.
+Copy the base ``metadata.yaml`` from `here <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/c53e449af514336bd7bc5a8a3fb90d4a52d2ab0c/Robots/UniversalRobots/Ur7eRobotiq2f85Calibrated/metadata.yaml>`__ and update the ``calibrated_joints`` (xyz/rpy) and ``link_inertials`` (masses/coms/inertias) sections with the values from your calibrated URDF. The ``sysid`` block will be filled in after :ref:`system identification <sysid-section>` below.
 
 Point ``UR7E_ROBOTIQ_2F85_USD`` in ``source/uwlab_assets/uwlab_assets/robots/ur7e/__init__.py`` at your USD. Training, system identification, FK collection and camera alignment all load the robot from there.
 
@@ -172,7 +172,7 @@ Inspect the overlay plots. A good fit should show close tracking across all join
 
 **4. Save parameters**
 
-Replace the ``sysid`` block in ``metadata.yaml`` (next to your robot USD) with the identified values for ``armature``, ``static_friction``, ``dynamic_ratio``, and ``viscous_friction``. These parameters are used by the calibrated simulation setup. Newton has a single Coulomb friction term, so only the product of ``static_friction`` and ``dynamic_ratio`` is identified. See the current calibrated robot's `metadata.yaml <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/202aff03bdd671ffa3bb0e67a35bbe33c8522242/Robots/UniversalRobots/Ur7eRobotiq2f85Calibrated/metadata.yaml>`_ for reference.
+Replace the ``sysid`` block in ``metadata.yaml`` (next to your robot USD) with the identified values for ``armature``, ``static_friction``, ``dynamic_ratio``, and ``viscous_friction``. These parameters are used by the calibrated simulation setup. Newton has a single Coulomb friction term, so only the product of ``static_friction`` and ``dynamic_ratio`` is identified. See the current calibrated robot's `metadata.yaml <https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/c53e449af514336bd7bc5a8a3fb90d4a52d2ab0c/Robots/UniversalRobots/Ur7eRobotiq2f85Calibrated/metadata.yaml>`_ for reference.
 
 **5. Verify motion**
 
