@@ -1,6 +1,20 @@
 Changelog
 ---------
 
+0.6.2 (2026-12-26)
+~~~~~~~~~~~~~~~~~~
+
+Fixed
+^^^^^
+
+* Fixed the Robotiq 2F-85 fingertip collision shape of the calibrated UR7e. It was the convex hull of the fingertip
+  and stuck out up to 7 mm past the drawn mesh on the back. It is now three convex pieces that follow the fingertip.
+
+Changed
+^^^^^^^
+
+* Updated the state-based experts and the drawer and nut RGB students to checkpoints fine-tuned on the fixed shape.
+
 0.6.1 (2026-12-17)
 ~~~~~~~~~~~~~~~~~~
 
