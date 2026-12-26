@@ -55,7 +55,7 @@
     <script src="../../../_static/clipboard.min.js"></script>
     <script src="../../../_static/copybutton.js"></script>
     <script src="../../../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
-    <script src="../../../_static/uw-tasks.js?v=6070ba3f"></script>
+    <script src="../../../_static/uw-tasks.js?v=b7b52dc0"></script>
     <script src="../../../_static/environment-browser.js?v=7971c98a"></script>
     <script src="../../../_static/design-tabs.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'source/publications/omnireset/sim2real';</script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="2.1.0" />
-    <meta name="docbuild:last-update" content="Dec 21, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 26, 2026"/>
   </head>
   
   
@@ -164,6 +164,7 @@
           <select id="version-select" class="version-dropdown" style="margin: 0 auto; display: block;" onchange="location = this.value;">
             <option value="sim2real.html" selected>main</option>
             <option value="../../../../isaaclab2/source/publications/omnireset/sim2real.html" >isaaclab2</option>
+            <option value="../../../../v2.1.0/source/publications/omnireset/sim2real.html" >v2.1.0</option>
             <option value="../../../../v2.0.0/source/publications/omnireset/sim2real.html" >v2.0.0</option>
             <option value="../../../../v1.3.1/source/publications/omnireset/sim2real.html" >v1.3.1</option>
             <option value="../../../../v1.3.0/source/publications/omnireset/sim2real.html" >v1.3.0</option>
@@ -563,7 +564,7 @@ sed<span class="w"> </span><span class="s1">'s|package://ur_description|/opt/ros
 </div>
 <p><strong>2. Update the robot USD</strong></p>
 <p>Download the existing calibrated robot USD from
-<a class="reference external" href="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/202aff03bdd671ffa3bb0e67a35bbe33c8522242/Robots/UniversalRobots/Ur7eRobotiq2f85Calibrated/ur7e_robotiq_gripper_d415_mount_safety_calibrated.usd">here</a>
+<a class="reference external" href="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/c53e449af514336bd7bc5a8a3fb90d4a52d2ab0c/Robots/UniversalRobots/Ur7eRobotiq2f85Calibrated/ur7e_robotiq_gripper_d415_mount_safety_calibrated.usd">here</a>
 and open it in Isaac Sim. Replace the UR7e arm in the USD with the URDF of your newly calibrated UR7e. After replacing the arm, relink the joint that attaches the gripper to the arm. This joint connection must be re-established in Isaac Sim for the gripper to remain properly attached.</p>
 <p><strong>3. Verify alignment</strong></p>
 <p>Collect (joint_pos, ee_pose) pairs from the simulator using IK-based workspace sampling, then verify that the analytical FK in the real-world codebase reproduces those poses (&lt; 0.01 mm error per dimension):</p>
@@ -588,7 +589,7 @@ python<span class="w"> </span>scripts/sim2real/test_fk_comparison.py<span class=
   <span class="n">metadata</span><span class="o">.</span><span class="n">yaml</span>
 </pre></div>
 </div>
-<p>Copy the base <code class="docutils literal notranslate"><span class="pre">metadata.yaml</span></code> from <a class="reference external" href="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/202aff03bdd671ffa3bb0e67a35bbe33c8522242/Robots/UniversalRobots/Ur7eRobotiq2f85Calibrated/metadata.yaml">here</a> and update the <code class="docutils literal notranslate"><span class="pre">calibrated_joints</span></code> (xyz/rpy) and <code class="docutils literal notranslate"><span class="pre">link_inertials</span></code> (masses/coms/inertias) sections with the values from your calibrated URDF. The <code class="docutils literal notranslate"><span class="pre">sysid</span></code> block will be filled in after <a class="reference internal" href="#sysid-section"><span class="std std-ref">system identification</span></a> below.</p>
+<p>Copy the base <code class="docutils literal notranslate"><span class="pre">metadata.yaml</span></code> from <a class="reference external" href="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/c53e449af514336bd7bc5a8a3fb90d4a52d2ab0c/Robots/UniversalRobots/Ur7eRobotiq2f85Calibrated/metadata.yaml">here</a> and update the <code class="docutils literal notranslate"><span class="pre">calibrated_joints</span></code> (xyz/rpy) and <code class="docutils literal notranslate"><span class="pre">link_inertials</span></code> (masses/coms/inertias) sections with the values from your calibrated URDF. The <code class="docutils literal notranslate"><span class="pre">sysid</span></code> block will be filled in after <a class="reference internal" href="#sysid-section"><span class="std std-ref">system identification</span></a> below.</p>
 <p>Point <code class="docutils literal notranslate"><span class="pre">UR7E_ROBOTIQ_2F85_USD</span></code> in <code class="docutils literal notranslate"><span class="pre">source/uwlab_assets/uwlab_assets/robots/ur7e/__init__.py</span></code> at your USD. Training, system identification, FK collection and camera alignment all load the robot from there.</p>
 <p><strong>5. Retrain for changed geometry</strong></p>
 <p>With the new USD, retrain the state policy from <a class="reference internal" href="rl_training.html"><span class="doc">Train RL Policy</span></a>. Saved reset banks are geometry-dependent and must match the calibrated USD.</p>
@@ -631,7 +632,7 @@ python<span class="w"> </span>scripts_v2/tools/sim2real/sysid_ur7e_osc.py<span c
 <p>Inspect the overlay plots. A good fit should show close tracking across all joints (less than 2° RMSE per joint):</p>
 <a class="reference internal image-reference" href="../../../_images/sysid_fit.jpg"><img alt="Sysid fit: sim vs real joint trajectories after CMA-ES optimization" src="../../../_images/sysid_fit.jpg" style="width: 100%;" /></a>
 <p><strong>4. Save parameters</strong></p>
-<p>Replace the <code class="docutils literal notranslate"><span class="pre">sysid</span></code> block in <code class="docutils literal notranslate"><span class="pre">metadata.yaml</span></code> (next to your robot USD) with the identified values for <code class="docutils literal notranslate"><span class="pre">armature</span></code>, <code class="docutils literal notranslate"><span class="pre">static_friction</span></code>, <code class="docutils literal notranslate"><span class="pre">dynamic_ratio</span></code>, and <code class="docutils literal notranslate"><span class="pre">viscous_friction</span></code>. These parameters are used by the calibrated simulation setup. Newton has a single Coulomb friction term, so only the product of <code class="docutils literal notranslate"><span class="pre">static_friction</span></code> and <code class="docutils literal notranslate"><span class="pre">dynamic_ratio</span></code> is identified. See the current calibrated robot’s <a class="reference external" href="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/202aff03bdd671ffa3bb0e67a35bbe33c8522242/Robots/UniversalRobots/Ur7eRobotiq2f85Calibrated/metadata.yaml">metadata.yaml</a> for reference.</p>
+<p>Replace the <code class="docutils literal notranslate"><span class="pre">sysid</span></code> block in <code class="docutils literal notranslate"><span class="pre">metadata.yaml</span></code> (next to your robot USD) with the identified values for <code class="docutils literal notranslate"><span class="pre">armature</span></code>, <code class="docutils literal notranslate"><span class="pre">static_friction</span></code>, <code class="docutils literal notranslate"><span class="pre">dynamic_ratio</span></code>, and <code class="docutils literal notranslate"><span class="pre">viscous_friction</span></code>. These parameters are used by the calibrated simulation setup. Newton has a single Coulomb friction term, so only the product of <code class="docutils literal notranslate"><span class="pre">static_friction</span></code> and <code class="docutils literal notranslate"><span class="pre">dynamic_ratio</span></code> is identified. See the current calibrated robot’s <a class="reference external" href="https://huggingface.co/datasets/UW-Lab/uwlab-assets/resolve/c53e449af514336bd7bc5a8a3fb90d4a52d2ab0c/Robots/UniversalRobots/Ur7eRobotiq2f85Calibrated/metadata.yaml">metadata.yaml</a> for reference.</p>
 <p><strong>5. Verify motion</strong></p>
 <p>Use the robot teach pendant to move through the calibrated workspace and
 confirm the arm tracks without stalling or sluggish motion. Check the system
@@ -906,7 +907,7 @@ By The UW Lab Project Developers.
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 21, 2026.
+  Last updated on Dec 26, 2026.
   <br/>
 </p>
   </div>
