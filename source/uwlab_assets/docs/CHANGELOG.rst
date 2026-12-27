@@ -1,6 +1,21 @@
 Changelog
 ---------
 
+0.6.3 (2026-12-27)
+~~~~~~~~~~~~~~~~~~
+
+Fixed
+^^^^^
+
+* Fixed the M16 nut mesh, which was squeezed about 2.6% along Y. The hex and the threaded hole are round again and the
+  mesh is watertight.
+
+Changed
+^^^^^^^
+
+* Updated the nut threading state-based expert and RGB student to checkpoints trained on the round nut. The expert's
+  point cloud is sampled from the mesh, so the previous expert does not work with the round nut.
+
 0.6.2 (2026-12-26)
 ~~~~~~~~~~~~~~~~~~
 
