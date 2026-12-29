@@ -94,6 +94,12 @@ The metadata has the following fields:
   rejected.
 - ``success_thresholds`` (receptive only): How tightly the policy must align parts. Use ``position: 0.0025, orientation: 0.025`` for tight-fit tasks (e.g. screw insertion). For looser tasks (e.g. cube stacking), try ``position: 0.005, orientation: 0.05``. May need to tune depending on the task.
 
+  - ``position``: Distance [m] to the assembled pose.
+  - ``orientation``: Tilt [rad], roll plus pitch.
+  - ``yaw``: Yaw [rad] about the assembled pose, or ``free`` if every yaw is a correct assembly (round parts, or threads that already tie yaw to depth). Required, start with ``0.05``.
+
+  All three are measured to the closest equivalent pose in the insertive object's symmetry group (Step 5).
+
 **Insertive object** example:
 
 .. code:: yaml
@@ -119,6 +125,7 @@ The metadata has the following fields:
    success_thresholds:
      position: 0.0025
      orientation: 0.025
+     yaw: 0.05
    quat_convention: xyzw
 
 ----
