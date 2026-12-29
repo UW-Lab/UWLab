@@ -55,7 +55,7 @@
     <script src="../../../_static/clipboard.min.js"></script>
     <script src="../../../_static/copybutton.js"></script>
     <script src="../../../_static/scripts/sphinx-book-theme.js?digest=5a5c038af52cf7bc1a1ec88eea08e6366ee68824"></script>
-    <script src="../../../_static/uw-tasks.js?v=ccdba50f"></script>
+    <script src="../../../_static/uw-tasks.js?v=63d93c51"></script>
     <script src="../../../_static/environment-browser.js?v=7971c98a"></script>
     <script src="../../../_static/design-tabs.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'source/publications/omnireset/new_task';</script>
@@ -66,8 +66,8 @@
     <link rel="prev" title="OmniReset" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.1.2" />
-    <meta name="docbuild:last-update" content="Dec 27, 2026"/>
+  <meta name="docsearch:version" content="2.1.3" />
+    <meta name="docbuild:last-update" content="Dec 29, 2026"/>
   </head>
   
   
@@ -164,6 +164,7 @@
           <select id="version-select" class="version-dropdown" style="margin: 0 auto; display: block;" onchange="location = this.value;">
             <option value="new_task.html" selected>main</option>
             <option value="../../../../isaaclab2/source/publications/omnireset/new_task.html" >isaaclab2</option>
+            <option value="../../../../v2.1.3/source/publications/omnireset/new_task.html" >v2.1.3</option>
             <option value="../../../../v2.1.2/source/publications/omnireset/new_task.html" >v2.1.2</option>
             <option value="../../../../v2.1.1/source/publications/omnireset/new_task.html" >v2.1.1</option>
             <option value="../../../../v2.1.0/source/publications/omnireset/new_task.html" >v2.1.0</option>
@@ -573,12 +574,19 @@ My_Receptive_Object/
 </pre></div>
 </div>
 <p>The metadata has the following fields:</p>
-<ul class="simple">
+<ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">assembled_offset</span></code>: Transform from the insertive object to this object in the assembled pose. Always identity for the insertive object; for the receptive object, use the relative transform recorded in Step 1.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">bottom_offset</span></code>: Transform from origin to the bottom of the object. The Z value is the <strong>negative</strong> of the script output from Step 3.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">quat_convention</span></code>: Must be <code class="docutils literal notranslate"><span class="pre">xyzw</span></code> (identity is <code class="docutils literal notranslate"><span class="pre">[0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0,</span> <span class="pre">1.0]</span></code>); metadata without this key is
 rejected.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">success_thresholds</span></code> (receptive only): How tightly the policy must align parts. Use <code class="docutils literal notranslate"><span class="pre">position:</span> <span class="pre">0.0025,</span> <span class="pre">orientation:</span> <span class="pre">0.025</span></code> for tight-fit tasks (e.g. screw insertion). For looser tasks (e.g. cube stacking), try <code class="docutils literal notranslate"><span class="pre">position:</span> <span class="pre">0.005,</span> <span class="pre">orientation:</span> <span class="pre">0.05</span></code>. May need to tune depending on the task.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">success_thresholds</span></code> (receptive only): How tightly the policy must align parts. Use <code class="docutils literal notranslate"><span class="pre">position:</span> <span class="pre">0.0025,</span> <span class="pre">orientation:</span> <span class="pre">0.025</span></code> for tight-fit tasks (e.g. screw insertion). For looser tasks (e.g. cube stacking), try <code class="docutils literal notranslate"><span class="pre">position:</span> <span class="pre">0.005,</span> <span class="pre">orientation:</span> <span class="pre">0.05</span></code>. May need to tune depending on the task.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">position</span></code>: Distance [m] to the assembled pose.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">orientation</span></code>: Tilt [rad], roll plus pitch.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">yaw</span></code>: Yaw [rad] about the assembled pose, or <code class="docutils literal notranslate"><span class="pre">free</span></code> if every yaw is a correct assembly (round parts, or threads that already tie yaw to depth). Required, start with <code class="docutils literal notranslate"><span class="pre">0.05</span></code>.</p></li>
+</ul>
+<p>All three are measured to the closest equivalent pose in the insertive object’s symmetry group (Step 5).</p>
+</li>
 </ul>
 <p><strong>Insertive object</strong> example:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">assembled_offset</span><span class="p">:</span>
@@ -600,6 +608,7 @@ rejected.</p></li>
 <span class="nt">success_thresholds</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">position</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0025</span>
 <span class="w">  </span><span class="nt">orientation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.025</span>
+<span class="w">  </span><span class="nt">yaw</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
 <span class="nt">quat_convention</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xyzw</span>
 </pre></div>
 </div>
@@ -766,7 +775,7 @@ By The UW Lab Project Developers.
   
   <div class="footer-item">
     <p class="last-updated">
-  Last updated on Dec 27, 2026.
+  Last updated on Dec 29, 2026.
   <br/>
 </p>
   </div>
