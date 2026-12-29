@@ -156,3 +156,26 @@ def omni_canonical_quat(quat: torch.Tensor, ref_quat: torch.Tensor, usd_path: st
     angle = 2 * torch.atan2(torch.linalg.vector_norm(rel[..., :3], dim=-1), rel[..., 3].abs())
     idx = angle.argmin(-1, keepdim=True).unsqueeze(-1).expand(*quat.shape[:-1], 1, 4)
     return cand.gather(-2, idx).squeeze(-2)
+
+
+def assembly_errors(
+    pos: torch.Tensor,
+    quat: torch.Tensor,
+    offset_pos: torch.Tensor,
+    offset_quat: torch.Tensor,
+    target_pos: torch.Tensor,
+    target_quat: torch.Tensor,
+    usd_path: str,
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Position [m], tilt (roll + pitch) [rad] and yaw [rad] errors of an OmniReset insertive asset.
+
+    The asset is first replaced by its equivalent pose closest to the target, so the three errors ignore exactly the
+    rotations in its symmetry group. ``offset_*`` is the asset's mating frame, which meets the target when assembled.
+    """
+    quat = omni_canonical_quat(quat, mul(target_quat, inv(offset_quat)), usd_path)
+    x, y, z, w = mul(inv(target_quat), mul(quat, offset_quat)).unbind(-1)
+    roll = torch.atan2(2 * (w * x + y * z), 1 - 2 * (x * x + y * y))
+    pitch = torch.asin((2 * (w * y - z * x)).clamp(-1, 1))
+    yaw = torch.atan2(2 * (w * z + x * y), 1 - 2 * (y * y + z * z))
+    distance = torch.linalg.vector_norm(pos + apply(quat, offset_pos) - target_pos, dim=-1)
+    return distance, roll.abs() + pitch.abs(), yaw.abs()

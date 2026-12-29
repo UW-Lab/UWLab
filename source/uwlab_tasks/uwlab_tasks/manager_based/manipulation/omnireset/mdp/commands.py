@@ -12,13 +12,9 @@ import torch
 from collections.abc import Callable, Sequence
 from typing import TYPE_CHECKING
 
-import isaaclab.utils.math as math_utils
-from isaaclab.assets import Articulation, RigidObject
 from isaaclab.managers import CommandTerm
 
-from ...assembly_symmetry import omni_canonical_quat
-from ..assembly_keypoints import Offset
-from . import utils
+from .assembly_alignment import AssemblyAlignment
 
 if TYPE_CHECKING:
     from isaaclab.envs import ManagerBasedEnv
@@ -85,21 +81,9 @@ class TaskCommand(TaskDependentCommand):
         # initialize the base class
         super().__init__(cfg, env)
 
-        # obtain the terrain asset
-        self.insertive_asset: Articulation | RigidObject = env.scene[cfg.insertive_asset_cfg.name]
-        self.receptive_asset: Articulation | RigidObject = env.scene[cfg.receptive_asset_cfg.name]
-        insertive_meta = utils.read_metadata_from_usd_directory(self.insertive_asset.cfg.spawn.usd_path)
-        receptive_meta = utils.read_metadata_from_usd_directory(self.receptive_asset.cfg.spawn.usd_path)
-        self.insertive_asset_offset = Offset(
-            pos=tuple(insertive_meta.get("assembled_offset").get("pos")),
-            quat=tuple(insertive_meta.get("assembled_offset").get("quat")),
+        self.alignment = AssemblyAlignment(
+            env.scene[cfg.insertive_asset_cfg.name], env.scene[cfg.receptive_asset_cfg.name]
         )
-        self.receptive_asset_offset = Offset(
-            pos=tuple(receptive_meta.get("assembled_offset").get("pos")),
-            quat=tuple(receptive_meta.get("assembled_offset").get("quat")),
-        )
-        self.success_position_threshold: float = receptive_meta.get("success_thresholds").get("position")
-        self.success_orientation_threshold: float = receptive_meta.get("success_thresholds").get("orientation")
 
         self.metrics["average_rot_align_error"] = torch.zeros(self.num_envs, device=self.device)
         self.metrics["average_pos_align_error"] = torch.zeros(self.num_envs, device=self.device)
@@ -109,7 +93,7 @@ class TaskCommand(TaskDependentCommand):
 
         self.orientation_aligned = torch.zeros((self._env.num_envs), dtype=torch.bool, device=self._env.device)
         self.position_aligned = torch.zeros((self._env.num_envs), dtype=torch.bool, device=self._env.device)
-        self.euler_xy_distance = torch.zeros((self._env.num_envs), device=self._env.device)
+        self.rotation_distance = torch.zeros((self._env.num_envs), device=self._env.device)
         self.xyz_distance = torch.zeros((self._env.num_envs), device=self._env.device)
 
     """
@@ -127,35 +111,19 @@ class TaskCommand(TaskDependentCommand):
     def _update_metrics(self):
         # logs end of episode data
         reset_env = self._env.episode_length_buf == 0
-        self.metrics["end_of_episode_rot_align_error"][reset_env] = self.euler_xy_distance[reset_env]
+        self.metrics["end_of_episode_rot_align_error"][reset_env] = self.rotation_distance[reset_env]
         self.metrics["end_of_episode_pos_align_error"][reset_env] = self.xyz_distance[reset_env]
         last_episode_success = (self.orientation_aligned & self.position_aligned)[reset_env]
         self.metrics["end_of_episode_success_rate"][reset_env] = last_episode_success.float()
 
         # logs current data
-        insertive_asset_alignment_pos_w, insertive_asset_alignment_quat_w = self.insertive_asset_offset.apply(
-            self.insertive_asset
-        )
-        receptive_asset_alignment_pos_w, receptive_asset_alignment_quat_w = self.receptive_asset_offset.apply(
-            self.receptive_asset
-        )
-        insertive_asset_alignment_quat_w = omni_canonical_quat(
-            insertive_asset_alignment_quat_w, receptive_asset_alignment_quat_w, self.insertive_asset.cfg.spawn.usd_path
-        )
-        insertive_asset_in_receptive_asset_frame_pos, insertive_asset_in_receptive_asset_frame_quat = (
-            math_utils.subtract_frame_transforms(
-                receptive_asset_alignment_pos_w,
-                receptive_asset_alignment_quat_w,
-                insertive_asset_alignment_pos_w,
-                insertive_asset_alignment_quat_w,
-            )
-        )
-        e_x, e_y, _ = math_utils.euler_xyz_from_quat(insertive_asset_in_receptive_asset_frame_quat)
-        self.euler_xy_distance[:] = math_utils.wrap_to_pi(e_x).abs() + math_utils.wrap_to_pi(e_y).abs()
-        self.xyz_distance[:] = torch.norm(insertive_asset_in_receptive_asset_frame_pos, dim=1)
-        self.position_aligned[:] = self.xyz_distance < self.success_position_threshold
-        self.orientation_aligned[:] = self.euler_xy_distance < self.success_orientation_threshold
-        self.metrics["average_rot_align_error"][:] = self.euler_xy_distance
+        (
+            self.xyz_distance[:],
+            self.rotation_distance[:],
+            self.position_aligned[:],
+            self.orientation_aligned[:],
+        ) = self.alignment.compute()
+        self.metrics["average_rot_align_error"][:] = self.rotation_distance
         self.metrics["average_pos_align_error"][:] = self.xyz_distance
 
     def _resample_command(self, env_ids: Sequence[int]):

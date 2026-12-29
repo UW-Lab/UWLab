@@ -16,8 +16,8 @@ from isaaclab.managers import ManagerTermBase, SceneEntityCfg, TerminationTermCf
 from isaaclab.utils import math as math_utils
 
 from ...nist.utils.collision_analyzer_cfg import CollisionAnalyzerCfg
-from ..assembly_keypoints import Offset
 from . import utils
+from .assembly_alignment import AssemblyAlignment
 
 if TYPE_CHECKING:
     from isaaclab.envs import ManagerBasedEnv, ManagerBasedRLEnv
@@ -61,27 +61,10 @@ class check_reset_state_success(ManagerTermBase):
         # Optional assembly alignment filter
         self.assembly_success_prob = cfg.params.get("assembly_success_prob")
         if self.assembly_success_prob is not None:
-            insertive_asset_cfg = cfg.params.get("insertive_asset_cfg")
-            receptive_asset_cfg = cfg.params.get("receptive_asset_cfg")
-            self.insertive_asset = env.scene[insertive_asset_cfg.name]
-            self.receptive_asset = env.scene[receptive_asset_cfg.name]
-
-            insertive_meta = utils.read_metadata_from_usd_directory(self.insertive_asset.cfg.spawn.usd_path)
-            receptive_meta = utils.read_metadata_from_usd_directory(self.receptive_asset.cfg.spawn.usd_path)
-            self.insertive_asset_offset = Offset(
-                pos=tuple(insertive_meta.get("assembled_offset").get("pos")),
-                quat=tuple(insertive_meta.get("assembled_offset").get("quat")),
-            )
-            self.receptive_asset_offset = Offset(
-                pos=tuple(receptive_meta.get("assembled_offset").get("pos")),
-                quat=tuple(receptive_meta.get("assembled_offset").get("quat")),
-            )
-            assembly_threshold_scale = cfg.params.get("assembly_threshold_scale", 1.0)
-            self.assembly_pos_threshold: float = (
-                receptive_meta.get("success_thresholds").get("position") * assembly_threshold_scale
-            )
-            self.assembly_ori_threshold: float = (
-                receptive_meta.get("success_thresholds").get("orientation") * assembly_threshold_scale
+            self.alignment = AssemblyAlignment(
+                env.scene[cfg.params["insertive_asset_cfg"].name],
+                env.scene[cfg.params["receptive_asset_cfg"].name],
+                threshold_scale=cfg.params.get("assembly_threshold_scale", 1.0),
             )
             self.require_assembly_success = torch.rand(env.num_envs, device=env.device) < self.assembly_success_prob
             self._pending_reflip = torch.zeros(env.num_envs, device=env.device, dtype=torch.bool)
@@ -217,13 +200,8 @@ class check_reset_state_success(ManagerTermBase):
         )
 
         if self.assembly_success_prob is not None:
-            ins_pos_w, ins_quat_w = self.insertive_asset_offset.apply(self.insertive_asset)
-            rec_pos_w, rec_quat_w = self.receptive_asset_offset.apply(self.receptive_asset)
-            rel_pos, rel_quat = math_utils.subtract_frame_transforms(rec_pos_w, rec_quat_w, ins_pos_w, ins_quat_w)
-            e_x, e_y, _ = math_utils.euler_xyz_from_quat(rel_quat)
-            euler_xy_dist = math_utils.wrap_to_pi(e_x).abs() + math_utils.wrap_to_pi(e_y).abs()
-            xyz_dist = torch.norm(rel_pos, dim=1)
-            assembly_success = (xyz_dist < self.assembly_pos_threshold) & (euler_xy_dist < self.assembly_ori_threshold)
+            _, _, position_aligned, orientation_aligned = self.alignment.compute()
+            assembly_success = position_aligned & orientation_aligned
             assembly_match = torch.where(self.require_assembly_success, assembly_success, ~assembly_success)
             reset_success = reset_success & assembly_match
             self._pending_reflip |= reset_success

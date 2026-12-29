@@ -6,7 +6,7 @@ Train RL Policy
 .. tip::
 
    **Want to try it quickly?** Start with **Cube Stacking** or **Rectangle on Wall**. Both train within
-   4 hours on 4× L40S.
+   6 hours on 4× L40S.
 
 .. tab-set::
 

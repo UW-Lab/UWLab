@@ -601,14 +601,14 @@ class CubeTrainSceneCfg(AssemblyTrainSceneCfg):
         f"{UWLAB_CLOUD_ASSETS_DIR}/Props/Custom/InsertiveCube/insertive_cube.usd", sdf=False
     )
     receptive_object = make_newton_receptive_object(
-        f"{UWLAB_CLOUD_ASSETS_DIR}/Props/Custom/ReceptiveCube/receptive_cube.usd", sdf=False
+        f"{UWLAB_SGS_ASSETS_DIR}/Props/Custom/ReceptiveCube/receptive_cube.usd", sdf=False
     )
 
 
 @configclass
 class CupcakeTrainSceneCfg(AssemblyTrainSceneCfg):
     insertive_object = make_newton_insertive_object(f"{UWLAB_CLOUD_ASSETS_DIR}/Props/Custom/CupCake/cupcake.usd")
-    receptive_object = make_newton_receptive_object(f"{UWLAB_CLOUD_ASSETS_DIR}/Props/Custom/Plate/plate.usd")
+    receptive_object = make_newton_receptive_object(f"{UWLAB_SGS_ASSETS_DIR}/Props/Custom/Plate/plate.usd")
 
 
 @configclass

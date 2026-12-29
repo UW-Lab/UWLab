@@ -1,6 +1,20 @@
 Changelog
 ---------
 
+0.14.2 (2026-12-29)
+~~~~~~~~~~~~~~~~~~~
+
+Added
+^^^^^
+
+* Added a required ``yaw`` limit (radians, or ``free``) to the OmniReset ``success_thresholds`` metadata.
+
+Fixed
+^^^^^
+
+* Fixed the OmniReset success check ignoring yaw, which counted a sideways drawer or a twisted cube stack as success.
+  Rewards, metrics and reset filters now share one check.
+
 0.14.1 (2026-12-17)
 ~~~~~~~~~~~~~~~~~~~
 

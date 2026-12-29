@@ -75,6 +75,32 @@ class SymmetryTests(unittest.TestCase):
             a, _ = s.pose_error(p, s._axis(axis, angle)[None], p, q, key)
             self.assertGreater(float(a), 0.025, key)
 
+    def test_assembly_errors_ignore_only_equivalent_rotations(self):
+        half_turn, quarter_turn = math.pi, math.pi / 2
+        # asset, mating point in the asset frame, rotation axis, angle, expected yaw error
+        for stem, offset, axis, angle, yaw_error in [
+            ("drawer_bottom", (0.0, 0.0, 0.0), 2, 0.0, 0.0),
+            ("drawer_bottom", (0.0, 0.0, 0.0), 2, -quarter_turn, quarter_turn),
+            ("drawer_bottom", (0.0, 0.0, 0.0), 2, half_turn, half_turn),
+            ("insertive_cube", (0.0, 0.0, -0.02), 2, quarter_turn, 0.0),
+            ("insertive_cube", (0.0, 0.0, -0.02), 2, quarter_turn + 0.3, 0.3),
+            ("insertive_cube", (0.0, 0.0, -0.02), 0, quarter_turn, 0.0),
+            ("rectangle", (0.0, 0.015, 0.06), 2, half_turn, 0.0),
+            ("peg", (0.0, 0.0, 0.0), 2, quarter_turn - 0.1, 0.1),
+        ]:
+            target_p = torch.tensor([[0.3, -0.2, 0.8]], dtype=torch.float64)
+            target_q = s.mul(s._axis(0, 0.7), s._axis(2, 1.1))[None]
+            offset_p = torch.tensor([offset], dtype=torch.float64)
+            root_p = target_p - s.apply(target_q, offset_p)
+            root_q = s.mul(target_q, s._axis(axis, angle)[None])
+            distance, tilt, yaw = s.assembly_errors(
+                root_p, root_q, offset_p, s._I[None], target_p, target_q, f"/any/{stem}_collision.usd"
+            )
+            self.assertAlmostEqual(float(tilt), 0.0, 6, stem)
+            self.assertAlmostEqual(float(yaw), yaw_error, 6, stem)
+            if yaw_error == 0.0:
+                self.assertAlmostEqual(float(distance), 0.0, 6, stem)
+
     def test_flips_do_not_teleport_off_center_objects(self):
         for key in ["nist_rect", "nist_nut"]:
             qs, c, _ = s.SPECS[key]
