@@ -1,6 +1,20 @@
 Changelog
 ---------
 
+0.6.4 (2026-12-29)
+~~~~~~~~~~~~~~~~~~
+
+Added
+^^^^^
+
+* Added ``yaw`` limits to the ``success_thresholds`` of the six OmniReset receptive objects.
+
+Changed
+^^^^^^^
+
+* Updated the drawer and cube state-based experts and the drawer RGB student to checkpoints trained from scratch with
+  the yaw check. The previous drawer policies insert the drawer sideways.
+
 0.6.3 (2026-12-27)
 ~~~~~~~~~~~~~~~~~~
 
