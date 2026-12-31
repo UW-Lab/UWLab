@@ -213,7 +213,8 @@ GEAR_MEDIUM_BOARD_SHAFT_TIP = Offset(
 
 BOLT_M16 = ObjectGeometryCfg(
     bottom_offset=Offset(pos=(0.0, 0.0, 0.0)),
-    assembled_offset=Offset(pos=(0.0, 0.0, 0.022)),
+    # Nut flat on the board, with the yaw that keeps the threads in phase at this height.
+    assembled_offset=Offset(pos=(0.0, 0.0, 0.01886), quat=(0.0, 0.0, 0.9759168, 0.2181432)),
 )
 BOLT_M16_TIP = Offset(pos=(0.0, 0.0, 0.035))  # thread tip: start_grasped hover anchor
 

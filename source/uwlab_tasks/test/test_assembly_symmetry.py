@@ -29,7 +29,7 @@ s = _load("symmetry", "assembly_symmetry.py")
 
 class SymmetryTests(unittest.TestCase):
     def test_group_counts(self):
-        counts = [2, 4, 40, 2, 1, 2, 8, 1, 1, 24, 4, 1]
+        counts = [2, 4, 40, 2, 1, 2, 2, 8, 1, 1, 24, 4, 1]
         self.assertEqual([len(v[0]) for v in s.SPECS.values()], counts)
         for qs, _, _ in s.SPECS.values():
             for i, q in enumerate(qs):
@@ -74,6 +74,16 @@ class SymmetryTests(unittest.TestCase):
         ]:
             a, _ = s.pose_error(p, s._axis(axis, angle)[None], p, q, key)
             self.assertGreater(float(a), 0.025, key)
+
+    def test_seated_nut_counts_at_any_yaw(self):
+        p = torch.zeros(1, 3, dtype=torch.float64)
+        yaw = s._axis(2, 1.234)[None]
+        any_yaw, _ = s.pose_error(p, yaw, p, s._I[None], "nist_nut_any_yaw")
+        one_yaw, _ = s.pose_error(p, yaw, p, s._I[None], "nist_nut")
+        self.assertLess(float(any_yaw), 1e-8)
+        self.assertGreater(float(one_yaw), 1.0)
+        tilt, _ = s.pose_error(p, s._axis(0, 0.1)[None], p, s._I[None], "nist_nut_any_yaw")
+        self.assertAlmostEqual(float(tilt), 0.1, 6)
 
     def test_assembly_errors_ignore_only_equivalent_rotations(self):
         half_turn, quarter_turn = math.pi, math.pi / 2

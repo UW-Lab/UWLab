@@ -9,6 +9,7 @@
 from .curriculum import GravityCurriculum  # noqa: F401
 from .events import (  # noqa: F401
     grasp_held_asset,
+    match_friction,
     randomize_arm_from_sysid,
     randomize_rel_cartesian_osc_gains,
     reset_accumulator,

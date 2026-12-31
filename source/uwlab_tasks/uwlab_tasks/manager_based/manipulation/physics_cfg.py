@@ -22,7 +22,7 @@ def assembly_physics_cfg() -> NewtonCfg:
             ls_iterations=50,
             use_mujoco_contacts=False,
             impratio=1.0,
-            cone="pyramidal",
+            cone="elliptic",
             njmax=2304,
             nconmax=512,
         ),

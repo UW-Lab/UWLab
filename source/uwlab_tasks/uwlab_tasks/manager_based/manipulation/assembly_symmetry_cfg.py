@@ -34,6 +34,7 @@ ASSEMBLY_SYMMETRIES = {
     "nist_nut": AssemblySymmetryCfg(
         flip=True, flip_yaw_degrees=241.4635507296404, center=(0.0, 0.0, 0.019155951216816902)
     ),
+    "nist_nut_any_yaw": AssemblySymmetryCfg(flip=True, continuous_yaw=True, center=(0.0, 0.0, 0.019155951216816902)),
     "omni_peg": AssemblySymmetryCfg(yaw_order=4, flip=True),
     "omni_leg": AssemblySymmetryCfg(),
     "omni_drawer": AssemblySymmetryCfg(),

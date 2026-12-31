@@ -648,6 +648,22 @@ class randomize_arm_from_sysid(ManagerTermBase):
         )
 
 
+def match_friction(
+    env: ManagerBasedEnv, env_ids: torch.Tensor | None, asset_cfg: SceneEntityCfg, source_cfg: SceneEntityCfg
+) -> None:
+    """Give an asset the friction drawn for another one, since a MuJoCo contact uses the higher of its two values."""
+    from newton import ModelFlags
+
+    manager = env.sim.backend_manager
+    mu, source = (
+        wp.to_torch(env.scene[cfg.name].root_view.get_attribute("shape_material_mu", manager.backend.model)[:, 0])
+        for cfg in (asset_cfg, source_cfg)
+    )
+    source[:] = source[:, :1].clone()
+    mu[:] = source[:, :1]
+    manager.add_model_change(ModelFlags.SHAPE_PROPERTIES)
+
+
 class randomize_rel_cartesian_osc_gains(ManagerTermBase):
     """Randomize the RelCartesianOSC action's Kp/Kd around its defaults.
 

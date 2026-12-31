@@ -189,7 +189,13 @@ def test_omnireset_published_expert_robot_defaults(contract):
         module = importlib.import_module(
             "uwlab_tasks.manager_based.manipulation.omnireset.config.ur7e_robotiq_2f85.rl_state_cfg"
         )
-        assert module.BaseEventCfg().robot_wrist_armature is None
+        events = module.AssemblyTrainEventsCfg()
+        assert events.robot_wrist_armature is None
+        # the held part draws one friction, and the part it goes into copies it
+        assert events.insertive_object_material.params["static_friction_range"] == (0.1, 0.6)
+        assert events.receptive_object_material.params["source_cfg"].name == "insertive_object"
+        names = list(vars(events))
+        assert names.index("insertive_object_material") < names.index("receptive_object_material")
 
 
 @pytest.mark.isaacsim_ci

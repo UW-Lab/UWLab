@@ -16,7 +16,7 @@ from rsl_rl.utils import resolve_callable
 
 from uwlab_tasks.manager_based.manipulation.nist import TASK_CONFIGS
 from uwlab_tasks.manager_based.manipulation.nist.agents.rsl_rl_ppo_cfg import NISTSim2RealPPORunnerCfg
-from uwlab_tasks.manager_based.manipulation.nist.mdp.events import beta_sampling_probs
+from uwlab_tasks.manager_based.manipulation.nist.mdp.events import beta_sampling_probs, match_friction
 from uwlab_tasks.manager_based.manipulation.nist.utils.state_buffer import StateBuffer
 
 
@@ -59,6 +59,7 @@ def test_six_task_observation_and_pad_contract(task):
     assert cfg.physics_collision_asset_names == ("robot", "rod", "nistboard", "bolt")
     assert cfg.physics_failure_reward_rate == -1.0
     assert cfg.sim.physics.solver_cfg.impratio == 10
+    assert cfg.sim.physics.solver_cfg.cone == "elliptic"
     assert cfg.sim.physics.collision_decimation == 4  # two collision refreshes per 100 Hz tick
     assert cfg.physics_asset_contact_gap == 0.002 and cfg.physics_static_pair_filter
     assert cfg.physics_contact_solref == (0.005, 1.0)  # 5 ms contacts
@@ -76,6 +77,36 @@ def test_six_task_observation_and_pad_contract(task):
     material = cfg.events.rand_material_robot.params
     assert material["static_friction_range"] == (2.0, 2.0)
     assert material["dynamic_friction_range"] == (2.0, 2.0)
+    # the held part draws one friction, and the part it goes into copies it
+    material = cfg.events.rand_material_rod.params
+    assert material["static_friction_range"] == ((0.1, 0.4) if task == "Nut-Thread" else (0.1, 0.6))
+    events = vars(cfg.events)
+    for name in ["rand_material_board"] + ["rand_material_bolt"] * (task == "Nut-Thread"):
+        assert events[name].func is match_friction and events[name].params["source_cfg"].name == "rod"
+        assert list(events).index("rand_material_rod") < list(events).index(name)
+
+
+def test_nut_starts_over_the_table():
+    from uwlab_tasks.manager_based.manipulation.nist.env_cfg import ROD_AIR_RANGE
+    from uwlab_tasks.manager_based.manipulation.nist.nut_thread_env_cfg import NUT_AIR_RANGE
+
+    assert {k: v for k, v in NUT_AIR_RANGE.items() if k != "z"} == {k: v for k, v in ROD_AIR_RANGE.items() if k != "z"}
+    assert NUT_AIR_RANGE["z"][1] < ROD_AIR_RANGE["z"][1]
+
+
+def test_match_friction_copies_one_value_to_every_shape():
+    from types import SimpleNamespace as NS
+
+    import warp as wp
+
+    mu = {"rod": torch.tensor([[[0.2, 0.9]], [[0.4, 0.7]]]), "bolt": torch.ones(2, 1, 3)}
+    changes = []
+    scene = {k: NS(root_view=NS(get_attribute=lambda name, model, v=v: wp.from_torch(v))) for k, v in mu.items()}
+    env = NS(sim=NS(backend_manager=NS(backend=NS(model=None), add_model_change=changes.append)), scene=scene)
+    match_friction(env, None, NS(name="bolt"), NS(name="rod"))
+    torch.testing.assert_close(mu["bolt"], torch.tensor([[[0.2] * 3], [[0.4] * 3]]))
+    torch.testing.assert_close(mu["rod"], torch.tensor([[[0.2] * 2], [[0.4] * 2]]))
+    assert len(changes) == 1
 
 
 def test_state_bank_round_trip(tmp_path):
