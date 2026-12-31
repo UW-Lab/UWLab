@@ -16,7 +16,8 @@ Changed
 * The held part and the part it goes into share one friction draw: 0.1 to 0.4 for the M16 nut and 0.1 to 0.6 for the
   other NIST and OmniReset tasks.
 * The NIST and OmniReset environments use elliptic friction cones.
-* M16 nuts start over the same part of the table as the other NIST parts. Some used to start past its back edge.
+* Loose NIST parts start up to 75 cm in front of the robot and 50 cm to each side. The M16 nut used to reach past the
+  back edge of the table, and the other parts only covered 25 by 40 cm.
 
 Fixed
 ^^^^^
