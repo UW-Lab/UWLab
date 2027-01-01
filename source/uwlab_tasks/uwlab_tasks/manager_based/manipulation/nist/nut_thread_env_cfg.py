@@ -46,8 +46,8 @@ NUT_GRASPED_HOVER_RANGE = {
     "yaw": (-math.pi, math.pi),
 }
 
-# Lower than the other parts, since a nut dropped from higher can bounce off the table.
-NUT_AIR_RANGE = {**ROD_AIR_RANGE, "z": (0.028, 0.213)}
+# Low enough that a dropped nut can't sink into the board between collision checks and get kicked sideways.
+NUT_AIR_RANGE = {**ROD_AIR_RANGE, "z": (0.028, 0.08)}
 NUT_GRASP_AIR_POSE_RANGE = {
     "x": (-0.005, 0.005),
     "y": (-0.005, 0.005),

@@ -1,6 +1,15 @@
 Changelog
 ---------
 
+0.15.2 (2027-01-01)
+~~~~~~~~~~~~~~~~~~~
+
+Fixed
+^^^^^
+
+* Lowered the drop height of loose M16 nuts. From higher up, some sank into the board between two collision checks and
+  were kicked sideways off the table.
+
 0.15.1 (2027-01-01)
 ~~~~~~~~~~~~~~~~~~~
 

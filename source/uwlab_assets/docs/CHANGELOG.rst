@@ -1,6 +1,15 @@
 Changelog
 ---------
 
+0.6.6 (2027-01-01)
+~~~~~~~~~~~~~~~~~~
+
+Changed
+^^^^^^^
+
+* Updated the M16 nut and bolt to threads within the ISO 965 6H/6g tolerances, with 0.22 mm of clearance instead of
+  0.89 mm, and fine-tuned the nut expert and RGB student on them.
+
 0.6.5 (2026-12-31)
 ~~~~~~~~~~~~~~~~~~
 
