@@ -26,7 +26,7 @@ from .assembly_keypoints import (
     NUT_M16_GRASP_MIDDLE,
     Offset,
 )
-from .env_cfg import GRIPPER_GRASP_OFFSET, NIST_BOARD_SIM2REAL_RANGE, ROD_AIR_RANGE
+from .env_cfg import GRIPPER_GRASP_OFFSET, NIST_BOARD_SIM2REAL_RANGE
 from .factory_profiles import NUT_THREAD_M16_PROFILE
 from .rel_osc_env_cfg import (
     NISTRelOSCSim2RealRealisticDREnvCfg,
@@ -46,8 +46,6 @@ NUT_GRASPED_HOVER_RANGE = {
     "yaw": (-math.pi, math.pi),
 }
 
-# Lower than the other parts, since a nut dropped from higher can bounce off the table.
-NUT_AIR_RANGE = {**ROD_AIR_RANGE, "z": (0.028, 0.213)}
 NUT_GRASP_AIR_POSE_RANGE = {
     "x": (-0.005, 0.005),
     "y": (-0.005, 0.005),
@@ -71,7 +69,6 @@ _NUT_CHOOSER_KWARGS = dict(
     held_graspable_offset=NUT_M16.grasp_offset,
     hover_anchor_offset=BOLT_M16_TIP,
     gripper_grasp_offset=GRIPPER_GRASP_OFFSET,  # aligns the nut and bolt axes at the nominal hover pose
-    rod_air_range=NUT_AIR_RANGE,
     grasp_air_pose_range=NUT_GRASP_AIR_POSE_RANGE,
     grasp_assembled_pose_range=NUT_GRASP_ASSEMBLED_POSE_RANGE,
     grasped_hover_pose_range=NUT_GRASPED_HOVER_RANGE,
