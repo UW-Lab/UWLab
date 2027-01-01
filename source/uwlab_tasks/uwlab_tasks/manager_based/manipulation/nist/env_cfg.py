@@ -46,11 +46,11 @@ _UR7E_EE_BODY = "robotiq_fingertip_centered"
 
 ROD_ASSEMBLY_FRACTION_RANGE = (0.0, 1.1)
 
-# Covers most of where the board can be, within reach of the arm.
+# Covers most of where the board can be, within reach of the arm. Parts dropped from higher can sink in and get kicked.
 ROD_AIR_RANGE = {
     "x": (0.0, 0.75),
     "y": (-0.5, 0.5),
-    "z": (0.10, 0.30),
+    "z": (0.028, 0.08),
     "roll": (-0.5, 0.5),
     "pitch": (-0.5, 0.5),
     "yaw": (-math.pi, math.pi),

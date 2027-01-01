@@ -7,8 +7,8 @@ Changelog
 Fixed
 ^^^^^
 
-* Lowered the drop height of loose M16 nuts. From higher up, some sank into the board between two collision checks and
-  were kicked sideways off the table.
+* Lowered the drop height of loose parts in all six NIST tasks. From higher up, some sank into the board between two
+  collision checks and were kicked sideways off the table.
 
 0.15.1 (2027-01-01)
 ~~~~~~~~~~~~~~~~~~~
