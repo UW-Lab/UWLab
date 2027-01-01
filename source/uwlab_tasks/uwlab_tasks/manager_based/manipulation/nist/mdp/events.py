@@ -24,6 +24,7 @@ from isaaclab.controllers import DifferentialIKControllerCfg
 from isaaclab.envs.mdp.actions.actions_cfg import DifferentialInverseKinematicsActionCfg
 from isaaclab.managers import ManagerTermBase
 from isaaclab.utils.assets import retrieve_file_path
+from newton import ModelFlags
 
 from ...assembly_symmetry import apply, sample_pose
 from ..utils.state_buffer import StateBuffer
@@ -650,10 +651,8 @@ class randomize_arm_from_sysid(ManagerTermBase):
 
 def match_friction(
     env: ManagerBasedEnv, env_ids: torch.Tensor | None, asset_cfg: SceneEntityCfg, source_cfg: SceneEntityCfg
-) -> None:
+):
     """Give an asset the friction drawn for another one, since a MuJoCo contact uses the higher of its two values."""
-    from newton import ModelFlags
-
     manager = env.sim.backend_manager
     mu, source = (
         wp.to_torch(env.scene[cfg.name].root_view.get_attribute("shape_material_mu", manager.backend.model)[:, 0])

@@ -9,14 +9,18 @@ import gymnasium as gym
 import importlib
 import torch
 from tensordict import TensorDict
+from types import SimpleNamespace as NS
 
 import pytest
+import warp as wp
 from rsl_rl.modules.distribution import HeteroscedasticGaussianDistribution
 from rsl_rl.utils import resolve_callable
 
 from uwlab_tasks.manager_based.manipulation.nist import TASK_CONFIGS
 from uwlab_tasks.manager_based.manipulation.nist.agents.rsl_rl_ppo_cfg import NISTSim2RealPPORunnerCfg
+from uwlab_tasks.manager_based.manipulation.nist.env_cfg import ROD_AIR_RANGE
 from uwlab_tasks.manager_based.manipulation.nist.mdp.events import beta_sampling_probs, match_friction
+from uwlab_tasks.manager_based.manipulation.nist.nut_thread_env_cfg import NUT_AIR_RANGE
 from uwlab_tasks.manager_based.manipulation.nist.utils.state_buffer import StateBuffer
 
 
@@ -87,9 +91,6 @@ def test_six_task_observation_and_pad_contract(task):
 
 
 def test_loose_parts_start_over_the_table():
-    from uwlab_tasks.manager_based.manipulation.nist.env_cfg import ROD_AIR_RANGE
-    from uwlab_tasks.manager_based.manipulation.nist.nut_thread_env_cfg import NUT_AIR_RANGE
-
     assert {k: v for k, v in NUT_AIR_RANGE.items() if k != "z"} == {k: v for k, v in ROD_AIR_RANGE.items() if k != "z"}
     assert NUT_AIR_RANGE["z"][1] < ROD_AIR_RANGE["z"][1]
     # The table spans x -0.143 to 0.943 and y -0.682 to 0.682.
@@ -97,10 +98,6 @@ def test_loose_parts_start_over_the_table():
 
 
 def test_match_friction_copies_one_value_to_every_shape():
-    from types import SimpleNamespace as NS
-
-    import warp as wp
-
     mu = {"rod": torch.tensor([[[0.2, 0.9]], [[0.4, 0.7]]]), "bolt": torch.ones(2, 1, 3)}
     changes = []
     scene = {k: NS(root_view=NS(get_attribute=lambda name, model, v=v: wp.from_torch(v))) for k, v in mu.items()}

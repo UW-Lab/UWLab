@@ -1,6 +1,14 @@
 Changelog
 ---------
 
+0.15.1 (2027-01-01)
+~~~~~~~~~~~~~~~~~~~
+
+Changed
+^^^^^^^
+
+* Moved the Newton import of ``match_friction`` to the top of its module.
+
 0.15.0 (2026-12-31)
 ~~~~~~~~~~~~~~~~~~~
 
@@ -13,11 +21,11 @@ Added
 Changed
 ^^^^^^^
 
-* The held part and the part it goes into share one friction draw: 0.1 to 0.4 for the M16 nut and 0.1 to 0.6 for the
-  other NIST and OmniReset tasks.
-* The NIST and OmniReset environments use elliptic friction cones.
-* Loose NIST parts start up to 75 cm in front of the robot and 50 cm to each side. The M16 nut used to reach past the
-  back edge of the table, and the other parts only covered 25 by 40 cm.
+* Changed the held part and the part it goes into to share one friction draw: 0.1 to 0.4 for the M16 nut and 0.1 to 0.6
+  for the other NIST and OmniReset tasks.
+* Changed the NIST and OmniReset environments to use elliptic friction cones.
+* Widened the loose NIST part starts to 75 cm in front of the robot and 50 cm to each side. The M16 nut used to reach
+  past the back edge of the table, and the other parts only covered 25 by 40 cm.
 
 Fixed
 ^^^^^
