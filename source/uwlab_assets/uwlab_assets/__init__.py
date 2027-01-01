@@ -1,4 +1,4 @@
-# Copyright (c) 2024-2026, The UW Lab Project Developers. (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
+# Copyright (c) 2024-2027, The UW Lab Project Developers. (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
 # All Rights Reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
@@ -38,7 +38,7 @@ assets and compatible state checkpoints live on ``isaaclab3``; the ``v1.3.1`` ta
 
 UWLAB_CLOUD_ASSETS_DIR = f"{UWLAB_CLOUD_ASSETS_REPO}/resolve/{UWLAB_CLOUD_ASSETS_REVISION}"
 
-UWLAB_SGS_ASSETS_REVISION = "1896bf9924b9f9c6aebc780c9fe206dcfd78826d"
+UWLAB_SGS_ASSETS_REVISION = "f803e5498640d7edffd98644e26b289d20e4bb9b"
 UWLAB_SGS_ASSETS_DIR = f"{UWLAB_CLOUD_ASSETS_REPO}/resolve/{UWLAB_SGS_ASSETS_REVISION}"
 """NIST and calibrated UR7e assets on ``main``."""
 

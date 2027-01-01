@@ -1,4 +1,4 @@
-# Copyright (c) 2024-2026, The UW Lab Project Developers. (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
+# Copyright (c) 2024-2027, The UW Lab Project Developers. (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
 # All Rights Reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
@@ -30,6 +30,7 @@ from uwlab_assets.robots.ur7e_robotiq_gripper.kinematics import ARM_JOINT_NAMES
 
 from uwlab_tasks.manager_based.manipulation.newton_safety import equality, solver_blowup
 from uwlab_tasks.manager_based.manipulation.nist.mdp.events import (
+    match_friction,
     randomize_arm_from_sysid,
     randomize_rel_cartesian_osc_gains,
 )
@@ -141,8 +142,8 @@ class BaseEventCfg:
         func=task_mdp.randomize_rigid_body_material,  # type: ignore
         mode="startup",
         params={
-            "static_friction_range": (1.0, 2.0),
-            "dynamic_friction_range": (0.9, 1.9),
+            "static_friction_range": (0.10, 0.60),
+            "dynamic_friction_range": (0.10, 0.60),
             "restitution_range": (0.0, 0.0),
             "num_buckets": 256,
             "asset_cfg": SceneEntityCfg("insertive_object"),
@@ -150,16 +151,13 @@ class BaseEventCfg:
         },
     )
 
+    # One friction draw per environment, shared by the two parts that mate.
     receptive_object_material = EventTerm(
-        func=task_mdp.randomize_rigid_body_material,  # type: ignore
+        func=match_friction,
         mode="startup",
         params={
-            "static_friction_range": (0.2, 0.6),
-            "dynamic_friction_range": (0.15, 0.5),
-            "restitution_range": (0.0, 0.0),
-            "num_buckets": 256,
             "asset_cfg": SceneEntityCfg("receptive_object"),
-            "make_consistent": True,
+            "source_cfg": SceneEntityCfg("insertive_object"),
         },
     )
 

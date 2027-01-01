@@ -1,4 +1,4 @@
-# Copyright (c) 2024-2026, The UW Lab Project Developers. (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
+# Copyright (c) 2024-2027, The UW Lab Project Developers. (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
 # All Rights Reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
@@ -34,6 +34,7 @@ ASSEMBLY_SYMMETRIES = {
     "nist_nut": AssemblySymmetryCfg(
         flip=True, flip_yaw_degrees=241.4635507296404, center=(0.0, 0.0, 0.019155951216816902)
     ),
+    "nist_nut_any_yaw": AssemblySymmetryCfg(flip=True, continuous_yaw=True, center=(0.0, 0.0, 0.019155951216816902)),
     "omni_peg": AssemblySymmetryCfg(yaw_order=4, flip=True),
     "omni_leg": AssemblySymmetryCfg(),
     "omni_drawer": AssemblySymmetryCfg(),

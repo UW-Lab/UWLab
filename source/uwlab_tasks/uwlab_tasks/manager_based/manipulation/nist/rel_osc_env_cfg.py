@@ -1,5 +1,5 @@
 # Copyright (c) 2022-2026, The Isaac Lab Project Developers (https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
-# Copyright (c) 2024-2026, The UW Lab Project Developers. (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
+# Copyright (c) 2024-2027, The UW Lab Project Developers. (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
 # All Rights Reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
@@ -441,7 +441,7 @@ class Sim2RealEventsCfg(EventsCfg):
 
 @configclass
 class Sim2RealEventsRealisticDRCfg(Sim2RealEventsCfg):
-    """Randomized object materials with gripper-pad friction fixed at 2.0."""
+    """One friction draw per environment for the held part and what it mates with, and gripper pads fixed at 2.0."""
 
     rand_material_robot = EventTerm(
         func=base_mdp.randomize_rigid_body_material,
@@ -460,24 +460,17 @@ class Sim2RealEventsRealisticDRCfg(Sim2RealEventsCfg):
         mode="startup",
         params={
             "asset_cfg": SceneEntityCfg("rod"),
-            "static_friction_range": (0.10, 1.00),
-            "dynamic_friction_range": (0.08, 0.85),
+            "static_friction_range": (0.10, 0.60),
+            "dynamic_friction_range": (0.10, 0.60),
             "restitution_range": (0.0, 0.3),
             "num_buckets": 256,
             "make_consistent": True,
         },
     )
     rand_material_board = EventTerm(
-        func=base_mdp.randomize_rigid_body_material,
+        func=v2_mdp.match_friction,
         mode="startup",
-        params={
-            "asset_cfg": SceneEntityCfg("nistboard"),
-            "static_friction_range": (0.10, 1.00),
-            "dynamic_friction_range": (0.08, 0.85),
-            "restitution_range": (0.0, 0.2),
-            "num_buckets": 256,
-            "make_consistent": True,
-        },
+        params={"asset_cfg": SceneEntityCfg("nistboard"), "source_cfg": SceneEntityCfg("rod")},
     )
     rand_material_table = EventTerm(
         func=base_mdp.randomize_rigid_body_material,

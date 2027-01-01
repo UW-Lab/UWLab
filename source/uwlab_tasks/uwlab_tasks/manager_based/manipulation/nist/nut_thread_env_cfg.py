@@ -1,5 +1,5 @@
 # Copyright (c) 2022-2026, The Isaac Lab Project Developers (https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
-# Copyright (c) 2024-2026, The UW Lab Project Developers. (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
+# Copyright (c) 2024-2027, The UW Lab Project Developers. (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
 # All Rights Reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
@@ -26,7 +26,7 @@ from .assembly_keypoints import (
     NUT_M16_GRASP_MIDDLE,
     Offset,
 )
-from .env_cfg import GRIPPER_GRASP_OFFSET, NIST_BOARD_SIM2REAL_RANGE
+from .env_cfg import GRIPPER_GRASP_OFFSET, NIST_BOARD_SIM2REAL_RANGE, ROD_AIR_RANGE
 from .factory_profiles import NUT_THREAD_M16_PROFILE
 from .rel_osc_env_cfg import (
     NISTRelOSCSim2RealRealisticDREnvCfg,
@@ -46,15 +46,8 @@ NUT_GRASPED_HOVER_RANGE = {
     "yaw": (-math.pi, math.pi),
 }
 
-# Support-relative heights include the mount's 13 mm offset.
-NUT_AIR_RANGE = {
-    "x": (-0.15, 0.5),
-    "y": (-0.5, 0.5),
-    "z": (0.028, 0.213),
-    "roll": (-1.57, 1.57),
-    "pitch": (-1.57, 1.57),
-    "yaw": (-3.14, 3.14),
-}
+# Lower than the other parts, since a nut dropped from higher can bounce off the table.
+NUT_AIR_RANGE = {**ROD_AIR_RANGE, "z": (0.028, 0.213)}
 NUT_GRASP_AIR_POSE_RANGE = {
     "x": (-0.005, 0.005),
     "y": (-0.005, 0.005),
@@ -150,17 +143,23 @@ class NutThreadEventsRealisticDRCfg(Sim2RealEventsRealisticDRCfg):
         readback_min_separation=0.005,
     )
 
-    rand_material_bolt = EventTerm(
+    # Oiled to dry plated steel threads.
+    rand_material_rod = EventTerm(
         func=base_mdp.randomize_rigid_body_material,
         mode="startup",
         params={
-            "asset_cfg": SceneEntityCfg("bolt"),
-            "static_friction_range": (0.10, 1.00),
-            "dynamic_friction_range": (0.08, 0.85),
-            "restitution_range": (0.0, 0.2),
+            "asset_cfg": SceneEntityCfg("rod"),
+            "static_friction_range": (0.10, 0.40),
+            "dynamic_friction_range": (0.10, 0.40),
+            "restitution_range": (0.0, 0.3),
             "num_buckets": 256,
             "make_consistent": True,
         },
+    )
+    rand_material_bolt = EventTerm(
+        func=v2_mdp.match_friction,
+        mode="startup",
+        params={"asset_cfg": SceneEntityCfg("bolt"), "source_cfg": SceneEntityCfg("rod")},
     )
 
     # Absolute mass avoids relying on instanceable USD mass overrides.
@@ -178,7 +177,7 @@ class NutThreadEventsRealisticDRCfg(Sim2RealEventsRealisticDRCfg):
 
 @configclass
 class NutThreadTerminationsCfg(TerminationsCfg):
-    """Check nut alignment and signed depth relative to the fully threaded seat."""
+    """Count the nut as tightened once it sits flat on the board, at any yaw."""
 
     # In-air nut resets sample negative board-frame x; widen the x bound so
     # accepted states start inside the termination bounds.
@@ -192,9 +191,9 @@ class NutThreadTerminationsCfg(TerminationsCfg):
         params={
             "orient_thresh": 0.025,
             "xy_thresh": 0.0025,
-            "z_thresh": 0.001,
+            "z_thresh": 0.0002,
             "z_min": -0.001,
-            "held_geom": NUT_M16,
+            "held_geom": NUT_M16.replace(symmetry_id="nist_nut_any_yaw"),
             "fixed_geom": BOLT_M16,
             "fixed_key": "bolt",
         },

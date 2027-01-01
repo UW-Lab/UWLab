@@ -1,6 +1,31 @@
 Changelog
 ---------
 
+0.15.0 (2026-12-31)
+~~~~~~~~~~~~~~~~~~~
+
+Added
+^^^^^
+
+* Added ``match_friction``, which gives the receiving part the friction drawn for the held part. A MuJoCo contact uses
+  the higher of its two values, so separate draws were rarely low.
+
+Changed
+^^^^^^^
+
+* The held part and the part it goes into share one friction draw: 0.1 to 0.4 for the M16 nut and 0.1 to 0.6 for the
+  other NIST and OmniReset tasks.
+* The NIST and OmniReset environments use elliptic friction cones.
+* Loose NIST parts start up to 75 cm in front of the robot and 50 cm to each side. The M16 nut used to reach past the
+  back edge of the table, and the other parts only covered 25 by 40 cm.
+
+Fixed
+^^^^^
+
+* Fixed the M16 nut target, which was 3 mm above the board at one exact yaw. Success is now a nut sitting flat on the
+  board at any yaw, so nut success rates do not compare with earlier versions.
+* Fixed an occasional contact buffer overflow when resetting a NIST task with only a few environments.
+
 0.14.2 (2026-12-29)
 ~~~~~~~~~~~~~~~~~~~
 

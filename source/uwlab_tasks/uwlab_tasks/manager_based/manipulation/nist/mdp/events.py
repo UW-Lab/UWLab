@@ -1,5 +1,5 @@
 # Copyright (c) 2022-2026, The Isaac Lab Project Developers (https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
-# Copyright (c) 2024-2026, The UW Lab Project Developers. (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
+# Copyright (c) 2024-2027, The UW Lab Project Developers. (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
 # All Rights Reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
@@ -646,6 +646,22 @@ class randomize_arm_from_sysid(ManagerTermBase):
             joint_ids=self.joint_ids,
             env_ids=env_ids,
         )
+
+
+def match_friction(
+    env: ManagerBasedEnv, env_ids: torch.Tensor | None, asset_cfg: SceneEntityCfg, source_cfg: SceneEntityCfg
+) -> None:
+    """Give an asset the friction drawn for another one, since a MuJoCo contact uses the higher of its two values."""
+    from newton import ModelFlags
+
+    manager = env.sim.backend_manager
+    mu, source = (
+        wp.to_torch(env.scene[cfg.name].root_view.get_attribute("shape_material_mu", manager.backend.model)[:, 0])
+        for cfg in (asset_cfg, source_cfg)
+    )
+    source[:] = source[:, :1].clone()
+    mu[:] = source[:, :1]
+    manager.add_model_change(ModelFlags.SHAPE_PROPERTIES)
 
 
 class randomize_rel_cartesian_osc_gains(ManagerTermBase):

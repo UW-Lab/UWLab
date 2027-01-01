@@ -1,5 +1,5 @@
 # Copyright (c) 2022-2026, The Isaac Lab Project Developers (https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
-# Copyright (c) 2024-2026, The UW Lab Project Developers. (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
+# Copyright (c) 2024-2027, The UW Lab Project Developers. (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
 # All Rights Reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
@@ -22,7 +22,7 @@ def assembly_physics_cfg() -> NewtonCfg:
             ls_iterations=50,
             use_mujoco_contacts=False,
             impratio=1.0,
-            cone="pyramidal",
+            cone="elliptic",
             njmax=2304,
             nconmax=512,
         ),

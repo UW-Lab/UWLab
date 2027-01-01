@@ -1,5 +1,5 @@
 # Copyright (c) 2022-2026, The Isaac Lab Project Developers (https://github.com/isaac-sim/IsaacLab/blob/main/CONTRIBUTORS.md).
-# Copyright (c) 2024-2026, The UW Lab Project Developers. (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
+# Copyright (c) 2024-2027, The UW Lab Project Developers. (https://github.com/uw-lab/UWLab/blob/main/CONTRIBUTORS.md).
 # All Rights Reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
@@ -9,6 +9,7 @@
 from .curriculum import GravityCurriculum  # noqa: F401
 from .events import (  # noqa: F401
     grasp_held_asset,
+    match_friction,
     randomize_arm_from_sysid,
     randomize_rel_cartesian_osc_gains,
     reset_accumulator,
