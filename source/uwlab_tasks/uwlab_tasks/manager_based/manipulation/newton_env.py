@@ -45,6 +45,9 @@ class AssemblyNewtonEnv(ManagerBasedRLEnv):
         ):
             if per_env is not None:
                 setattr(collision_cfg, setting, per_env * cfg.scene.num_envs)
+        # Environments share contact space, so a few of them alone need a minimum.
+        if collision_cfg.rigid_contact_max is None and cfg.sim.physics.solver_cfg.nconmax * cfg.scene.num_envs < 4096:
+            collision_cfg.rigid_contact_max = 4096
         if getattr(cfg, "physics_static_pair_filter", False):
             collision_cfg.include_static_kinematic_pairs = False
         self.physics_counts = {"blowup_envs": 0, "sanitized_envs": 0}

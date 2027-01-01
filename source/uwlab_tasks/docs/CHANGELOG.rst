@@ -24,6 +24,7 @@ Fixed
 
 * Fixed the M16 nut target, which was 3 mm above the board at one exact yaw. Success is now a nut sitting flat on the
   board at any yaw, so nut success rates do not compare with earlier versions.
+* Fixed an occasional contact buffer overflow when resetting a NIST task with only a few environments.
 
 0.14.2 (2026-12-29)
 ~~~~~~~~~~~~~~~~~~~

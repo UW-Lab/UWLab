@@ -1,6 +1,15 @@
 Changelog
 ---------
 
+0.6.5 (2026-12-31)
+~~~~~~~~~~~~~~~~~~
+
+Changed
+^^^^^^^
+
+* Updated all 12 state-based experts and six RGB students for the shared part friction and wider NIST start positions in
+  ``uwlab_tasks`` 0.15.0. The M16 nut expert and student are trained from scratch on the corrected nut target.
+
 0.6.4 (2026-12-29)
 ~~~~~~~~~~~~~~~~~~
 
