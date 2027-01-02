@@ -38,7 +38,7 @@ assets and compatible state checkpoints live on ``isaaclab3``; the ``v1.3.1`` ta
 
 UWLAB_CLOUD_ASSETS_DIR = f"{UWLAB_CLOUD_ASSETS_REPO}/resolve/{UWLAB_CLOUD_ASSETS_REVISION}"
 
-UWLAB_SGS_ASSETS_REVISION = "ed9102126554663868efd361fe1cca8da4f1ab42"
+UWLAB_SGS_ASSETS_REVISION = "843afebd82028b680d267bddb7de0b638d1fb172"
 UWLAB_SGS_ASSETS_DIR = f"{UWLAB_CLOUD_ASSETS_REPO}/resolve/{UWLAB_SGS_ASSETS_REVISION}"
 """NIST and calibrated UR7e assets on ``main``."""
 
