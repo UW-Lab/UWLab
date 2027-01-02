@@ -1,6 +1,15 @@
 Changelog
 ---------
 
+0.6.7 (2027-01-02)
+~~~~~~~~~~~~~~~~~~
+
+Fixed
+^^^^^
+
+* Fixed the thread radius of the M16 nut and bolt, which was about 0.008 mm too small on both, and fine-tuned the nut
+  expert on the fixed parts.
+
 0.6.6 (2027-01-01)
 ~~~~~~~~~~~~~~~~~~
 
